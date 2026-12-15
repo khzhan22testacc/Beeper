@@ -2665,9 +2665,894 @@
      "Highlight link OK: phrase occurs once (Table 1, Rec 4)."
     ]
    }
+  },
+  {
+   "id": "im-261214-46",
+   "system": "Respirology",
+   "topic": "Minimally symptomatic PSP",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "22M, 2d mild L chest discomfort, no dyspnea. First episode. Lives 10 min from hospital.\n\nHR 78, RR 16, SpO2 98% RA, BP 122/74.\nCXR: large L pneumothorax (3 cm rim at hilum).",
+   "lead": "Most appropriate management?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Small-bore chest tube",
+     "explanation": "Not needed when he has minimal Sx."
+    },
+    {
+     "label": "B",
+     "text": "VATS bullectomy",
+     "explanation": "For recurrence, persistent leak or high-risk occupations."
+    },
+    {
+     "label": "C",
+     "text": "Admit for high-flow O2 ×1 wk",
+     "explanation": "Prolonged admission isn't needed for a stable, minimally symptomatic patient."
+    },
+    {
+     "label": "D",
+     "text": "Conservative care, outpatient review",
+     "explanation": "Correct: minimally symptomatic PSP can be managed conservatively regardless of size."
+    },
+    {
+     "label": "E",
+     "text": "Needle aspiration",
+     "explanation": "For symptomatic patients needing intervention."
+    }
+   ],
+   "answer": "D",
+   "explanation": "BTS 2023: conservative management can be considered for minimally symptomatic PSP. Symptoms and physiology, not size alone, decide intervention. Arrange follow-up CXR with clear return advice, and no flying until 7 d after CXR confirms full resolution.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for Pleural Disease: summary of recommendations (Thorax 2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=Conservative%20management%20can%20be%20considered%20for%20the%20treatment%20of%20minimally%20symptomatic",
+     "supports": "Conservative management for minimally symptomatic PSP"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: keyed answer supported. BTS 2023 (conditional, consensus): 'Conservative management can be considered for the treatment of minimally symptomatic (ie, no significant pain or breathlessness and no physiological compromise) or asymptomatic primary spontaneous pneumothorax in adults regardless of size.'",
+     "Stem: a 3 cm rim at the hilum is a LARGE pneumothorax by the conventional BTS cut-off (>=2 cm at hilum), not 'moderate'. Calling it large also sharpens the teaching point ('regardless of size').",
+     "Explanation: 'no flying until radiological resolution' is not in the cited summary and is incomplete. BTS Clinical Statement on air travel (Thorax 2022): no air travel until 7 days after full resolution on CXR.",
+     "Highlight link OK: fragment is verbatim and occurs once, as the first bullet of acute pneumothorax management. source_quote verbatim.",
+     "Duplication: complements im-261214-08 (symptomatic PSP -> needle aspiration), whose explanation already mentions conservative care for minimally symptomatic patients. Acceptable as the paired scenario, not a duplicate.",
+     "Style fine (33 words, 5 homogeneous options). Option C ('high-flow O2 x1 wk') is a weak distractor but acceptable."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-47",
+   "system": "Respirology",
+   "topic": "Secondary pneumothorax: recurrence prevention",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "71M w/ severe COPD (FEV1 32%), 2nd R secondary pneumothorax. Small-bore chest tube in place; lung re-expanded, air leak resolved.\n\nDeemed a poor surgical candidate.",
+   "lead": "Most appropriate recurrence prevention?",
+   "options": [
+    {
+     "label": "A",
+     "text": "VATS pleurectomy",
+     "explanation": "A surgical option for fit patients, but he isn't a surgical candidate."
+    },
+    {
+     "label": "B",
+     "text": "Remove drain, no further Tx",
+     "explanation": "High recurrence risk with poor reserve; prevention is warranted."
+    },
+    {
+     "label": "C",
+     "text": "Long-term indwelling pleural catheter",
+     "explanation": "For malignant effusion, not pneumothorax prevention."
+    },
+    {
+     "label": "D",
+     "text": "Home O2 to speed reabsorption",
+     "explanation": "Doesn't prevent recurrence."
+    },
+    {
+     "label": "E",
+     "text": "Chemical pleurodesis via the drain",
+     "explanation": "Correct: can be considered to prevent SSP recurrence, especially if unfit for surgery."
+    }
+   ],
+   "answer": "E",
+   "explanation": "BTS 2023: chemical pleurodesis can be considered to prevent recurrence of secondary spontaneous pneumothorax (e.g. severe COPD that decompensated with the pneumothorax). Surgical options are usually considered for fit patients; talc via the chest drain suits poor surgical candidates.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for Pleural Disease: summary of recommendations (Thorax 2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=Chemical%20pleurodesis%20can%20be%20considered%20for%20the%20prevention%20of%20recurrence%20of%20secondary",
+     "supports": "Chemical pleurodesis to prevent SSP recurrence"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy: supported. BTS 2023 (conditional): 'Chemical pleurodesis can be considered for the prevention of recurrence of secondary spontaneous pneumothorax in adults (eg, patients with severe COPD who significantly decompensated in the presence of a pneumothorax, even during / after the first episode).'",
+     "Minor: 'Surgery is preferred when the patient is fit' is not stated in the cited summary (which only says thoracic surgery 'can be considered... if recurrence prevention is deemed important'). It is standard teaching but should be softened.",
+     "Highlight link OK: verbatim, single occurrence, is the recommendation. source_quote verbatim.",
+     "Single best answer: clear; 'poor surgical candidate' is needed to exclude A, so the cue is legitimate.",
+     "No duplication in this draft or resp-guidelines.json."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-48",
+   "system": "Respirology",
+   "topic": "Malignant effusion with expandable lung",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "60F w/ metastatic lung adenocarcinoma, recurrent symptomatic L effusion.\n\nAfter therapeutic thoracentesis: dyspnea relieved, lung fully re-expands on CXR. ECOG 1.",
+   "lead": "Most appropriate definitive approach?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Systemic therapy alone, no pleural Rx",
+     "explanation": "Symptomatic recurrent effusion needs a pleural intervention."
+    },
+    {
+     "label": "B",
+     "text": "Serial therapeutic thoracenteses",
+     "explanation": "Repeated procedures; definitive options are preferred."
+    },
+    {
+     "label": "C",
+     "text": "VATS pleurectomy",
+     "explanation": "High morbidity in metastatic disease."
+    },
+    {
+     "label": "D",
+     "text": "Offer IPC or talc pleurodesis",
+     "explanation": "Correct: both are first-line with an expandable lung; patient preference decides."
+    },
+    {
+     "label": "E",
+     "text": "Pleuroperitoneal shunt",
+     "explanation": "Rarely used; not first line."
+    }
+   ],
+   "answer": "D",
+   "explanation": "BTS 2023: for symptomatic malignant pleural effusion with an expandable lung, offer a choice of indwelling pleural catheter or pleurodesis as first-line intervention, guided by patient priorities (IPC: fewer hospital days; talc: no catheter to manage). With nonexpandable lung, IPC is preferred.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for Pleural Disease: summary of recommendations (Thorax 2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=should%20be%20offered%20a%20choice%20of%20indwelling%20pleural%20catheter",
+     "supports": "Expandable lung: choice of IPC or pleurodesis"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy: supported. BTS 2023 (conditional): 'Patients without known non-expandable lung should be offered a choice of indwelling pleural catheter (IPC) or pleurodesis as first line intervention in the management of MPE.' Nonexpandable lung >25% -> IPC rather than talc (good practice point), as stated.",
+     "Highlight link OK: verbatim, single occurrence, is the recommendation. source_quote verbatim.",
+     "Duplication: mirror image of im-261214-37 (nonexpandable lung -> IPC), whose explanation already states the expandable-lung rule. Acceptable as a paired question, but do not add a third MPE item.",
+     "Style fine."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-49",
+   "system": "Respirology",
+   "topic": "Suspected PH on echo: confirming Dx",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "55F, progressive exertional dyspnea.\n\nTTE: peak TR velocity 3.6 m/s, RV dilation; LV normal.\nPFTs, chest CT and V/Q scan normal.\nReferred to start sildenafil.",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Repeat TTE in 3 mo",
+     "explanation": "Delays Dx in a high-probability patient."
+    },
+    {
+     "label": "B",
+     "text": "Right heart catheterization",
+     "explanation": "Correct: echo suggests PH, but RHC is required to confirm and classify it."
+    },
+    {
+     "label": "C",
+     "text": "Start bosentan",
+     "explanation": "PAH drugs require RHC-confirmed precapillary PH."
+    },
+    {
+     "label": "D",
+     "text": "Cardiac MRI to confirm PH",
+     "explanation": "Useful for RV assessment, but doesn't replace RHC."
+    },
+    {
+     "label": "E",
+     "text": "Start sildenafil",
+     "explanation": "Never start PAH therapy without RHC confirmation."
+    }
+   ],
+   "answer": "B",
+   "explanation": "ESC/ERS 2022: echo estimates PH probability (peak TRV >2.8 m/s plus other signs), but echo alone can't confirm PH; RHC is required to confirm and classify it before PAH-specific therapy. Refer to a PH centre.",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension (Eur Respir J 2023)",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=echocardiography%20alone%20is%20insufficient%20to%20confirm%20a%20diagnosis%20of%20PH",
+     "supports": "Echo insufficient; RHC required for diagnosis"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: supported. ESC/ERS 2022 section 5.1.5: 'Yet, echocardiography alone is insufficient to confirm a diagnosis of PH, which requires RHC.' TRV >2.8 m/s threshold confirmed (Box 2 Class I).",
+     "Option C explanation starts 'Same:', referring to another option; explanations must stand alone (options may be shuffled).",
+     "Stem: TRV 3.4 m/s sits exactly on the ESC intermediate/high boundary (2.9-3.4 vs >3.4 m/s; band limits not visible in the fetched text). With RV dilation it is still high probability, but 3.6 m/s removes doubt and matches option A's 'high-probability' wording.",
+     "Highlight link OK: verbatim and first (only) occurrence in the fetched text is the 5.1.5 sentence. source_quote verbatim (fragment ends before ', which requires RHC').",
+     "Option E explanation 'Never start...' is absolute; acceptable but 'Don't start' reads better.",
+     "No duplication (im-261214-09 is RHC classification; -39 is CTEPH workup)."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-50",
+   "system": "Respirology",
+   "topic": "PAH screening in systemic sclerosis",
+   "kind": "guideline",
+   "tags": [
+    "guideline"
+   ],
+   "stem": "48F w/ limited cutaneous systemic sclerosis ×6y. Asymptomatic; normal exam.",
+   "lead": "Most appropriate PAH screening approach?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Annual PAH risk evaluation",
+     "explanation": "Correct: recommended yearly in SSc, even without Sx."
+    },
+    {
+     "label": "B",
+     "text": "RHC every 2y",
+     "explanation": "RHC is for patients flagged by screening, not routine surveillance."
+    },
+    {
+     "label": "C",
+     "text": "Serial V/Q scans",
+     "explanation": "V/Q screens for CTEPH, not PAH."
+    },
+    {
+     "label": "D",
+     "text": "One-time TTE at Dx only",
+     "explanation": "PAH risk persists; screening is ongoing."
+    },
+    {
+     "label": "E",
+     "text": "Screen only if dyspnea develops",
+     "explanation": "Waiting for Sx delays Dx; SSc-PAH has poor prognosis."
+    }
+   ],
+   "answer": "A",
+   "explanation": "ESC/ERS 2022 recommends annual evaluation of PAH risk in systemic sclerosis (e.g. DETECT algorithm or TTE plus PFTs/DLCO and NT-proBNP), because SSc-associated PAH is common and carries a poor prognosis. Abnormal screening leads to RHC.",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension (Eur Respir J 2023)",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=In%20patients%20with%20SSc%2C%20an%20annual%20evaluation%20of%20the%20risk%20of%20having%20PAH%20is%20recommended",
+     "supports": "Annual PAH risk evaluation in SSc"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy: supported. ESC/ERS 2022 Box 2: 'In patients with SSc, an annual evaluation of the risk of having PAH is recommended.'",
+     "Highlight link OK: verbatim, single occurrence in Box 2 (the recommendation).",
+     "Style: lead names the guideline ('Per ESC/ERS 2022'), unlike the rest of the bank; minor. Stem is very short but adequate.",
+     "Yield: high (SSc-PAH screening is classic RC material). No duplication."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-51",
+   "system": "Respirology",
+   "topic": "PAH and pregnancy",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "28F w/ idiopathic PAH on ambrisentan and tadalafil, stable at low risk. She and her partner want to have a child.",
+   "lead": "Most appropriate counselling?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Safe now that she's low risk",
+     "explanation": "Risk remains high despite stable disease."
+    },
+    {
+     "label": "B",
+     "text": "Switch to bosentan for pregnancy",
+     "explanation": "Bosentan is also teratogenic."
+    },
+    {
+     "label": "C",
+     "text": "Stop ambrisentan, then conceive",
+     "explanation": "Withdrawing therapy risks decompensation; pregnancy itself is the danger."
+    },
+    {
+     "label": "D",
+     "text": "Advise against pregnancy",
+     "explanation": "Correct: pregnancy carries high maternal mortality in PAH; ESC/ERS advises against it."
+    },
+    {
+     "label": "E",
+     "text": "Wait 1y of stability, then conceive",
+     "explanation": "Stability doesn't make pregnancy safe."
+    }
+   ],
+   "answer": "D",
+   "explanation": "ESC/ERS 2022: counsel women with PAH at diagnosis and advise against pregnancy, because of high maternal mortality from RV failure. ERAs (ambrisentan, bosentan, macitentan) are teratogenic, so use effective contraception; if pregnancy occurs, refer urgently to an expert centre.",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension (Eur Respir J 2023)",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=this%20should%20include%20advice%20against%20becoming%20pregnant",
+     "supports": "Counselling includes advice against pregnancy"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy: supported. ESC/ERS 2022 Box 2: 'It is recommended that women of childbearing potential with PAH are counselled at the time of diagnosis; this should include advice against becoming pregnant...'; ERAs and riociguat not recommended in pregnancy (teratogenic); clear contraceptive advice recommended.",
+     "Highlight link OK: verbatim, single occurrence, in Box 2 recommendation.",
+     "Single best answer clear. No duplication."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-52",
+   "system": "Respirology",
+   "topic": "PAH: sotatercept add-on",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "45F w/ idiopathic PAH on ambrisentan and tadalafil ×1y, adherent.\n\nFollow-up: WHO functional class III, 6-min walk 360 m, NT-proBNP mildly elevated (intermediate-low risk).",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add warfarin",
+     "explanation": "Anticoagulation doesn't treat IPAH progression."
+    },
+    {
+     "label": "B",
+     "text": "Stop ambrisentan",
+     "explanation": "Removes effective therapy."
+    },
+    {
+     "label": "C",
+     "text": "Continue, reassess in 1y",
+     "explanation": "Not at low risk; treatment goal is low risk, so escalate."
+    },
+    {
+     "label": "D",
+     "text": "Add high-dose nifedipine",
+     "explanation": "Only for vasoreactive responders."
+    },
+    {
+     "label": "E",
+     "text": "Add sotatercept",
+     "explanation": "Correct: strongly recommended add-on for PAH on background therapy not at low risk."
+    }
+   ],
+   "answer": "E",
+   "explanation": "ERS 2026 strongly recommends sotatercept (activin signalling inhibitor, a fourth pathway) for patients with PAH already on PAH drugs who are at intermediate-low, intermediate-high or high risk at follow-up. The goal remains low-risk status. Watch for raised Hb, low platelets and telangiectasia/bleeding.",
+   "references": [
+    {
+     "title": "European Respiratory Society clinical practice guidelines update for the treatment of pulmonary arterial hypertension (Eur Respir J 2026)",
+     "url": "https://publications.ersnet.org/highwire_display/entity_view/node/735232/full#:~:text=We%20recommend%20treatment%20with%20sotatercept%20in%20patients%20with%20PAH%20who%20already%20receive%20PAH%20drug",
+     "supports": "PICO 1: sotatercept add-on (strong)"
+    }
+   ],
+   "source": {
+    "book": "ERS PAH 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy: supported and current. ERS 2026 PAH treatment update (Eur Respir J 2026; DOI 10.1183/13993003.01178-2026): 'We recommend treatment with sotatercept in patients with PAH who already receive PAH drug(s)' (strong, high certainty), for intermediate-low, intermediate-high or high risk at follow-up; sotatercept called 'a first-in-class activin signalling inhibitor' targeting 'a fourth pathway'. Adverse effects in source: Hb increase, thrombocytopenia, telangiectasia, bleeding. Risk stratum in stem is correct with the 4-strata tool (FC III=3, 6MWD 360 m=2, NT-proBNP mildly raised=2; mean 2.3 -> intermediate-low).",
+     "Single best answer: no offered distractor is defensible (selexipag and riociguat switch, the ESC 2022 alternatives, aren't offered).",
+     "Highlight link OK: verbatim; first occurrence is Table 1 (the recommendation itself), second is the PICO 1 section. The DOI landing page shows only the abstract ('The Task Force recommends add-on treatment...'), so the highwire full-text URL is the right target, though it is an internal render path that may be less stable.",
+     "Level: sotatercept is newer and somewhat fellowship-leaning, but a strongly recommended new drug class is reasonable yield. No duplication (im-261214-22 covers initial ERA+PDE5i)."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-53",
+   "system": "Respirology",
+   "topic": "Cardiac sarcoidosis: treatment",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "50M w/ pulmonary sarcoidosis. New Mobitz II AV block.\n\nCardiac MRI: patchy late gadolinium enhancement.\nFDG-PET: active myocardial inflammation.\nDevice implantation being arranged.",
+   "lead": "Most appropriate immunosuppressive Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Hydroxychloroquine",
+     "explanation": "No established role in cardiac sarcoidosis."
+    },
+    {
+     "label": "B",
+     "text": "Device only, no immunosuppression",
+     "explanation": "Active inflammation should be treated to prevent progression."
+    },
+    {
+     "label": "C",
+     "text": "Prednisone ± methotrexate",
+     "explanation": "Correct: glucocorticoids with or without other immunosuppressants are strongly recommended."
+    },
+    {
+     "label": "D",
+     "text": "NSAIDs",
+     "explanation": "No role in cardiac sarcoidosis."
+    },
+    {
+     "label": "E",
+     "text": "Observation, repeat PET in 6 mo",
+     "explanation": "Delays treatment of active, dangerous disease."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ERS 2021 strongly recommends glucocorticoids, with or without other immunosuppressants (often methotrexate), for cardiac sarcoidosis with functional abnormalities such as heart block, arrhythmias or cardiomyopathy. Device therapy (pacemaker/ICD) is added as needed; it doesn't replace immunosuppression.",
+   "references": [
+    {
+     "title": "ERS clinical practice guidelines on treatment of sarcoidosis (Eur Respir J 2021), early online version",
+     "url": "https://publications.ersnet.org/content/erj/early/2021/06/10/1399300304079-2020#:~:text=we%20recommend%20the%20use%20of%20glucocorticoids%20%28with%20or%20without%20other%20immunosuppressives%29",
+     "supports": "Cardiac sarcoid with functional abnormalities: glucocorticoids ± immunosuppressants"
+    }
+   ],
+   "source": {
+    "book": "ERS Sarcoidosis Treatment 2021"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy: supported. ERS 2021 PICO 5: 'we recommend the use of glucocorticoids (with or without other immunosuppressives)' for cardiac sarcoidosis with functional abnormalities (heart block, dysrhythmias, cardiomyopathy); strong rec, very low quality evidence.",
+     "Option A explanation 'Not effective for cardiac sarcoidosis' overstates; there is just no evidence/role. Prefer 'No role in cardiac sarcoidosis'.",
+     "Highlight link OK: phrase occurs twice; first occurrence is Table 1 under PICO 5 (cardiac), i.e. the right recommendation. Source is the early-online version; final version is Eur Respir J 2021;58(6):2004079, which would be a more stable citation (not opened by me).",
+     "Duplication: complements im-261214-25 (suspected cardiac sarcoid -> CMR) and -42 (add methotrexate); different teaching point."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-54",
+   "system": "Respirology",
+   "topic": "Asthma exacerbation: OCS regimen",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "34F in clinic w/ moderate asthma exacerbation after a viral URTI. Responded to bronchodilators; SpO2 95% RA. Going home.",
+   "lead": "Most appropriate oral corticosteroid regimen?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Prednisone 40–50 mg daily ×5–7 d",
+     "explanation": "Correct: no taper needed for courses under 2 wk."
+    },
+    {
+     "label": "B",
+     "text": "Prednisone 1 mg/kg ×14 d then taper",
+     "explanation": "Longer and higher than needed."
+    },
+    {
+     "label": "C",
+     "text": "Prednisone 10 mg daily ×3 wk",
+     "explanation": "Too low a dose to treat the exacerbation."
+    },
+    {
+     "label": "D",
+     "text": "No OCS; double ICS dose",
+     "explanation": "Doubling ICS alone is less effective for a moderate exacerbation."
+    },
+    {
+     "label": "E",
+     "text": "Prednisone 60 mg tapering over 4 wk",
+     "explanation": "Unnecessarily long; more adverse effects."
+    }
+   ],
+   "answer": "A",
+   "explanation": "GINA 2026: for adults, prednisolone 40–50 mg each morning for 5–7 days. When OCS is used for less than 2 weeks, no taper is needed. Also step up the ICS-containing controller, check technique and adherence, give a written action plan and review within 1 week.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide for Asthma Management and Prevention (printed p.34)",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=34",
+     "supports": "OCS 40–50 mg ×5–7 d; no taper under 2 wk"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy: supported. GINA 2026 Summary Guide printed p.34: 'Adults: prednisolone 40–50 mg each morning for 5–7 days'; no taper needed if OCS used <2 weeks. The same dose line is repeated on printed p.35 (primary-care exacerbation box). Also confirmed: review within 1 week, 'Prescribe regular maintenance treatment that includes ICS'. Option D: GINA suggests quadrupling (not doubling) ICS in the action plan, so 'doubling ICS alone is less effective' is fair.",
+     "Highlight link: printed p.34 content confirmed. Front matter (cover, credits) unnumbered and the TOC is printed p.3, consistent with printed page = PDF index, but I could not confirm the index directly. source_quote verbatim.",
+     "No duplication. High yield."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-55",
+   "system": "Respirology",
+   "topic": "Asthma: controller after an exacerbation",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "42M discharged from ED after asthma exacerbation needing prednisone. Was using PRN salbutamol only, about daily. Good technique w/ dry powder inhalers.",
+   "lead": "Most appropriate maintenance Tx at discharge per GINA?",
+   "options": [
+    {
+     "label": "A",
+     "text": "PRN budesonide-formoterol only",
+     "explanation": "AIR-only is steps 1–2; after an exacerbation, maintenance plus reliever is preferred."
+    },
+    {
+     "label": "B",
+     "text": "Daily tiotropium plus PRN salbutamol",
+     "explanation": "LAMA is a step 5 add-on, never without ICS."
+    },
+    {
+     "label": "C",
+     "text": "Continue PRN salbutamol only",
+     "explanation": "SABA-only treatment is not recommended and he's just had an exacerbation."
+    },
+    {
+     "label": "D",
+     "text": "Daily montelukast plus PRN salbutamol",
+     "explanation": "Less effective than ICS-containing therapy."
+    },
+    {
+     "label": "E",
+     "text": "Budesonide-formoterol MART",
+     "explanation": "Correct: Step 4 ICS-formoterol MART is preferred during/after an exacerbation."
+    }
+   ],
+   "answer": "E",
+   "explanation": "GINA 2026: after an exacerbation, the preferred treatment is Step 4 ICS-formoterol MART (maintenance and reliever). Never discharge on SABA alone. Finish the OCS course, check technique and adherence, give a written action plan and review within 1 week.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide for Asthma Management and Prevention (printed p.35)",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=35",
+     "supports": "Preferred treatment during/after exacerbation: Step 4 ICS-formoterol MART"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy: supported. GINA 2026 Summary Guide printed p.35 ('Managing exacerbations in primary care'): 'the preferred treatment during/after an exacerbation is Step 4 ICS-formoterol MART, if available'; alternative is regular medium-dose ICS-LABA. SABA-only not recommended (p.21).",
+     "Single best answer: clear. Low-dose ICS + PRN SABA isn't offered; even if it were, GINA prefers MART after an exacerbation, so it would be inferior, not equivalent. Option A (AIR-only) isn't defensible because GINA requires regular ICS-containing maintenance after an exacerbation.",
+     "Highlight link: one fetch put the phrase on printed p.36, a second (page-by-page) put it on printed p.35; most likely p.35. PDF index mapping not independently confirmable -> unverified. source_quote matches.",
+     "Duplication: different from im-261214-36 (mild asthma AIR) and -03 (step 4 uncontrolled). Fine."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-56",
+   "system": "Respirology",
+   "topic": "COPD exacerbation: steroid dose",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "70M admitted w/ COPD exacerbation. Alert; VBG pH 7.38. On nebulized bronchodilators and O2 to SpO2 90%.",
+   "lead": "Most appropriate systemic corticosteroid regimen?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Prednisone 60 mg tapering over 3 wk",
+     "explanation": "Longer courses add adverse effects without benefit."
+    },
+    {
+     "label": "B",
+     "text": "IV methylprednisolone 125 mg q6h",
+     "explanation": "High IV doses add hyperglycemia and other harms; oral is as effective."
+    },
+    {
+     "label": "C",
+     "text": "Prednisone 40 mg daily ×5 d",
+     "explanation": "Correct: GOLD-recommended dose and duration."
+    },
+    {
+     "label": "D",
+     "text": "Prednisone 40 mg daily ×14 d",
+     "explanation": "No better than 5 d; more steroid exposure."
+    },
+    {
+     "label": "E",
+     "text": "No systemic corticosteroid",
+     "explanation": "Steroids shorten recovery and reduce treatment failure."
+    }
+   ],
+   "answer": "C",
+   "explanation": "GOLD 2027: for COPD exacerbations, 40 mg prednisone-equivalent daily for 5 days. Oral is as effective as IV. Longer courses add pneumonia, hyperglycemia and other adverse effects without benefit; blood eosinophils may help predict response.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report: Global Strategy for the Diagnosis, Management, and Prevention of COPD (printed p.114)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=125",
+     "supports": "Exacerbation steroids: 40 mg prednisone ×5 d"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy: supported. GOLD 2027 printed p.114: 'A dose of 40 mg prednisone-equivalent per day for 5 days is recommended.' 'Therapy with oral prednisolone is equally effective to intravenous administration.' Longer courses linked to pneumonia and mortality; eosinophil-guided efficacy stated.",
+     "Highlight link OK: GOLD front matter is cover + i–x (11 pages), so printed p.114 = PDF index 125. source_quote verbatim.",
+     "Minor: O2 target in stem (SpO2 90%) is fine (GOLD 88–92%). No duplication; high yield."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-57",
+   "system": "Respirology",
+   "topic": "OSA without sleepiness but with hypertension",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "57M w/ resistant HTN on 3 drugs. Home sleep apnea test: AHI 38/h.\n\nEpworth 6; denies daytime sleepiness. BMI 31.",
+   "lead": "Most appropriate management of his OSA?",
+   "options": [
+    {
+     "label": "A",
+     "text": "No Tx; he isn't sleepy",
+     "explanation": "Hypertension alone justifies offering PAP."
+    },
+    {
+     "label": "B",
+     "text": "Offer CPAP",
+     "explanation": "Correct: PAP suggested for OSA with comorbid hypertension, even without sleepiness."
+    },
+    {
+     "label": "C",
+     "text": "Nocturnal oxygen",
+     "explanation": "Doesn't treat obstruction or lower BP."
+    },
+    {
+     "label": "D",
+     "text": "Repeat sleep study in 1y",
+     "explanation": "Delays an indicated treatment."
+    },
+    {
+     "label": "E",
+     "text": "Add a fourth antihypertensive only",
+     "explanation": "Treating OSA is part of managing resistant HTN."
+    }
+   ],
+   "answer": "B",
+   "explanation": "AASM 2019 suggests PAP for adults with OSA and comorbid hypertension even without excessive sleepiness (conditional): CPAP modestly lowers BP. PAP is strongly recommended with excessive sleepiness. CTS 2011 similarly suggests considering treatment in asymptomatic OSA with significant cardiovascular disease. Add weight management.",
+   "references": [
+    {
+     "title": "Treatment of Adult Obstructive Sleep Apnea with Positive Airway Pressure: AASM Clinical Practice Guideline (J Clin Sleep Med 2019)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6374094/#:~:text=We%20suggest%20that%20clinicians%20use%20positive%20airway%20pressure,with%20comorbid%20hypertension",
+     "supports": "PAP for OSA with comorbid hypertension (conditional)"
+    }
+   ],
+   "source": {
+    "book": "AASM OSA PAP 2019"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "replaced: original duplicated im-261214-29"
+    ]
+   }
+  },
+  {
+   "id": "im-261214-58",
+   "system": "Respirology",
+   "topic": "Bronchiectasis: chronic Pseudomonas",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "62M w/ bronchiectasis. P. aeruginosa in 3 sputum cultures over 1y despite an eradication attempt. 3 exacerbations in past y. Does daily airway clearance.",
+   "lead": "Most appropriate long-term Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Long-term oral ciprofloxacin",
+     "explanation": "Resistance and adverse effects; not for prophylaxis."
+    },
+    {
+     "label": "B",
+     "text": "Long-term inhaled antibiotic (e.g. colistin)",
+     "explanation": "Correct: first-line long-term Rx for chronic P. aeruginosa infection."
+    },
+    {
+     "label": "C",
+     "text": "Repeat 2-wk ciprofloxacin eradication",
+     "explanation": "Eradication already failed; this is chronic infection."
+    },
+    {
+     "label": "D",
+     "text": "Hypertonic saline alone",
+     "explanation": "Mucoactive adjunct; doesn't address exacerbation frequency here."
+    },
+    {
+     "label": "E",
+     "text": "Inhaled corticosteroid",
+     "explanation": "Not indicated without asthma or ABPA."
+    }
+   ],
+   "answer": "B",
+   "explanation": "BTS 2019: for bronchiectasis with chronic P. aeruginosa infection and frequent exacerbations, use long-term inhaled colistin; inhaled gentamicin is second line, and a macrolide is an option if inhaled antibiotics aren't tolerated. Continue airway clearance. ERS 2025 also recommends long-term inhaled antibiotics here.",
+   "references": [
+    {
+     "title": "British Thoracic Society guideline for bronchiectasis in adults: summary of recommendations (BMJ Open Resp Res 2018; full guideline Thorax 2019)",
+     "url": "https://bmjopenrespres.bmj.com/content/5/1/e000348#:~:text=Use%20inhaled%20colistin%20for%20patients%20with%20bronchiectasis",
+     "supports": "Chronic P. aeruginosa: inhaled colistin; gentamicin second line"
+    }
+   ],
+   "source": {
+    "book": "BTS Bronchiectasis 2019"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy: supported. BTS 2019: 'Use inhaled colistin for patients with bronchiectasis and chronic P. aeruginosa infection' (B); inhaled gentamicin second line; azithromycin/erythromycin if inhaled Abx not tolerated; long-term Abx with >=3 exacerbations/y. Current: ERS 2025 bronchiectasis guideline also strongly recommends long-term inhaled antibiotics for chronic P. aeruginosa with high exacerbation risk.",
+     "Canadian relevance: inhaled tobramycin is at least as commonly used in Canada as colistin; ERS 2025 doesn't specify an agent. Consider 'Long-term inhaled antibiotic (e.g. colistin)' so the key isn't UK-specific.",
+     "Highlight link OK: verbatim, single occurrence, is the recommendation. source_quote verbatim.",
+     "Duplication: overlaps the teaching point in im-261214-40's explanation ('Chronic Pseudomonas gets inhaled colistin or gentamicin first'), but as a separate scenario it is acceptable. Bronchiectasis now 5/60 questions in this bank (10, 24, 40, 58, 59); consider capping."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-59",
+   "system": "Respirology",
+   "topic": "Bronchiectasis exacerbation: Abx duration",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "55F w/ bronchiectasis and chronic P. aeruginosa. 4d of more sputum, purulence and dyspnea. Sputum sent for culture; starting ciprofloxacin.",
+   "lead": "Most appropriate Abx duration?",
+   "options": [
+    {
+     "label": "A",
+     "text": "3 days",
+     "explanation": "Too short for a bronchiectasis exacerbation."
+    },
+    {
+     "label": "B",
+     "text": "5 days",
+     "explanation": "CAP-style courses don't apply; Pseudomonas needs 14 d."
+    },
+    {
+     "label": "C",
+     "text": "7 days",
+     "explanation": "Shorter courses only for mild disease without Pseudomonas."
+    },
+    {
+     "label": "D",
+     "text": "14 days",
+     "explanation": "Correct: standard course, and always used w/ Pseudomonas."
+    },
+    {
+     "label": "E",
+     "text": "Until sputum culture is negative",
+     "explanation": "Not a stopping rule; chronic colonization persists."
+    }
+   ],
+   "answer": "D",
+   "explanation": "BTS 2019: 14-day antibiotic courses are standard for bronchiectasis exacerbations and should always be used with P. aeruginosa; shorter courses may suffice in mild disease. Send sputum before starting, then start empiric Abx guided by previous cultures.",
+   "references": [
+    {
+     "title": "British Thoracic Society guideline for bronchiectasis in adults: summary of recommendations (BMJ Open Resp Res 2018; full guideline Thorax 2019)",
+     "url": "https://bmjopenrespres.bmj.com/content/5/1/e000348#:~:text=antibiotic%20courses%20for%2014%20days%20are%20standard",
+     "supports": "Good practice: 14-day courses standard; always with P. aeruginosa"
+    }
+   ],
+   "source": {
+    "book": "BTS Bronchiectasis 2019"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy: supported and current. BTS 2019: 'In general, antibiotic courses for 14 days are standard and should always be used in patients infected with P. aeruginosa'; 'Shorter courses may suffice in patients with mild bronchiectasis'; sputum before Abx. ERS 2025 (lay summary) is consistent: 14 days standard, especially for severe exacerbation or P. aeruginosa.",
+     "Highlight link OK: fragment verbatim (mid-sentence after 'In general,'), single occurrence, is the good practice point. source_quote verbatim.",
+     "Style: numeric options are out of order (7, 3, 14, culture-negative, 5); order them 3, 5, 7, 14, then 'until culture-negative'.",
+     "Duplication: none (no duration question in bank)."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-60",
+   "system": "Respirology",
+   "topic": "PH in ILD: PH-specific therapy",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "68M w/ IPF on nintedanib. Worsening dyspnea.\n\nRHC:\nmPAP 34 mmHg\nPAWP 10 mmHg\nPVR 5 WU",
+   "lead": "Which PH-specific therapy may be considered?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Inhaled treprostinil",
+     "explanation": "Correct: may be considered in PH associated with ILD."
+    },
+    {
+     "label": "B",
+     "text": "High-dose nifedipine",
+     "explanation": "No role outside vasoreactive PAH."
+    },
+    {
+     "label": "C",
+     "text": "Riociguat",
+     "explanation": "Increased mortality in PH with idiopathic interstitial pneumonia; contraindicated."
+    },
+    {
+     "label": "D",
+     "text": "Ambrisentan",
+     "explanation": "Harmful in IPF (increased progression and hospitalization); avoid."
+    },
+    {
+     "label": "E",
+     "text": "Bosentan",
+     "explanation": "No proven benefit in PH-ILD."
+    }
+   ],
+   "answer": "A",
+   "explanation": "ESC/ERS 2022: inhaled treprostinil may be considered in PH associated with ILD (based on the INCREASE trial: better exercise capacity). Ambrisentan and riociguat are harmful in IPF/idiopathic interstitial pneumonia. Refer PH-ILD to a PH centre and optimize the lung disease and oxygen.",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension (Eur Respir J 2023)",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=Inhaled%20treprostinil%20may%20be%20considered%20in%20patients%20with%20PH%20associated%20with%20ILD",
+     "supports": "Inhaled treprostinil may be considered in PH-ILD"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy: supported. ESC/ERS 2022 Box 2: 'Inhaled treprostinil may be considered in patients with PH associated with ILD' (IIb); 'The use of ambrisentan is not recommended in patients with PH associated with IPF' (III); 'The use of riociguat is not recommended in patients with PH associated with IIP' (III). Harms in explanations match ARTEMIS-IPF and RISE-IIP.",
+     "Option E (bosentan) 'not recommended': I could not find a bosentan-specific ESC recommendation in the fetched text; BPHIT was negative. Soften to 'No proven benefit in PH-ILD'.",
+     "Level: PH-ILD drug choice is borderline fellowship-level; the 'avoid ambrisentan/riociguat in IPF' point is the more exam-relevant part. Inhaled treprostinil availability in Canada is limited. Acceptable as one PH-ILD item.",
+     "Highlight link OK: verbatim, single occurrence, Box 2 recommendation. source_quote verbatim.",
+     "No duplication."
+    ]
+   }
   }
  ],
- "version": "2026-12-14 22:49",
+ "version": "2026-12-14 23:05",
  "generator": {
   "type": "de-novo-rcpsc-im",
   "runs": [
@@ -2687,6 +3572,13 @@
    },
    {
     "at": "2026-12-14 22:49",
+    "questions": 15,
+    "systems": {
+     "Respirology": 15
+    }
+   },
+   {
+    "at": "2026-12-14 23:05",
     "questions": 15,
     "systems": {
      "Respirology": 15
