@@ -7955,9 +7955,866 @@
      "Note: the link is the 2021 early-online version; final version (Eur Respir J 2021;58:2004079) failed to load, so keep the early URL."
     ]
    }
+  },
+  {
+   "id": "im-261215-46",
+   "system": "Respirology",
+   "topic": "Incidental solid nodule <6 mm, low risk",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "Renal colic CT in a 41F (never-smoker, healthy) incidentally includes the lung bases: single 4 mm well-defined solid nodule, right lower lobe.",
+   "lead": "Per Fleischner 2017, most appropriate follow-up?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CT at 6–12 mo",
+     "explanation": "For solid nodules 6–8 mm."
+    },
+    {
+     "label": "B",
+     "text": "PET/CT",
+     "explanation": "Not useful for nodules this small."
+    },
+    {
+     "label": "C",
+     "text": "CT at 3 mo",
+     "explanation": "For nodules >8 mm."
+    },
+    {
+     "label": "D",
+     "text": "CT at 12 mo",
+     "explanation": "Optional only for high-risk patients w/ suspicious features."
+    },
+    {
+     "label": "E",
+     "text": "No routine follow-up",
+     "explanation": "Correct: solid <6 mm in a low-risk patient."
+    }
+   ],
+   "answer": "E",
+   "explanation": "Fleischner 2017: solid nodules <6 mm (<100 mm³) do not require routine follow-up in low-risk patients, since malignancy risk is <1%. In high-risk patients, optional CT at 12 months may be considered for suspicious morphology or upper-lobe location. Risk factors include smoking, older age, family history and upper-lobe location.",
+   "references": [
+    {
+     "title": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017 (Radiology)",
+     "url": "https://pubs.rsna.org/doi/full/10.1148/radiol.2017161659?pubCode=pubs.rsna.org#:~:text=do%20not%20require%20routine%20follow%2Dup%20in%20patients%20at%20low%20risk",
+     "supports": "Solid <6 mm: no routine follow-up in low-risk patients"
+    }
+   ],
+   "source": {
+    "book": "Fleischner Society 2017"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified: fragment 'do not require routine follow-up in patients at low risk' is verbatim, occurs once, inside the solid <6 mm recommendation (preceded by 'Solid nodules smaller than 6 mm (those 5 mm or smaller)'). source_quote verbatim. Article states risk 'considerably less than 1%'; high-risk optional 12-mo CT confirmed.",
+     "Nit: 'upper-lobe location' appears twice in the explanation; the last sentence could be trimmed.",
+     "Within-draft overlap with im-261215-52 (both key 'no routine follow-up' for <6 mm solid nodules); fix proposed on -52."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-47",
+   "system": "Respirology",
+   "topic": "Incidental solid nodule 6–8 mm",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "55M, never-smoker, no cancer Hx. CT for chest trauma shows an incidental 7 mm smooth solid nodule in the left lower lobe. No other nodules.",
+   "lead": "Per Fleischner 2017, most appropriate follow-up?",
+   "options": [
+    {
+     "label": "A",
+     "text": "PET/CT now",
+     "explanation": "Considered for solid nodules >8 mm."
+    },
+    {
+     "label": "B",
+     "text": "CT at 3–6 mo, then annually ×5 y",
+     "explanation": "Schedule for part-solid nodules ≥6 mm."
+    },
+    {
+     "label": "C",
+     "text": "No routine follow-up",
+     "explanation": "For solid nodules <6 mm."
+    },
+    {
+     "label": "D",
+     "text": "CT at 6–12 mo",
+     "explanation": "Correct: solid 6–8 mm, low risk."
+    },
+    {
+     "label": "E",
+     "text": "CT-guided biopsy",
+     "explanation": "Too invasive for a 7 mm low-risk nodule."
+    }
+   ],
+   "answer": "D",
+   "explanation": "Fleischner 2017: for a single solid nodule 6–8 mm in a low-risk patient, initial follow-up CT at 6–12 months, depending on size, morphology and patient preference; then consider CT at 18–24 months. High-risk patients get CT at 6–12 months and again at 18–24 months. Stability over 2 years essentially excludes malignancy for solid nodules.",
+   "references": [
+    {
+     "title": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017 (Radiology)",
+     "url": "https://pubs.rsna.org/doi/full/10.1148/radiol.2017161659?pubCode=pubs.rsna.org#:~:text=initial%20follow%2Dup%20at%206%E2%80%9312%20months%20depending%20on%20size",
+     "supports": "Solid 6–8 mm: CT at 6–12 months"
+    }
+   ],
+   "source": {
+    "book": "Fleischner Society 2017"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Verified: fragment verbatim (en dash), one occurrence, in the 6–8 mm low-risk recommendation; source_quote verbatim. High-risk CT at 6–12 and 18–24 mo confirmed; '2-year stability' reliability stated in the article.",
+     "Option B explanation is inaccurate: Fleischner's part-solid schedule is CT at 3–6 mo (not 3 mo), then annually ×5 y."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-48",
+   "system": "Respirology",
+   "topic": "Incidental solid nodule >8 mm",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "64M, 40 pack-y smoker. CT for abdominal pain shows a 13 mm solid nodule w/ slightly lobulated margin in the right upper lobe. No prior imaging.",
+   "lead": "Per Fleischner 2017, most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "PET/CT",
+     "explanation": "Correct: >8 mm → consider 3-mo CT, PET/CT or tissue sampling."
+    },
+    {
+     "label": "B",
+     "text": "CT at 12 mo",
+     "explanation": "Too long an interval for a nodule >8 mm."
+    },
+    {
+     "label": "C",
+     "text": "CT every 2 y for 5 y",
+     "explanation": "Schedule for pure ground-glass nodules."
+    },
+    {
+     "label": "D",
+     "text": "CT at 6–12 mo, then 18–24 mo",
+     "explanation": "Schedule for 6–8 mm nodules."
+    },
+    {
+     "label": "E",
+     "text": "No routine follow-up",
+     "explanation": "For solid nodules <6 mm in low-risk patients."
+    }
+   ],
+   "answer": "A",
+   "explanation": "Fleischner 2017: for a solid nodule >8 mm, consider CT at 3 months, PET/CT, tissue sampling, or a combination, based on the probability of malignancy. In a high-risk smoker with an upper-lobe lobulated nodule, PET/CT (or biopsy) is reasonable. Nodules <6 mm need no routine follow-up in low-risk patients; 6–8 mm get CT at 6–12 months.",
+   "references": [
+    {
+     "title": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017 (Radiology)",
+     "url": "https://pubs.rsna.org/doi/full/10.1148/radiol.2017161659?pubCode=pubs.rsna.org#:~:text=consider%203%2Dmonth%20follow%2Dup",
+     "supports": "Solid >8 mm: consider 3-month CT, PET/CT or tissue sampling"
+    }
+   ],
+   "source": {
+    "book": "Fleischner Society 2017"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Verified: fragment 'consider 3-month follow-up' verbatim, one occurrence, in the solitary solid >8 mm recommendation; source_quote verbatim. PET/CT and tissue sampling listed as options. PET/CT is the only listed option of the three (no 3-mo CT or biopsy option), so single best answer holds.",
+     "Last explanation sentence (lung cancer screening) is off-point: he already needs diagnostic work-up of a suspicious nodule, and Fleischner excludes screening."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-49",
+   "system": "Respirology",
+   "topic": "Pure ground-glass nodule ≥6 mm",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "60F, never-smoker. Incidental 8 mm pure ground-glass nodule in the left upper lobe on CT angiogram for suspected PE. No solid component.",
+   "lead": "Per Fleischner 2017, most appropriate follow-up?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CT at 3 mo, then stop if unchanged",
+     "explanation": "Too short; slow-growing lesions need 5-y follow-up."
+    },
+    {
+     "label": "B",
+     "text": "No routine follow-up",
+     "explanation": "Only for pure GGN <6 mm."
+    },
+    {
+     "label": "C",
+     "text": "CT at 6–12 mo, then every 2 y until 5 y",
+     "explanation": "Correct: pure GGN ≥6 mm."
+    },
+    {
+     "label": "D",
+     "text": "CT-guided biopsy now",
+     "explanation": "Premature; many resolve or stay indolent."
+    },
+    {
+     "label": "E",
+     "text": "PET/CT now",
+     "explanation": "Low yield for ground-glass nodules (often PET-negative)."
+    }
+   ],
+   "answer": "C",
+   "explanation": "Fleischner 2017: for a pure ground-glass nodule ≥6 mm, obtain CT at 6–12 months to confirm persistence, then every 2 years until 5 years. Persistent GGNs may be adenocarcinoma spectrum lesions that grow slowly, so solid nodules' 2-year stability rule doesn't apply. Pure GGN <6 mm needs no routine follow-up.",
+   "references": [
+    {
+     "title": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017 (Radiology)",
+     "url": "https://pubs.rsna.org/doi/full/10.1148/radiol.2017161659?pubCode=pubs.rsna.org#:~:text=then%20every%202%20years%20thereafter%20until%205%20years",
+     "supports": "Pure GGN ≥6 mm: CT at 6–12 months, then every 2 years until 5 years"
+    }
+   ],
+   "source": {
+    "book": "Fleischner Society 2017"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified: fragment verbatim, one occurrence, preceded by '6 mm or larger, follow-up scanning is recommended at 6–12 months'; source_quote verbatim. Key correct."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-50",
+   "system": "Respirology",
+   "topic": "Part-solid nodule",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "67M, ex-smoker. Incidental 9 mm part-solid nodule in the right upper lobe; solid component 4 mm.",
+   "lead": "Per Fleischner 2017, most appropriate follow-up?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CT at 12 mo only",
+     "explanation": "Too long; part-solid lesions need early confirmation of persistence."
+    },
+    {
+     "label": "B",
+     "text": "Immediate lobectomy",
+     "explanation": "Premature; many transient part-solid nodules resolve."
+    },
+    {
+     "label": "C",
+     "text": "CT at 6–12 mo, then every 2 y",
+     "explanation": "Schedule for pure GGN ≥6 mm."
+    },
+    {
+     "label": "D",
+     "text": "No routine follow-up",
+     "explanation": "Part-solid nodules ≥6 mm carry higher malignancy risk."
+    },
+    {
+     "label": "E",
+     "text": "CT at 3–6 mo; if persistent, annually ×5 y",
+     "explanation": "Correct: part-solid ≥6 mm w/ solid part <6 mm."
+    }
+   ],
+   "answer": "E",
+   "explanation": "Fleischner 2017: for a part-solid nodule ≥6 mm, get CT at 3–6 months to assess persistence (many are inflammatory and resolve). If unchanged and the solid component remains <6 mm, follow annually for at least 5 years. A solid component ≥6 mm is highly suspicious: consider PET/CT, biopsy or resection.",
+   "references": [
+    {
+     "title": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017 (Radiology)",
+     "url": "https://pubs.rsna.org/doi/full/10.1148/radiol.2017161659?pubCode=pubs.rsna.org#:~:text=follow%2Dup%20is%20recommended%20at%203%E2%80%936%20months%20and%20then%20annually",
+     "supports": "Part-solid ≥6 mm: CT 3–6 months, then annually for 5 years"
+    }
+   ],
+   "source": {
+    "book": "Fleischner Society 2017"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified: fragment verbatim (en dash), one occurrence, preceded by 'with a solid component less than 6 mm in diameter,' and followed by 'for a minimum of 5 years'; source_quote verbatim. Solid component ≥6 mm → PET/CT, biopsy or resection confirmed.",
+     "Nit: keyed option E is the longest option (mild length cue)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-51",
+   "system": "Respirology",
+   "topic": "Perifissural nodule",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "52F, ex-smoker 10 pack-y. CT: 7 mm smooth, triangular solid nodule abutting the right minor fissure. No other findings. No cancer Hx.",
+   "lead": "Per Fleischner 2017, most appropriate follow-up?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CT at 6–12 mo",
+     "explanation": "Not needed for typical perifissural morphology, even >6 mm."
+    },
+    {
+     "label": "B",
+     "text": "No follow-up CT",
+     "explanation": "Correct: typical perifissural nodule (likely lymph node)."
+    },
+    {
+     "label": "C",
+     "text": "CT at 3 mo",
+     "explanation": "For suspicious nodules >8 mm."
+    },
+    {
+     "label": "D",
+     "text": "Bronchoscopy w/ biopsy",
+     "explanation": "Unwarranted for a likely intrapulmonary lymph node."
+    },
+    {
+     "label": "E",
+     "text": "PET/CT",
+     "explanation": "Unnecessary for benign-appearing perifissural nodules."
+    }
+   ],
+   "answer": "B",
+   "explanation": "Fleischner 2017: perifissural nodules with typical morphology (smooth, triangular or lentiform, attached to a fissure) usually represent intrapulmonary lymph nodes; follow-up CT is not recommended, even if the average dimension exceeds 6 mm. Atypical features (spiculation, fissure displacement) or a cancer history warrant follow-up at 6–12 months.",
+   "references": [
+    {
+     "title": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017 (Radiology)",
+     "url": "https://pubs.rsna.org/doi/full/10.1148/radiol.2017161659?pubCode=pubs.rsna.org#:~:text=follow%2Dup%20CT%20is%20not%20recommended%2C%20even%20if%20the%20average%20dimension",
+     "supports": "Typical perifissural nodule: no follow-up CT even if >6 mm"
+    }
+   ],
+   "source": {
+    "book": "Fleischner Society 2017"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified: fragment verbatim, one occurrence, preceded by 'a morphology consistent with an intrapulmonary lymph node,' and followed by 'exceeds 6 mm'; source_quote verbatim. Article describes perifissural nodules as triangular or oval, lentiform on reformats.",
+     "Yield: somewhat radiology-oriented and this batch already has 8 Fleischner items; acceptable but lowest priority of the set."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-52",
+   "system": "Respirology",
+   "topic": "Multiple solid nodules, one ≥6 mm",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "58M, ex-smoker 15 pack-y. CT for cough shows 3 solid noncalcified nodules: 4, 5 and 7 mm, in both lower lobes. Cough resolved.",
+   "lead": "Per Fleischner 2017, most appropriate follow-up?",
+   "options": [
+    {
+     "label": "A",
+     "text": "PET/CT",
+     "explanation": "Nodules too small for PET."
+    },
+    {
+     "label": "B",
+     "text": "CT every 2 y for 5 y",
+     "explanation": "Schedule for pure ground-glass nodules ≥6 mm."
+    },
+    {
+     "label": "C",
+     "text": "CT at 3–6 mo, then consider 18–24 mo",
+     "explanation": "Correct: multiple solid nodules, at least one ≥6 mm."
+    },
+    {
+     "label": "D",
+     "text": "No routine follow-up",
+     "explanation": "For multiple solid nodules all <6 mm."
+    },
+    {
+     "label": "E",
+     "text": "Biopsy of the largest nodule",
+     "explanation": "Not indicated for nodules <6 mm."
+    }
+   ],
+   "answer": "C",
+   "explanation": "Fleischner 2017: for multiple solid noncalcified nodules with at least one 6–8 mm, obtain CT at 3–6 months, then consider CT at 18–24 months; use the most suspicious nodule to guide management. If all are <6 mm, no routine follow-up (optional 12-month CT if high risk). Multiple small nodules are often granulomas or lymph nodes.",
+   "references": [
+    {
+     "title": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017 (Radiology)",
+     "url": "https://pubs.rsna.org/doi/full/10.1148/radiol.2017161659?pubCode=pubs.rsna.org#:~:text=multiple%20solid%20noncalcified%20nodules%20smaller%20than%206%20mm",
+     "supports": "Multiple solid nodules: ≥6 mm → CT 3–6 mo then 18–24 mo; all <6 mm → no routine follow-up"
+    }
+   ],
+   "source": {
+    "book": "Fleischner Society 2017"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Fragment verbatim, one occurrence in body text ('Recommendation 2: multiple solid noncalcified nodules.—For ...'); source_quote verbatim. High-risk optional 12-mo CT and the ≥6 mm 3–6 mo then 18–24 mo schedule confirmed.",
+     "Duplicates the teaching point of im-261215-46 (solid <6 mm → no routine follow-up).",
+     "Keyed option is hedged/compound ('No routine follow-up (or optional CT at 12 mo)') and longer than the others: cueing. Risk status of a 15 pack-y ex-smoker is ambiguous, which is why the hedge was needed."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-53",
+   "system": "Respirology",
+   "topic": "Nodule guideline exclusions",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "62F w/ colon cancer resected 1 y ago, on surveillance. New 6 mm solid nodule on surveillance CT; none on prior scan 6 mo ago.",
+   "lead": "Best approach to this nodule?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Optional CT at 12 mo",
+     "explanation": "Fleischner low-risk advice; not applicable."
+    },
+    {
+     "label": "B",
+     "text": "No follow-up",
+     "explanation": "A new nodule in a cancer patient needs evaluation."
+    },
+    {
+     "label": "C",
+     "text": "CT every 2 y for 5 y",
+     "explanation": "Schedule for incidental pure GGN."
+    },
+    {
+     "label": "D",
+     "text": "Manage per oncologic surveillance, not Fleischner",
+     "explanation": "Correct: Fleischner doesn't apply to known primary cancers."
+    },
+    {
+     "label": "E",
+     "text": "CT at 6–12 mo per Fleischner",
+     "explanation": "Fleischner intervals don't apply; a new nodule may be metastasis."
+    }
+   ],
+   "answer": "D",
+   "explanation": "Fleischner 2017 applies only to incidental nodules in adults ≥35. It is not intended for patients with known primary cancer (risk of metastasis), immunocompromised patients (infection risk), people <35, or lung cancer screening, which has its own protocols (e.g. Lung-RADS). A new nodule in a cancer survivor is managed in her oncologic surveillance plan.",
+   "references": [
+    {
+     "title": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017 (Radiology)",
+     "url": "https://pubs.rsna.org/doi/full/10.1148/radiol.2017161659?pubCode=pubs.rsna.org#:~:text=not%20intended%20for%20use%20in%20patients%20with%20known%20primary%20cancers",
+     "supports": "Not for known primary cancer or immunocompromised patients; not for <35 or screening"
+    }
+   ],
+   "source": {
+    "book": "Fleischner Society 2017"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified: fragment verbatim, one occurrence, followed by 'who are at risk for metastases, nor are they intended for use in immunocompromised patients'; source_quote verbatim. Age ≥35 and exclusion of screening/immunocompromised confirmed.",
+     "Nit: option D is phrased as a meta-statement and is longer than A–C."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-54",
+   "system": "Respirology",
+   "topic": "Outpatient CAP w/ comorbidities",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "68M w/ COPD and T2DM p/w 3d of fever and productive cough. CURB-65 1. No Abx or hospitalization in past 90 d; no prior MRSA or Pseudomonas. No allergies.\n\nCXR: RLL consolidation",
+   "lead": "Most appropriate outpatient regimen?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Azithromycin alone",
+     "explanation": "Not for patients with comorbidities."
+    },
+    {
+     "label": "B",
+     "text": "Amoxicillin-clavulanate plus azithromycin",
+     "explanation": "Correct: comorbidities → β-lactam plus macrolide (or doxycycline)."
+    },
+    {
+     "label": "C",
+     "text": "Ciprofloxacin",
+     "explanation": "Poor pneumococcal coverage; not a respiratory fluoroquinolone."
+    },
+    {
+     "label": "D",
+     "text": "Piperacillin-tazobactam IV",
+     "explanation": "No Pseudomonas risk factors; not outpatient therapy."
+    },
+    {
+     "label": "E",
+     "text": "Amoxicillin 1 g TID alone",
+     "explanation": "For healthy outpatients without comorbidities."
+    }
+   ],
+   "answer": "B",
+   "explanation": "ATS/IDSA 2019: outpatients with comorbidities (chronic heart, lung, liver or renal disease, DM, alcoholism, malignancy, asplenia) should get combination therapy (amoxicillin-clavulanate or a cephalosporin plus a macrolide or doxycycline) or monotherapy with a respiratory fluoroquinolone (levofloxacin, moxifloxacin). Healthy outpatients get amoxicillin, doxycycline or (if low resistance) a macrolide.",
+   "references": [
+    {
+     "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia: Official ATS/IDSA Clinical Practice Guideline (2019)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=For%20outpatient%20adults%20with%20comorbidities%20such%20as%20chronic%20heart",
+     "supports": "Outpatients with comorbidities: combination β-lactam + macrolide/doxycycline or respiratory FQ"
+    }
+   ],
+   "source": {
+    "book": "ATS/IDSA CAP 2019"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified on PMC (opened as /articles/6812437; the draft's /articles/PMC6812437/ form is the same PMC article): fragment verbatim, one occurrence, Question 8 recommendation item 2; source_quote verbatim. Combination (amox-clav or cephalosporin + macrolide or doxycycline) or respiratory FQ monotherapy; comorbidity list matches.",
+     "Partial overlap: bank im-261214-31's explanation already mentions the comorbidity regimen, but this item tests it directly; acceptable."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-55",
+   "system": "Respirology",
+   "topic": "CAP w/ prior MRSA isolate",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "71F admitted to ward w/ nonsevere CAP. MRSA grown from sputum during an admission 8 mo ago. No ICU criteria.\n\nCXR: LLL consolidation",
+   "lead": "Most appropriate empiric Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Linezolid alone",
+     "explanation": "Misses typical and atypical CAP pathogens."
+    },
+    {
+     "label": "B",
+     "text": "Vancomycin and piperacillin-tazobactam",
+     "explanation": "No Pseudomonas risk and drops atypical coverage."
+    },
+    {
+     "label": "C",
+     "text": "Levofloxacin alone",
+     "explanation": "Doesn't cover MRSA."
+    },
+    {
+     "label": "D",
+     "text": "Ceftriaxone and azithromycin",
+     "explanation": "Misses MRSA despite a prior respiratory isolate."
+    },
+    {
+     "label": "E",
+     "text": "Ceftriaxone, azithromycin and vancomycin",
+     "explanation": "Correct: prior respiratory MRSA → add coverage and obtain cultures."
+    }
+   ],
+   "answer": "E",
+   "explanation": "ATS/IDSA 2019: in hospitalized adults with prior respiratory isolation of MRSA (or Pseudomonas), add empiric coverage for that organism to standard therapy and obtain blood and sputum cultures (and MRSA nasal PCR) to allow de-escalation if negative. Without prior isolation or recent hospitalization with IV antibiotics, don't add broad coverage for nonsevere CAP.",
+   "references": [
+    {
+     "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia: Official ATS/IDSA Clinical Practice Guideline (2019)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=Add%20MRSA%20coverage",
+     "supports": "Table 4, nonsevere inpatient, prior respiratory MRSA: add MRSA coverage and obtain cultures/nasal PCR"
+    }
+   ],
+   "source": {
+    "book": "ATS/IDSA CAP 2019"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Highlight link wrong: 'were previously infected with MRSA or P. aeruginosa' occurs twice; the FIRST occurrence is in Question 1 (sputum culture recommendation), not the empiric-therapy guidance. The supporting text (Table 4, nonsevere inpatient, 'Prior Respiratory Isolation of MRSA') reads 'Add MRSA coverage§ and obtain cultures/nasal PCR to allow deescalation...'. 'add MRSA coverage' occurs 3 times, first in that nonsevere row of Table 4 (verified). Key otherwise correct.",
+     "source_quote should match the new anchor.",
+     "Nit: keyed option E is much longer than the others (length cue)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-56",
+   "system": "Respirology",
+   "topic": "CAP from long-term care",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "84F from a nursing home admitted to ward w/ nonsevere CAP. No prior MRSA or Pseudomonas isolates. No hospitalization or IV Abx in past 90 d.",
+   "lead": "Most appropriate empiric Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Amoxicillin PO alone",
+     "explanation": "Inadequate for an inpatient."
+    },
+    {
+     "label": "B",
+     "text": "Vancomycin plus ceftriaxone",
+     "explanation": "No MRSA risk factors to justify vancomycin."
+    },
+    {
+     "label": "C",
+     "text": "Ceftriaxone plus azithromycin",
+     "explanation": "Correct: treat as CAP; nursing home residence alone doesn't need broad coverage."
+    },
+    {
+     "label": "D",
+     "text": "Vancomycin plus piperacillin-tazobactam",
+     "explanation": "The HCAP approach is abandoned; leads to overuse."
+    },
+    {
+     "label": "E",
+     "text": "Meropenem",
+     "explanation": "Unnecessarily broad."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ATS/IDSA 2019 recommends abandoning the healthcare-associated pneumonia (HCAP) category. Residence in long-term care alone doesn't justify MRSA or Pseudomonas coverage; base it on prior respiratory isolation or recent hospitalization with IV antibiotics plus local risk. Nonsevere inpatient CAP: β-lactam plus macrolide (or respiratory fluoroquinolone).",
+   "references": [
+    {
+     "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia: Official ATS/IDSA Clinical Practice Guideline (2019)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20abandoning%20use%20of%20the%20prior%20categorization",
+     "supports": "Abandon HCAP categorization; base broad coverage on validated risk factors"
+    }
+   ],
+   "source": {
+    "book": "ATS/IDSA CAP 2019"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified: fragment verbatim, one occurrence, Question 11 recommendation ('...of healthcare-associated pneumonia (HCAP) to guide selection of extended antibiotic coverage'); source_quote verbatim. Q11 item 2: cover MRSA/P. aeruginosa only 'if locally validated risk factors' present. New teaching point vs bank."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-57",
+   "system": "Respirology",
+   "topic": "Smoking: varenicline plus patch",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "55F smokes 30 cigarettes/d, first cigarette within 5 min of waking. Ready to quit now. No psychiatric Hx. Normal renal function.",
+   "lead": "Per ATS 2020, suggested initial regimen?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Bupropion alone",
+     "explanation": "Varenicline is recommended over bupropion."
+    },
+    {
+     "label": "B",
+     "text": "Electronic cigarettes",
+     "explanation": "Varenicline is suggested over e-cigarettes."
+    },
+    {
+     "label": "C",
+     "text": "Varenicline plus nicotine patch",
+     "explanation": "Correct: suggested over varenicline alone."
+    },
+    {
+     "label": "D",
+     "text": "Nicotine patch alone",
+     "explanation": "Varenicline is recommended over the patch."
+    },
+    {
+     "label": "E",
+     "text": "Nicotine gum PRN only",
+     "explanation": "Short-acting NRT alone is less effective."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ATS 2020 suggests varenicline plus a nicotine patch over varenicline alone when starting treatment (conditional, low certainty), with higher abstinence rates. It recommends varenicline over the patch or bupropion, and suggests varenicline over e-cigarettes. Continue controller therapy beyond 12 weeks.",
+   "references": [
+    {
+     "title": "Initiating Pharmacologic Treatment in Tobacco-Dependent Adults: An Official ATS Clinical Practice Guideline (2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361/#:~:text=plus%20a%20nicotine%20patch%20over%20varenicline%20alone",
+     "supports": "Varenicline plus patch over varenicline alone (conditional)"
+    }
+   ],
+   "source": {
+    "book": "ATS Tobacco Treatment 2020"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified: fragment verbatim, one occurrence, Summary of Recommendations item 3 ('we suggest varenicline plus a nicotine patch over varenicline alone (conditional recommendation, low certainty...)'); source_quote verbatim. Varenicline over bupropion strong; over e-cigarettes conditional. New teaching point (bank has three other ATS 2020 items: not ready to quit, duration, psychiatric illness)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-58",
+   "system": "Respirology",
+   "topic": "ILD HRCT: alternative-diagnosis pattern",
+   "kind": "diagnosis",
+   "tags": [
+    "diagnosis"
+   ],
+   "stem": "66F w/ 2 y of dyspnea. Keeps pet birds. Crackles at both bases.\n\nHRCT: upper- and mid-zone reticulation w/ traction bronchiectasis; lobular areas of low attenuation, ground glass and normal lung (three densities) on expiratory images. No honeycombing.",
+   "lead": "Best classification of this HRCT pattern?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Probable UIP",
+     "explanation": "Basal subpleural reticulation w/ traction bronchiectasis, no honeycombing."
+    },
+    {
+     "label": "B",
+     "text": "Organizing pneumonia",
+     "explanation": "Consolidation, not fibrosis with air trapping."
+    },
+    {
+     "label": "C",
+     "text": "Alternative diagnosis (suggests fibrotic HP)",
+     "explanation": "Correct: upper/mid-zone predominance and three-density sign."
+    },
+    {
+     "label": "D",
+     "text": "UIP",
+     "explanation": "Requires basal, subpleural honeycombing."
+    },
+    {
+     "label": "E",
+     "text": "Indeterminate for UIP",
+     "explanation": "Fibrosis without features of UIP or an alternative diagnosis."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ATS/ERS/JRS/ALAT 2022: HRCT features suggesting an alternative diagnosis to IPF include upper/mid-lung predominance, mosaic attenuation with a three-density sign (fibrotic HP), peribronchovascular predominance with subpleural sparing (NSIP) and predominant ground glass. Here, look for the antigen (birds), consider BAL, and discuss at MDD.",
+   "references": [
+    {
+     "title": "Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis in Adults: ATS/ERS/JRS/ALAT Guideline (2022)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=three%2Ddensity%20sign%20%28consider%20HP%29",
+     "supports": "HRCT Table 3: alternative-diagnosis features (mosaic attenuation/three-density sign → HP)"
+    }
+   ],
+   "source": {
+    "book": "ATS/ERS/JRS/ALAT IPF/PPF 2022"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Highlight link: 'three-density sign' first occurs in the Figure 5 legend (HP-UIP image), before Table 3. Table 3 contains 'Mosaic attenuation or three-density sign (consider HP)' (verified once).",
+     "Table 3 also lists 'Upper or mid lung' (fibrotic HP, CTD-ILD, sarcoidosis) and 'Peribronchovascular predominant with subpleural sparing (consider NSIP)': explanation supported.",
+     "Option A explanation omits traction bronchiectasis, which defines probable UIP (Table 3)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-59",
+   "system": "Respirology",
+   "topic": "COPD: Tx that reduces mortality",
+   "kind": "pharmacology",
+   "tags": [
+    "pharmacology"
+   ],
+   "stem": "70M w/ COPD (FEV1 45%), mMRC 2, 2 moderate exacerbations in past y despite LAMA/LABA. Asks whether any COPD medication prolongs survival.",
+   "lead": "Per CTS 2023, which maintenance Tx has been shown to reduce all-cause mortality?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Maintenance prednisone",
+     "explanation": "CTS recommends against maintenance oral steroids."
+    },
+    {
+     "label": "B",
+     "text": "LAMA/LABA/ICS triple therapy",
+     "explanation": "Correct: recommended over LAMA/LABA to reduce mortality."
+    },
+    {
+     "label": "C",
+     "text": "Theophylline add-on",
+     "explanation": "CTS recommends against theophylline."
+    },
+    {
+     "label": "D",
+     "text": "ICS/LABA",
+     "explanation": "No mortality advantage over triple; more pneumonia than LAMA/LABA."
+    },
+    {
+     "label": "E",
+     "text": "Add azithromycin to LAMA/LABA",
+     "explanation": "Reduces exacerbations; no proven mortality benefit."
+    }
+   ],
+   "answer": "B",
+   "explanation": "CTS 2023 recommends LAMA/LABA/ICS triple therapy over LAMA/LABA to reduce all-cause mortality (strong, moderate certainty) in COPD with FEV1 <80%, dyspnea (mMRC ≥2/CAT ≥10) and high exacerbation risk; it also suggests triple over ICS/LABA (weak). It recommends against theophylline and maintenance oral corticosteroids. Smoking cessation, LTOT and rehab also matter.",
+   "references": [
+    {
+     "title": "2023 Canadian Thoracic Society Guideline on Pharmacotherapy in Patients With Stable COPD",
+     "url": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=10",
+     "supports": "Rec P.3.A: triple therapy over LAMA/LABA to reduce mortality (p. 10)"
+    }
+   ],
+   "source": {
+    "book": "CTS COPD Pharmacotherapy 2023"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Verified: PDF index 10 = printed p. 10 (no cover page; header '10 J. BOURBEAU ET AL.' precedes Table 3, which contains P.3.A). P.3.A: triple over LAMA/LABA to reduce mortality, strong recommendation, moderate certainty; population FEV1 <80%, CAT ≥10/mMRC ≥2, high exacerbation risk. 'recommend the use of LAMA/LABA/ICS triple combination therapy' is verbatim (appears in P.2.B, P.3.A, P.3.B). Recommendations against theophylline and maintenance OCS confirmed.",
+     "Duplication: same scenario and key (on LAMA/LABA with exacerbations → triple) as bank im-261215-04 (GOLD) and im-261214-35 (CTS). Only the mortality angle is new; the stem must make that the decision.",
+     "Stem says 'which inhaler option' but options A and C are not inhalers; LAMA monotherapy (E) is a weak distractor."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-60",
+   "system": "Respirology",
+   "topic": "Asthma: follow-up after ED visit",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "28M w/ asthma treated in ED for a moderate exacerbation; now PEF 80% predicted. Discharged on prednisone and budesonide-formoterol MART.",
+   "lead": "Per GINA 2026, when should follow-up occur?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Within 2–7 d",
+     "explanation": "Correct: early review after an exacerbation."
+    },
+    {
+     "label": "B",
+     "text": "At 12 mo",
+     "explanation": "Far too late."
+    },
+    {
+     "label": "C",
+     "text": "Only if Sx recur",
+     "explanation": "Scheduled early review is advised."
+    },
+    {
+     "label": "D",
+     "text": "At 3 mo",
+     "explanation": "Too late for post-exacerbation review."
+    },
+    {
+     "label": "E",
+     "text": "Within 4–6 wk",
+     "explanation": "Too late; misses early relapse."
+    }
+   ],
+   "answer": "A",
+   "explanation": "GINA 2026: after an asthma exacerbation, arrange follow-up within 2–7 days for adults (2–5 days for children), in person if feasible. Review symptom control, risk factors, inhaler technique, adherence and the action plan, and ensure ICS-containing treatment continues. An exacerbation marks increased future risk.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=37",
+     "supports": "Follow-up after exacerbation: adults within 2–7 days (printed p. 37)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified: printed p. 37 (Figure 9 flowchart) contains 'Arrange follow-up: adults within 2–7 days; children 2–5 days' (verbatim); p. 36 adds '(in person, if feasible)'. #page=37 correct (index = printed).",
+     "Minor overlap: bank im-261214-55 ends 'review within 1 week'; consistent, but the teaching point here is the timing itself."
+    ]
+   }
   }
  ],
- "version": "2026-12-15 06:43",
+ "version": "2026-12-15 06:59",
  "generator": {
   "type": "de-novo-rcpsc-im",
   "runs": [
@@ -8019,6 +8876,13 @@
    },
    {
     "at": "2026-12-15 06:43",
+    "questions": 15,
+    "systems": {
+     "Respirology": 15
+    }
+   },
+   {
+    "at": "2026-12-15 06:59",
     "questions": 15,
     "systems": {
      "Respirology": 15
