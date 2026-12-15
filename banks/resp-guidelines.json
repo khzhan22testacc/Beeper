@@ -11581,9 +11581,793 @@
      "Duplication: procalcitonin-not-recommended in COPD exacerbation is already taught in bank im-261214-76 (option B) and in CAP items im-261214-34/-68; distractor A and the explanation's last sentence repeat it. 'Cultures not needed in outpatients' is also in im-261214-76 option D explanation, but the inpatient frequent-exacerbator indication is new."
     ]
    }
+  },
+  {
+   "id": "im-261215-111",
+   "system": "Respirology",
+   "topic": "Spirometry: LLN vs fixed ratio",
+   "kind": "diagnosis",
+   "tags": [
+    "diagnosis"
+   ],
+   "stem": "81F never-smoker, preop assessment for hip replacement. No cough or dyspnea.\n\nPost-bronchodilator spirometry:\nFEV1/FVC 0.68 (z-score −1.2)\nFEV1 z-score −0.9\nFVC z-score −0.6",
+   "lead": "Interpretation per ERS/ATS 2022?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Mild obstruction",
+     "explanation": "Ratio is above the LLN (z > −1.645); the fixed 0.70 cut-off overcalls obstruction in older adults."
+    },
+    {
+     "label": "B",
+     "text": "Normal spirometry",
+     "explanation": "Correct: all values within normal limits for her age."
+    },
+    {
+     "label": "C",
+     "text": "Restriction",
+     "explanation": "FVC is normal, and restriction needs a reduced TLC."
+    },
+    {
+     "label": "D",
+     "text": "PRISm",
+     "explanation": "Needs a reduced FEV1 with a preserved ratio; her FEV1 is normal."
+    },
+    {
+     "label": "E",
+     "text": "Mixed defect",
+     "explanation": "Needs both FEV1/FVC and TLC below the LLN."
+    }
+   ],
+   "answer": "B",
+   "explanation": "ERS/ATS 2022 defines obstruction as FEV1/FVC below the lower limit of normal (5th percentile, z < −1.645) and strongly discourages the fixed 0.70 cut-off, which overdiagnoses obstruction in older adults and misses it in younger ones. Her ratio of 0.68 is normal for her age. GOLD uses 0.7 to diagnose COPD only with symptoms and exposure; she has neither.",
+   "references": [
+    {
+     "title": "ERS/ATS technical standard on interpretive strategies for routine lung function tests (2022)",
+     "url": "https://publications.ersnet.org/content/erj/60/1/2101499#:~:text=obstructive%20ventilatory%20impairment%20is%20defined%20by",
+     "supports": "Obstruction = FEV1/FVC below LLN; fixed 0.70 discouraged"
+    }
+   ],
+   "source": {
+    "book": "ERS/ATS PFT Interpretation 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy confirmed: ERS/ATS 2022 defines obstruction as FEV1/FVC below the LLN and says the 0.70 cut-off is 'strongly discouraged'. It cites systematic misinterpretation in women, children and older adults. The draft's 'overdiagnoses in older adults' is a fair paraphrase. Ratio 0.68 with z -1.2 is plausible for an 81F.",
+     "Single best answer: B is clear. D and E are weak distractors but acceptable.",
+     "Level/yield: high-yield, PGY1-2 appropriate. Format OK: stem 23 words, explanation 59 words.",
+     "Duplication: none in resp-guidelines.json. Shares the LLN concept with im-261215-116 in this draft, but the teaching points differ (fixed ratio vs mixed defect).",
+     "Link check: PASS. 'obstructive ventilatory impairment is defined by' appears verbatim. Its first occurrence is the definition sentence 'An obstructive ventilatory impairment is defined by FEV1/FVC (or VC) below the LLN'. No earlier occurrence in the abstract or tables. The offset-100000 portion is references only."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-112",
+   "system": "Respirology",
+   "topic": "Bronchodilator response: % predicted",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "76F, 150 cm, w/ intermittent wheeze. Spirometry:\n\nFEV1 pre-BD 1.00 L\nFEV1 post-BD 1.18 L\nPredicted FEV1 1.60 L\nFVC unchanged",
+   "lead": "Per ERS/ATS 2022, the bronchodilator response is:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Negative: rise <200 mL",
+     "explanation": "The 200 mL criterion is no longer recommended by ERS/ATS 2022."
+    },
+    {
+     "label": "B",
+     "text": "Negative: rise <12% of baseline",
+     "explanation": "Arithmetic error: 180 mL is 18% of baseline, and baseline % is no longer the criterion."
+    },
+    {
+     "label": "C",
+     "text": "Positive: rise >10% of predicted",
+     "explanation": "Correct: 0.18 ÷ 1.60 = 11% of predicted."
+    },
+    {
+     "label": "D",
+     "text": "Uninterpretable without FVC rise",
+     "explanation": "A response in FEV1 or FVC suffices."
+    },
+    {
+     "label": "E",
+     "text": "Positive only if repeated on another day",
+     "explanation": "A single valid test is interpreted on its own."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ERS/ATS 2022 defines a positive bronchodilator response as a change in FEV1 or FVC >10% of the patient's predicted value; the older ≥12% and ≥200 mL criteria are no longer recommended because they depend on baseline and disadvantage small or older patients. Here 0.18 ÷ 1.60 L = 11%. GINA 2026 still uses ≥12% and ≥200 mL from baseline to support an asthma Dx, so know both.",
+   "references": [
+    {
+     "title": "ERS/ATS technical standard on interpretive strategies for routine lung function tests (2022)",
+     "url": "https://publications.ersnet.org/content/erj/60/1/2101499#:~:text=indicates%20a%20positive%20response",
+     "supports": "BDR = change >10% of predicted value"
+    }
+   ],
+   "source": {
+    "book": "ERS/ATS PFT Interpretation 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Arithmetic correct: 1.18 - 1.00 = 0.18 L. 0.18 / 1.60 = 11.25% of predicted, which is >10% (positive). It is 18% of baseline, so option B's explanation is correct. 180 mL is <200 mL, so the patient is 'negative' by the old criteria: a good discriminating case.",
+     "Accuracy confirmed: ERS/ATS 2022 says 'A change >10% of the predicted value indicates a positive response'. The 2005 combined absolute and relative criterion is no longer recommended. GINA 2026 Summary Guide (p.8, Table 1) still uses >=12% and >=200 mL from baseline, so the 'know both' line is correct.",
+     "Single best answer: C, because the lead specifies ERS/ATS 2022. Option E is a weak distractor.",
+     "Duplication: complements bank im-261215-16 (GINA >=12%/200 mL) and does not repeat it.",
+     "Link check: PASS. 'indicates a positive response' first occurs in the BDR section's opening sentence. Table 1 uses different wording."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-113",
+   "system": "Respirology",
+   "topic": "DLCO: hemoglobin adjustment",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "62F w/ exertional dyspnea and menorrhagia. Normal CXR.\n\nSpirometry and TLC normal\nDLCO 58% predicted (unadjusted)\nHb 78 g/L",
+   "lead": "Most appropriate next step in interpreting the DLCO?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Adjust the DLCO reference for Hb",
+     "explanation": "Correct: anemia lowers DLCO; interpret the Hb-adjusted value."
+    },
+    {
+     "label": "B",
+     "text": "Report pulmonary vascular disease",
+     "explanation": "Premature: anemia alone can explain a low DLCO."
+    },
+    {
+     "label": "C",
+     "text": "Repeat DLCO after bronchodilator",
+     "explanation": "Bronchodilators don't affect gas transfer interpretation."
+    },
+    {
+     "label": "D",
+     "text": "Report early ILD",
+     "explanation": "Premature, and HRCT would be needed; correct for Hb first."
+    },
+    {
+     "label": "E",
+     "text": "Report KCO only",
+     "explanation": "KCO is also lowered by anemia; it doesn't remove the Hb effect."
+    }
+   ],
+   "answer": "A",
+   "explanation": "ERS/ATS 2022 recommends adjusting the DLCO reference value for measured hemoglobin: anemia lowers DLCO and polycythemia raises it. Her Hb of 78 g/L may explain much of the reduction. Interpret the Hb-adjusted value before investigating ILD or pulmonary vascular disease, and treat the anemia.",
+   "references": [
+    {
+     "title": "ERS/ATS technical standard on interpretive strategies for routine lung function tests (2022)",
+     "url": "https://publications.ersnet.org/content/erj/60/1/2101499#:~:text=adjusted%20for%20measured%20haemoglobin",
+     "supports": "Adjust DLCO reference value for Hb"
+    }
+   ],
+   "source": {
+    "book": "ERS/ATS PFT Interpretation 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy confirmed: 'It is recommended that the reference value be adjusted for measured haemoglobin concentration.' As a check, the Hb-adjusted predicted for Hb 7.8 g/dL (women) is about 0.74 x predicted, so her DLCO is about 79% of the adjusted predicted. That supports the stem's point.",
+     "Single best answer: A is clear. Option C (post-BD DLCO) is a weak filler distractor.",
+     "Level/yield: reasonable PFT interpretation point. Format OK.",
+     "Duplication: none in the bank. Mild overlap with im-261215-114, whose explanation lists anemia as a cause of low DLCO with normal VA. Acceptable.",
+     "Link check: PASS. 'adjusted for measured haemoglobin' first occurs in the DLCO special-considerations recommendation. An earlier sentence uses different wording ('adjusted for haemoglobin content'), so it does not match."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-114",
+   "system": "Respirology",
+   "topic": "Isolated low DLCO",
+   "kind": "diagnosis",
+   "tags": [
+    "diagnosis"
+   ],
+   "stem": "52F never-smoker w/ 6 mo of progressive exertional dyspnea. Lungs clear; HRCT normal.\n\nSpirometry normal\nTLC 96% predicted; VA normal\nDLCO 48% predicted (Hb-adjusted)\nHb 136 g/L",
+   "lead": "This PFT pattern most suggests:",
+   "options": [
+    {
+     "label": "A",
+     "text": "Neuromuscular weakness",
+     "explanation": "Reduces volumes (low VA, TLC), not DLCO with normal volumes."
+    },
+    {
+     "label": "B",
+     "text": "Obesity",
+     "explanation": "Lowers ERV/FRC; DLCO is normal or high."
+    },
+    {
+     "label": "C",
+     "text": "Asthma",
+     "explanation": "DLCO is normal or high in asthma."
+    },
+    {
+     "label": "D",
+     "text": "Chest wall restriction",
+     "explanation": "Low TLC and VA; DLCO near normal."
+    },
+    {
+     "label": "E",
+     "text": "Pulmonary vascular disease",
+     "explanation": "Correct: low DLCO w/ normal VA, Hb and HRCT."
+    }
+   ],
+   "answer": "E",
+   "explanation": "A low DLCO with normal VA (normal spirometry and volumes) points to pulmonary vascular disease (e.g. PAH, CTEPH), emphysema with preserved volumes, or anemia (ERS/ATS 2022). With normal Hb and a normal HRCT, investigate for pulmonary hypertension: TTE, then V/Q scan.",
+   "references": [
+    {
+     "title": "ERS/ATS technical standard on interpretive strategies for routine lung function tests (2022)",
+     "url": "https://publications.ersnet.org/content/erj/60/1/2101499#:~:text=consistent%20with%20pulmonary%20vascular%20impairment",
+     "supports": "Low DLCO + normal VA → vascular impairment, emphysema or anemia"
+    }
+   ],
+   "source": {
+    "book": "ERS/ATS PFT Interpretation 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy confirmed: Figure 11 legend says that with low DLCO and normal VA the pattern is 'consistent with pulmonary vascular impairment, emphysema with preserved lung volume or anaemia'. Normal Hb and HRCT in a never-smoker leave pulmonary vascular disease as the answer. The work-up order (TTE, then V/Q) is consistent with PH guidance.",
+     "Single best answer: E is clear.",
+     "Duplication: the bank has im-261214-66 (TTE for suspected PH in sarcoid) and im-261215-12 (DLCO pre-resection), but neither teaches this pattern. Mild within-draft overlap with -113 (anemia).",
+     "Link check: PASS. 'consistent with pulmonary vascular impairment' appears only once, in the Figure 11 caption. That caption is the supporting text: an interpretive algorithm, not a formal recommendation, but it is the only and correct location."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-115",
+   "system": "Respirology",
+   "topic": "Flow-volume loop: fixed obstruction",
+   "kind": "diagnosis",
+   "tags": [
+    "diagnosis"
+   ],
+   "stem": "56M, 3 mo after a 2-wk ICU stay w/ intubation, then tracheostomy (now decannulated). Progressive exertional dyspnea and noisy breathing.\n\nFlow-volume loop: flattened plateau of both inspiratory and expiratory limbs",
+   "lead": "Most likely Dx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Fixed upper airway obstruction",
+     "explanation": "Correct: e.g. post-intubation tracheal stenosis."
+    },
+    {
+     "label": "B",
+     "text": "Variable extrathoracic obstruction",
+     "explanation": "Gives an inspiratory plateau only (e.g. vocal cord paralysis)."
+    },
+    {
+     "label": "C",
+     "text": "Variable intrathoracic obstruction",
+     "explanation": "Gives an expiratory plateau only."
+    },
+    {
+     "label": "D",
+     "text": "COPD",
+     "explanation": "Causes a concave ('scooped') expiratory limb, not plateaus."
+    },
+    {
+     "label": "E",
+     "text": "Respiratory muscle weakness",
+     "explanation": "Reduces volumes and peak flows without plateaus on both limbs."
+    }
+   ],
+   "answer": "A",
+   "explanation": "A plateau on both the inspiratory and expiratory limbs of the flow-volume loop suggests fixed central or upper airway obstruction, here post-intubation tracheal stenosis (ERS/ATS 2022). An inspiratory plateau alone suggests variable extrathoracic obstruction (e.g. vocal cord paralysis). Confirm with CT and bronchoscopy.",
+   "references": [
+    {
+     "title": "ERS/ATS technical standard on interpretive strategies for routine lung function tests (2022)",
+     "url": "https://publications.ersnet.org/content/erj/60/1/2101499#:~:text=fixed%20central%20or%20upper%20airway%20obstruction",
+     "supports": "Plateau in both inspiratory and expiratory flows = fixed central/upper airway obstruction"
+    }
+   ],
+   "source": {
+    "book": "ERS/ATS PFT Interpretation 2022"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy confirmed: ERS/ATS 2022 says a repeatable plateau in both forced inspiratory and expiratory flows suggests 'fixed central or upper airway obstruction'. An inspiratory plateau alone suggests variable extrathoracic obstruction, and an expiratory plateau alone suggests variable intrathoracic obstruction.",
+     "Single best answer: A is clear. Classic and high-yield.",
+     "Link check: FAIL (imprecise). The current fragment 'variable extrathoracic upper airway obstruction' snaps to the inspiratory-plateau sentence, not the keyed fixed-obstruction sentence. 'fixed central or upper airway obstruction' appears exactly once on the page, in that paragraph, so use it. The Figure 9 caption uses 'fixed large/central airway obstruction', which does not match."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-116",
+   "system": "Respirology",
+   "topic": "PFTs: mixed defect",
+   "kind": "diagnosis",
+   "tags": [
+    "diagnosis"
+   ],
+   "stem": "68M, 40 pack-years, w/ rheumatoid arthritis; worsening exertional dyspnea and bibasilar crackles.\n\nFEV1/FVC z-score −2.6\nFVC z-score −2.4\nTLC z-score −2.2",
+   "lead": "Interpretation?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Obstruction w/ air trapping only",
+     "explanation": "Air trapping lowers FVC but leaves TLC normal or high."
+    },
+    {
+     "label": "B",
+     "text": "Pure restriction",
+     "explanation": "The ratio is below the LLN, so obstruction is present too."
+    },
+    {
+     "label": "C",
+     "text": "Non-specific pattern",
+     "explanation": "Needs a normal FEV1/FVC and normal TLC."
+    },
+    {
+     "label": "D",
+     "text": "Mixed obstructive-restrictive defect",
+     "explanation": "Correct: FEV1/FVC and TLC both below the LLN."
+    },
+    {
+     "label": "E",
+     "text": "PRISm",
+     "explanation": "Requires a preserved FEV1/FVC."
+    }
+   ],
+   "answer": "D",
+   "explanation": "A mixed defect is defined by both FEV1/FVC and TLC below the LLN (ERS/ATS 2022). A low FVC with a low ratio can reflect air trapping alone, so only TLC tells them apart. Here TLC is reduced, suggesting coexisting restriction (e.g. RA-associated ILD): get an HRCT.",
+   "references": [
+    {
+     "title": "ERS/ATS technical standard on interpretive strategies for routine lung function tests (2022)",
+     "url": "https://publications.ersnet.org/content/erj/60/1/2101499#:~:text=is%20defined%20physiologically%20when%20both",
+     "supports": "Mixed defect: FEV1/FVC and TLC < LLN"
+    }
+   ],
+   "source": {
+    "book": "ERS/ATS PFT Interpretation 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy confirmed: the mixed defect 'is defined physiologically when both FEV1/FVC and TLC are below the LLN (5th percentile)'. The text also notes that a low FVC cannot establish restriction without TLC.",
+     "Single best answer: D is clear. Minor cue: D is the longest option, but it is acceptable.",
+     "Duplication: none in the bank.",
+     "Link check: PASS. 'is defined physiologically when both' appears once, in the mixed ventilatory impairment section."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-117",
+   "system": "Respirology",
+   "topic": "IPF: antifibrotic therapy",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "66F w/ 2 y of exertional dyspnea and dry cough. Bibasilar crackles, clubbing. No exposures, culprit drugs or CTD features. HRCT: UIP pattern; multidisciplinary discussion confirms IPF.\n\nFVC 80% predicted\nDLCO 60% predicted",
+   "lead": "Best Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Prednisone 0.5 mg/kg daily",
+     "explanation": "Corticosteroids don't help IPF and cause harm."
+    },
+    {
+     "label": "B",
+     "text": "Observe until FVC declines",
+     "explanation": "Antifibrotics are indicated at diagnosis; lost lung function isn't regained."
+    },
+    {
+     "label": "C",
+     "text": "Nintedanib or pirfenidone",
+     "explanation": "Correct: antifibrotic therapy slows FVC decline in IPF."
+    },
+    {
+     "label": "D",
+     "text": "Mycophenolate",
+     "explanation": "Used in CTD-ILD, not IPF."
+    },
+    {
+     "label": "E",
+     "text": "Inhaled N-acetylcysteine",
+     "explanation": "No proven benefit in IPF."
+    }
+   ],
+   "answer": "C",
+   "explanation": "Antifibrotic therapy (nintedanib or pirfenidone; nerandomilast is a newer option) is indicated for patients diagnosed with IPF, even with preserved FVC; both slow FVC decline (ATS/ERS/JRS/ALAT, restated in 2022). Don't wait for documented progression. Corticosteroids and immunosuppressants aren't recommended for IPF. Add pulmonary rehab and O2 if hypoxemic.",
+   "references": [
+    {
+     "title": "ATS/ERS/JRS/ALAT 2022: IPF (an update) and progressive pulmonary fibrosis in adults",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=Antifibrotic%20treatment%20is%20indicated%20for%20patients%20diagnosed%20with%20IPF",
+     "supports": "Antifibrotic treatment indicated for IPF"
+    }
+   ],
+   "source": {
+    "book": "ATS/ERS/JRS/ALAT IPF/PPF 2022"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy confirmed: the PMC9851481 Figure 12 legend says 'Antifibrotic treatment is indicated for patients diagnosed with IPF'. Monitoring every 3-6 months (Figure 11 legend) is also supported.",
+     "Duplication: the teaching point is new, but the vignette (71M, newly diagnosed IPF, FVC 72%, DLCO 55%) matches bank im-261215-70 almost exactly. That bank stem says 'starting nintedanib', and so does im-261214-07's ('Starting nintedanib'). Residents who have seen those will recognize the case and its answer. Change the demographics and values.",
+     "Explanation's closing line about follow-up every 3-6 months restates bank im-261215-70. Trim it.",
+     "Currency: nerandomilast is a newer antifibrotic for IPF (the bank mentions it for PPF in im-261214-06). Option C stays correct, but a brief mention keeps the explanation current.",
+     "Link check: PASS. The page was opened at https://pmc.ncbi.nlm.nih.gov/articles/9851481 (the same article as the draft's /PMC9851481/ URL; the direct fetch was not permitted, so it was reached via search). The exact string appears once, in the Figure 12 legend, with no earlier occurrence."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-118",
+   "system": "Respirology",
+   "topic": "Life-threatening acute asthma",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "29F in ED w/ acute asthma. After 1 h of salbutamol, ipratropium, O2 and IV methylprednisolone: drowsy, speaking single words, quiet chest.\n\nHR 132, RR 34, SpO2 89% on 6 L/min\nABG: PaCO2 46 mmHg",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "IV lorazepam for distress",
+     "explanation": "Sedatives are contraindicated in acute asthma."
+    },
+    {
+     "label": "B",
+     "text": "Transfer to ICU",
+     "explanation": "Correct: drowsiness and a silent chest mean life-threatening asthma."
+    },
+    {
+     "label": "C",
+     "text": "Ward admission, salbutamol q1h",
+     "explanation": "Underestimates severity; she's tiring."
+    },
+    {
+     "label": "D",
+     "text": "BPAP on the ward",
+     "explanation": "Not a substitute for ICU care in life-threatening asthma."
+    },
+    {
+     "label": "E",
+     "text": "IV aminophylline",
+     "explanation": "Not recommended: poor efficacy and safety."
+    }
+   ],
+   "answer": "B",
+   "explanation": "Drowsiness, confusion or a silent chest signal life-threatening asthma: transfer to intensive care (GINA 2026). A normal or rising PaCO2 (esp. >45 mmHg) in a tachypneic patient signals respiratory failure. Don't give sedatives. Continue SABA, ipratropium, controlled O2 (SpO2 92–95%) and systemic corticosteroids while arranging ICU care.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=35",
+     "supports": "Transfer to ICU if drowsy, confused or silent chest; no sedatives"
+    },
+    {
+     "title": "GINA 2026 Summary Guide",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=36",
+     "supports": "Severity criteria (Figure 9)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy confirmed: GINA 2026 Summary Guide p.35 says 'Transfer to intensive care if the patient is drowsy, confused, or has a silent chest' and 'Do not use sedatives' (under the 'Managing exacerbations in primary care' heading). Figure 9 (pp.36-37) lists drowsy/confused/silent chest as life-threatening and gives an O2 target of 92-95%.",
+     "Unsupported by the cited source: the Summary Guide has no PaCO2 threshold and does not mention aminophylline in acute care. The full GINA report does: normal or increased PaCO2 (esp. >45 mmHg) indicates respiratory failure, and IV aminophylline is not recommended. That content is acceptable, but VBG pCO2 48 mmHg is near-normal for venous blood (venous runs about 4-6 mmHg above arterial), so it is a weak data point. Use an ABG.",
+     "Option A ('lorazepam for agitation') conflicts with a drowsy patient. Reword it.",
+     "Duplication: the bank covers the O2 target (im-261215-27), ipratropium (im-261215-81) and aminophylline in an explanation (im-261215-97), but not ICU triage. OK.",
+     "Link check: PASS. #page=35 = printed p.35 (index = printed for the Summary Guide) and contains the ICU/sedative text. #page=36 = Figure 9."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-119",
+   "system": "Respirology",
+   "topic": "Asthma: risk factors for severe exacerbation",
+   "kind": "guideline",
+   "tags": [
+    "guideline"
+   ],
+   "stem": "34F w/ asthma, currently well controlled on as-needed budesonide-formoterol. Reviewing her future risk.",
+   "lead": "Which feature most increases her risk of a severe exacerbation?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Past ICU intubation for asthma",
+     "explanation": "Correct: a major risk factor for severe exacerbations and asthma death."
+    },
+    {
+     "label": "B",
+     "text": "Childhood-onset asthma",
+     "explanation": "Not a listed risk factor for exacerbations."
+    },
+    {
+     "label": "C",
+     "text": "Exercise-induced Sx",
+     "explanation": "Common, and not itself a risk factor for severe exacerbations."
+    },
+    {
+     "label": "D",
+     "text": "Blood eosinophils 0.1 ×10⁹/L",
+     "explanation": "Elevated, not low, eosinophils increase risk."
+    },
+    {
+     "label": "E",
+     "text": "Family h/o asthma",
+     "explanation": "Relevant to diagnosis, not exacerbation risk."
+    }
+   ],
+   "answer": "A",
+   "explanation": "A history of intubation or ICU admission for asthma is a major risk factor for future severe exacerbations and asthma death, even when current symptoms are controlled (GINA 2026). Others include a severe exacerbation in the past year, no or inadequate ICS, SABA overuse, low FEV1, type 2 inflammation, psychosocial problems, food allergy and pregnancy. These patients need ICS-containing Tx, an action plan and closer review.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=12",
+     "supports": "Risk factors for exacerbations (Table 2)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy confirmed: GINA 2026 Summary Guide p.12 Table 2 lists 'severe exacerbation in past year or lifetime history of intubation or ICU admission for asthma'. Every factor in the explanation's list (food allergy, pregnancy, psychosocial, low FEV1 esp. <60%, type 2 markers) is in the table.",
+     "Single best answer: A is clear. It is fairly easy but high-yield.",
+     "Duplication: none in the bank. im-261215-60 mentions that exacerbations mark future risk, but it is a different point.",
+     "Link check: PASS. #page=12 = printed p.12, Table 2."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-120",
+   "system": "Respirology",
+   "topic": "Advanced COPD: palliative breathlessness",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "78M w/ very severe COPD (FEV1 22% predicted) on triple therapy; completed pulmonary rehab. Dyspnea at rest despite optimal Tx; goals now comfort-focused.\n\nSpO2 95% RA",
+   "lead": "Most appropriate addition for breathlessness?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Lorazepam PRN",
+     "explanation": "No evidence of benefit for breathlessness; adds sedation."
+    },
+    {
+     "label": "B",
+     "text": "Daily prednisone 10 mg",
+     "explanation": "No benefit for breathlessness; long-term OCS causes harm."
+    },
+    {
+     "label": "C",
+     "text": "Add theophylline",
+     "explanation": "Little benefit, toxicity and interactions."
+    },
+    {
+     "label": "D",
+     "text": "Facial fan and low-dose opioid",
+     "explanation": "Correct: both can relieve breathlessness."
+    },
+    {
+     "label": "E",
+     "text": "Double the ICS dose",
+     "explanation": "Doesn't relieve dyspnea; adds pneumonia risk."
+    }
+   ],
+   "answer": "D",
+   "explanation": "In advanced COPD with refractory breathlessness, a fan blowing air onto the face and opiates can relieve breathlessness (GOLD 2027), though trials of regular morphine are mixed: start low and monitor. There's no evidence that benzodiazepines help. Pair symptom control with advance care planning.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=103",
+     "supports": "Opiates and fans can relieve breathlessness (printed p. 92)"
+    },
+    {
+     "title": "GOLD 2027 Report",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=104",
+     "supports": "No benefit of benzodiazepines (printed p. 93)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy problem: GOLD 2027 p.92 states 'Oxygen may offer some benefit even if the patient is not hypoxemic (SpO2 > 92%)'. Option B's explanation ('O2 doesn't relieve dyspnea without hypoxemia') and the explanation's line 'O2 is for hypoxemia' contradict the cited source. With SpO2 92% RA, B is defensible. Replace option B.",
+     "Otherwise confirmed: the opiates/fans sentence is on p.92. Morphine evidence is mixed: one study shows benefit, but an RCT of extended-release morphine showed no benefit vs placebo. 'There is no evidence for a beneficial effect of benzodiazepines' is on p.93.",
+     "Minor cue: D is the longest option and the only compound option.",
+     "Duplication: none in the bank (no palliative dyspnea item).",
+     "Link check: PASS. #page=103 = printed p.92 (+11), with the '92' marker preceding the palliative text near offset ~300000. #page=104 = printed p.93, which has the benzodiazepine sentence."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-121",
+   "system": "Respirology",
+   "topic": "CAP: influenza testing",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "66M admitted in January w/ CAP; RLL consolidation. Influenza is circulating locally.",
+   "lead": "Which influenza test is recommended?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Rapid antigen test",
+     "explanation": "Poor sensitivity; a negative result doesn't exclude influenza."
+    },
+    {
+     "label": "B",
+     "text": "Influenza serology",
+     "explanation": "Retrospective; doesn't guide acute care."
+    },
+    {
+     "label": "C",
+     "text": "Viral culture",
+     "explanation": "Too slow to guide treatment."
+    },
+    {
+     "label": "D",
+     "text": "No testing in nonsevere CAP",
+     "explanation": "Testing is recommended when influenza is circulating."
+    },
+    {
+     "label": "E",
+     "text": "Rapid molecular assay (NAAT)",
+     "explanation": "Correct: preferred over antigen testing."
+    }
+   ],
+   "answer": "E",
+   "explanation": "When influenza is circulating in the community, ATS/IDSA 2019 recommends testing adults with CAP for influenza with a rapid molecular assay (nucleic acid amplification test), preferred over a rapid antigen test, which has poor sensitivity. A positive result guides antiviral therapy and isolation.",
+   "references": [
+    {
+     "title": "ATS/IDSA 2019: Diagnosis and treatment of adults with community-acquired pneumonia",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=When%20influenza%20viruses%20are%20circulating%20in%20the%20community",
+     "supports": "Test with rapid molecular assay when influenza circulating"
+    }
+   ],
+   "source": {
+    "book": "ATS/IDSA CAP 2019"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy confirmed: ATS/IDSA 2019 Question 4 says that when influenza viruses are circulating, test with a rapid molecular assay (NAAT) in preference to an antigen test. This is a strong recommendation with moderate-quality evidence. As far as I know the 2025 ATS CAP update did not change it.",
+     "Single best answer: E is clear.",
+     "Duplication: bank im-261214-62 (treat influenza-positive CAP) and im-261214-04/16 (viral-positive CAP antibiotics) cover different points.",
+     "Link check: PASS. The page was opened at https://pmc.ncbi.nlm.nih.gov/articles/6812437 (the same article as the draft's /PMC6812437/ URL). The phrase occurs once, in the Question 4 recommendation, and not in the abstract or Table 2."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-122",
+   "system": "Respirology",
+   "topic": "Pleural infection: culture bottles",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "57M w/ LLL pneumonia, still febrile on day 4 of ceftriaxone. US: moderate L effusion, no septations. Diagnostic thoracentesis planned.",
+   "lead": "Best way to send fluid for microbiology?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Plain sterile tube only",
+     "explanation": "Lower culture yield than adding blood culture bottles."
+    },
+    {
+     "label": "B",
+     "text": "Blood culture bottles plus plain tube",
+     "explanation": "Correct: increases microbiological yield."
+    },
+    {
+     "label": "C",
+     "text": "Swab dipped in fluid",
+     "explanation": "Poor yield; not recommended."
+    },
+    {
+     "label": "D",
+     "text": "Refrigerate overnight, then send",
+     "explanation": "Delays processing and lowers yield."
+    },
+    {
+     "label": "E",
+     "text": "Gram stain only",
+     "explanation": "Culture is needed to guide Abx."
+    }
+   ],
+   "answer": "B",
+   "explanation": "In suspected pleural infection, BTS 2023 strongly recommends sending pleural fluid in blood culture bottles as well as a plain sterile container, which increases the microbiological yield; pleural cultures are often negative otherwise. Also send fluid for pH, LDH, glucose and protein.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for pleural disease (2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=Pleural%20fluid%20should%20be%20sent%20in%20both%20plain%20and%20blood%20culture",
+     "supports": "Plain and blood culture bottles in suspected pleural infection"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy confirmed: BTS 2023 says 'Pleural fluid should be sent in both plain and blood culture bottle tubes in patients with suspected pleural infection' (Strong, by consensus). It sits under 'Investigation of the undiagnosed unilateral pleural effusion > Optimal volume and container', not the pleural infection section, but the wording matches the stem.",
+     "'pH (in a blood gas analyzer)' is not stated on the BTS 2023 Thorax page (the word 'analyser' does not appear). It is standard practice, but it is unsupported by the cited reference.",
+     "Level/yield: borderline. It is a practical bedside point, lower yield for the RC written exam.",
+     "Duplication: none in the bank. Mild within-draft overlap with im-261215-123 (blood gas analyzer).",
+     "Link check: PASS. The Thorax page is the guideline summary of recommendations and GPPs. The phrase appears once, as the recommendation statement itself."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-123",
+   "system": "Respirology",
+   "topic": "Pleural fluid pH: sample handling",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "Thoracentesis for a parapneumonic effusion. The pH sample was drawn into the syringe used for lidocaine.\n\nPleural pH 7.15\nGlucose 6.2 mmol/L\nLDH 310 U/L\nFluid clear; patient afebrile, improving",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Insert a chest drain",
+     "explanation": "The pH may be falsely low; the rest of the fluid is bland."
+    },
+    {
+     "label": "B",
+     "text": "Start intrapleural tPA/DNase",
+     "explanation": "No drain and no proven complicated effusion."
+    },
+    {
+     "label": "C",
+     "text": "Repeat pH on an uncontaminated sample",
+     "explanation": "Correct: lidocaine contamination lowers measured pH."
+    },
+    {
+     "label": "D",
+     "text": "Accept pH; repeat tap in 1 wk",
+     "explanation": "A contaminated result can't guide the drain decision; repeat now."
+    },
+    {
+     "label": "E",
+     "text": "Refer for VATS",
+     "explanation": "Not indicated for a likely uncomplicated effusion."
+    }
+   ],
+   "answer": "C",
+   "explanation": "Pleural fluid for pH must not be contaminated with local anesthetic or heparin, which lower the measured pH (BTS 2023). An unexpectedly low pH with otherwise bland fluid (normal glucose, low LDH) in an improving patient should be repeated before committing to a drain.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for pleural disease (2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=Pleural%20fluid%20samples%20taken%20for%20pH%20measurement",
+     "supports": "pH samples not contaminated with local anaesthetic or heparin"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy confirmed: the BTS 2023 GPP says pH samples should not be contaminated with local anaesthetic or heparin, and notes that delays affect pH. Rahman et al. 2008 (AJRCCM, PMC2643213) shows that lidocaine lowers pH in a dose-dependent way, while heparin's effect is small. The 'blood gas analyzer' detail (option D and the explanation) is not on the BTS 2023 page, but it is long-standing BTS practice. Optionally add PMC2643213 as a second reference.",
+     "Single best answer: C is clear. The stem strongly cues the answer (lidocaine syringe), which is acceptable for a teaching item.",
+     "Level/yield: moderate. A practical pitfall.",
+     "Duplication: bank im-261215-32 (low glucose when pH unavailable) and im-261214-21 (intermediate pH) are different points.",
+     "Link check: PASS. 'Pleural fluid samples taken for pH measurement' appears once, as the GPP."
+    ]
+   }
   }
  ],
- "version": "2026-12-15 10:23",
+ "version": "2026-12-15 13:30",
  "generator": {
   "type": "de-novo-rcpsc-im",
   "runs": [
@@ -11683,6 +12467,13 @@
     "questions": 6,
     "systems": {
      "Respirology": 6
+    }
+   },
+   {
+    "at": "2026-12-15 13:30",
+    "questions": 13,
+    "systems": {
+     "Respirology": 13
     }
    }
   ]
