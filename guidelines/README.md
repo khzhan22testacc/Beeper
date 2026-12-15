@@ -10,10 +10,10 @@ Last updated: December 2026
 
 ### COPD
 
-- **GOLD 2026 Report** (Global Initiative for Chronic Obstructive Lung Disease)
-  - Report and pocket guide: https://goldcopd.org/2026-gold-report-and-pocket-guide/
-  - Full report PDF: https://goldcopd.org/wp-content/uploads/2025/12/GOLD-REPORT-2026-v1.3-8Dec2025_WMV.pdf
-  - Note: the 2027 report was presented in November 2026 (LAMA now first-line for group A). Swap in the link once the full PDF is posted.
+- **GOLD 2027 Report** (Global Initiative for Chronic Obstructive Lung Disease)
+  - Full report PDF: https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf
+  - Note: initial treatment for group A is now a LAMA (was any bronchodilator). Also adds a section with GINA, new definitions of early/mild/young/pre-COPD, and expanded guidance on CT and biologics.
+  - Previous edition (2026): https://goldcopd.org/2026-gold-report-and-pocket-guide/
 
 - **2023 CTS Guideline on Pharmacotherapy in Patients With Stable COPD** (Canadian Thoracic Society)
   - Full text PDF (CTS): https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf
