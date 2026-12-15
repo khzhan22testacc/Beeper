@@ -10316,9 +10316,904 @@
      "Not a duplicate."
     ]
    }
+  },
+  {
+   "id": "im-261215-90",
+   "system": "Respirology",
+   "topic": "COPD w/ HFrEF: β-blocker",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "71M w/ COPD (FEV1 48% predicted) on LAMA/LABA. Admitted w/ new HF; TTE LVEF 30%. Now euvolemic on furosemide, sacubitril-valsartan, spironolactone, dapagliflozin.\n\nBP 118/72, HR 88. No wheeze.",
+   "lead": "Best next addition?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Bisoprolol",
+     "explanation": "Correct: cardioselective β1-blocker; improves HFrEF survival and is recommended in COPD."
+    },
+    {
+     "label": "B",
+     "text": "Ivabradine instead of a β-blocker",
+     "explanation": "For HR ≥70 despite a maximal or contraindicated β-blocker; COPD isn't a contraindication."
+    },
+    {
+     "label": "C",
+     "text": "Diltiazem",
+     "explanation": "Non-dihydropyridine CCBs are harmful in HFrEF."
+    },
+    {
+     "label": "D",
+     "text": "Digoxin; avoid β-blockers",
+     "explanation": "Withholding β-blockers loses their mortality benefit; digoxin doesn't improve survival."
+    },
+    {
+     "label": "E",
+     "text": "Propranolol",
+     "explanation": "Nonselective, not an evidence-based HF β-blocker, and more likely to cause bronchospasm."
+    }
+   ],
+   "answer": "A",
+   "explanation": "COPD isn't a reason to withhold a cardioselective β-blocker in HFrEF. GOLD 2027: β1-blockers improve survival in heart failure and are recommended in patients who also have COPD; they're generally safe but often underused for fear of bronchospasm. Use an evidence-based β1-selective agent (bisoprolol, metoprolol succinate), start low and titrate.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=140",
+     "supports": "β1-blockers recommended in HF with COPD (printed p. 129)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: GOLD 2027 p.129 'Treatment with beta1-blockers improves survival in heart failure and is recommended in patients who also have COPD'; p.130 beta-blockers generally safe/underused. Ivabradine (HR >=70 despite max beta-blocker) distractor correct.",
+     "Single best answer clear; PGY1-2 appropriate, high-yield. No duplicate in draft or resp-guidelines bank.",
+     "Link OK: PDF #page=140 = printed p.129 (index = printed+11); verified sentence follows the p.129 page marker and precedes p.130."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-91",
+   "system": "Respirology",
+   "topic": "COPD: lung cancer screening",
+   "kind": "guideline",
+   "tags": [
+    "guideline"
+   ],
+   "stem": "63F w/ COPD (GOLD group A) on tiotropium. Current smoker, 40 pack-years; working on quitting. CXR last month normal. No new Sx.",
+   "lead": "Most appropriate lung cancer screening?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Annual CXR",
+     "explanation": "CXR screening hasn't been shown to reduce lung cancer mortality."
+    },
+    {
+     "label": "B",
+     "text": "Sputum cytology",
+     "explanation": "Not an effective screening test."
+    },
+    {
+     "label": "C",
+     "text": "Annual low-dose chest CT",
+     "explanation": "Correct: meets Canadian and USPSTF age and smoking criteria; COPD adds risk."
+    },
+    {
+     "label": "D",
+     "text": "Contrast CT chest every 2 y",
+     "explanation": "Wrong test and interval: contrast and full-dose CT add harm without benefit."
+    },
+    {
+     "label": "E",
+     "text": "No screening until Sx develop",
+     "explanation": "Misses early, curable cancer in a high-risk smoker."
+    }
+   ],
+   "answer": "C",
+   "explanation": "Smokers with COPD are at high lung cancer risk; screen eligible patients with annual low-dose CT. CTFPHC (2016): adults 55–74 with ≥30 pack-years who smoke or quit <15 y ago, annual LDCT up to 3 times; provincial programs use risk-based criteria. GOLD 2027 cites USPSTF (50–80 y, ≥20 pack-years). A normal CXR doesn't exclude early cancer.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=146",
+     "supports": "Annual LDCT screening in COPD (printed p. 135)"
+    },
+    {
+     "title": "Canadian Task Force on Preventive Health Care: Lung cancer screening (2016)",
+     "url": "https://canadiantaskforce.ca/guidelines/published-guidelines/lung-cancer/",
+     "supports": "Annual LDCT ×3 for 55–74 y, ≥30 pack-years, current or quit <15 y"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Keyed answer correct (GOLD 2027 p.135: annual LDCT, adults 50-80, >=20 pack-years, current smokers or quit within 15 y, per USPSTF).",
+     "Explanation says 'Canadian programs use similar age and smoking-history criteria' - inaccurate for a Canadian exam: CTFPHC 2016 (still current) recommends annual LDCT for 55-74 y, >=30 pack-years, current or quit <15 y, up to 3 consecutive times; provincial programs use risk-model eligibility. Patient meets both sets, so answer unaffected.",
+     "No duplicate: bank im-261214-18 uses 'annual LDCT screening' only as a distractor in a patient who quit 20 y ago.",
+     "Link OK: PDF #page=146 = printed p.135; criteria sentence ('adults aged 50-80 years who have a 20-pack year...') follows the p.135 marker. (USPSTF first mentioned on p.134 but criteria on p.135.)"
+    ]
+   }
+  },
+  {
+   "id": "im-261215-92",
+   "system": "Respirology",
+   "topic": "COPD–OSA overlap",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "58M w/ COPD (FEV1 55% predicted) on LAMA/LABA. BMI 38. Wife reports loud snoring and witnessed apneas; daytime sleepiness.\n\nPSG: AHI 34/h, SpO2 nadir 79%\nDaytime PaCO2 44 mmHg",
+   "lead": "Most appropriate Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Nocturnal O2 alone",
+     "explanation": "Treats desaturation but not upper airway obstruction or the overlap's excess risk."
+    },
+    {
+     "label": "B",
+     "text": "Add ICS to his inhaler",
+     "explanation": "Doesn't treat OSA; no exacerbation indication."
+    },
+    {
+     "label": "C",
+     "text": "Modafinil",
+     "explanation": "Masks sleepiness without treating apneas."
+    },
+    {
+     "label": "D",
+     "text": "Mandibular advancement device",
+     "explanation": "Less effective than PAP in severe OSA; not first-line here."
+    },
+    {
+     "label": "E",
+     "text": "CPAP",
+     "explanation": "Correct: PAP in COPD–OSA overlap improves quality of life and lowers mortality."
+    }
+   ],
+   "answer": "E",
+   "explanation": "COPD–OSA overlap carries a worse prognosis than either alone and should be treated with PAP. GOLD 2027: CPAP or bilevel PAP should be started in COPD with sleep-disordered breathing; it improves quality of life and lowers the risk of death, and CPAP also reduces hospitalizations and exacerbations. Get a formal sleep study when OSA is suspected, and advise weight loss.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=148",
+     "supports": "Sleep study when OSA suspected; CPAP/bilevel in COPD with SDB (printed p. 137)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: GOLD 2027 OSA section - formal sleep study when OSA suspected; 'CPAP or bi-level positive airway pressure should be initiated in patients with COPD and sleep disordered breathing'; improves HRQoL, 'decreases the risk of death'; reported to reduce hospitalizations/exacerbations.",
+     "Single best answer clear; high-yield. Not duplicated (bank OSA items im-261214-44, im-261215-30/85 don't address COPD overlap).",
+     "LINK WRONG: OSA text sits after the printed p.137 marker and before p.138 (section 'Anxiety, depression and psychosis' starts before the p.138 break). Page markers precede page content (confirmed: Chapter 1 heading follows marker '4', its TOC page; beta-blocker sentence follows marker 129). So printed p.137 = #page=148, not 149."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-93",
+   "system": "Respirology",
+   "topic": "COPD: elective surgery during exacerbation",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "66F w/ COPD booked for elective laparoscopic cholecystectomy tomorrow. 4d of worse dyspnea and purulent sputum; GP started prednisone and amoxicillin-clavulanate yesterday.\n\nRR 22, SpO2 90% RA. Diffuse wheeze.",
+   "lead": "Most appropriate plan for surgery?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Proceed; give stress-dose hydrocortisone",
+     "explanation": "Steroid cover doesn't remove the pulmonary risk of an active exacerbation."
+    },
+    {
+     "label": "B",
+     "text": "Postpone until the exacerbation resolves",
+     "explanation": "Correct: elective surgery waits until she's back to baseline."
+    },
+    {
+     "label": "C",
+     "text": "Proceed w/ prophylactic postoperative NIV",
+     "explanation": "Doesn't offset the excess risk of operating mid-exacerbation."
+    },
+    {
+     "label": "D",
+     "text": "Proceed after preop spirometry",
+     "explanation": "Spirometry during an exacerbation doesn't change the need to postpone."
+    },
+    {
+     "label": "E",
+     "text": "Cancel surgery permanently",
+     "explanation": "Elective surgery can proceed once she has recovered."
+    }
+   ],
+   "answer": "B",
+   "explanation": "Postpone elective surgery during a COPD exacerbation. GOLD 2027: postoperative pulmonary complications are as common and important as cardiac ones; symptomatic patients should be treated medically before surgery, and surgery should be postponed if an exacerbation is present. Reschedule once she is back to baseline on optimized maintenance therapy.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=153",
+     "supports": "Postpone surgery if an exacerbation is present (printed p. 142)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: GOLD 2027 'Surgery should be postponed if an exacerbation is present'; postoperative pulmonary complications 'as important and common as postoperative cardiac complications'; symptomatic patients treated medically intensively before surgery.",
+     "Single best answer clear; level OK. No duplicate in draft/bank. Option D weak distractor but acceptable.",
+     "LINK WRONG: section 'POSTOPERATIVE RISK OF COPD ON GENERAL AND THORACIC SURGERY OUTCOMES' and the postpone sentence follow the printed p.142 marker and precede p.143. Printed p.142 = #page=153, not 154."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-94",
+   "system": "Respirology",
+   "topic": "Asthma: asymptomatic reflux",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "34F w/ asthma, partly controlled on budesonide-formoterol MART w/ good technique and adherence. No heartburn, regurgitation or dyspepsia. A colleague suggests silent reflux as the cause.",
+   "lead": "Most appropriate approach to reflux?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Empiric PPI BID ×8 wk",
+     "explanation": "Anti-reflux therapy without reflux symptoms doesn't improve asthma control."
+    },
+    {
+     "label": "B",
+     "text": "24-h esophageal pH monitoring",
+     "explanation": "Not indicated: asymptomatic GERD is unlikely to explain poor control."
+    },
+    {
+     "label": "C",
+     "text": "Laparoscopic fundoplication",
+     "explanation": "No role without symptomatic, confirmed GERD."
+    },
+    {
+     "label": "D",
+     "text": "No anti-reflux therapy",
+     "explanation": "Correct: treat reflux only if symptomatic."
+    },
+    {
+     "label": "E",
+     "text": "EGD",
+     "explanation": "No upper GI symptoms or alarm features."
+    }
+   ],
+   "answer": "D",
+   "explanation": "Don't treat poorly controlled asthma with anti-reflux therapy unless reflux is symptomatic. GINA 2026: asymptomatic GERD is unlikely to cause poor asthma control; symptomatic reflux should be treated. Look instead at other contributors (exposures, rhinosinusitis, obesity, medications) and adjust asthma treatment.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=32",
+     "supports": "Asymptomatic GERD unlikely cause; anti-reflux therapy only if symptomatic"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: GINA 2026 Summary p.32 'Asymptomatic GERD is unlikely to cause poor asthma control'.",
+     "Option homogeneity/cueing: A ('Empiric PPI BID x8 wk') and C ('Empiric PPI daily x3 mo') are near-duplicates - C's own explanation is 'Same problem'; test-wise elimination of both. Replace C.",
+     "Minor overlap: bank im-261215-73 uses 'Undiagnosed GERD - No reflux Sx' as a distractor and im-261214-45 teaches empiric PPI in chronic cough; asthma-control angle here is distinct - acceptable.",
+     "Link OK: PDF #page=32 = printed p.32 (running header precedes content; confirmed with TOC 'Abbreviations 4')."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-95",
+   "system": "Respirology",
+   "topic": "Asthma: house dust mite SLIT",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "29M w/ allergic asthma and rhinitis; house dust mite sensitization on skin testing. 2 exacerbations in the past year despite low-dose budesonide-formoterol MART w/ good adherence and technique.\n\nFEV1 82% predicted",
+   "lead": "Which add-on is most appropriate?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Omalizumab",
+     "explanation": "Biologics are for severe asthma after specialist phenotyping, not this stage."
+    },
+    {
+     "label": "B",
+     "text": "Prednisone 5 mg daily",
+     "explanation": "Maintenance OCS is a last resort given serious adverse effects."
+    },
+    {
+     "label": "C",
+     "text": "House dust mite sublingual immunotherapy",
+     "explanation": "Correct: HDM-allergic, not well controlled on ICS, FEV1 >70%."
+    },
+    {
+     "label": "D",
+     "text": "Theophylline",
+     "explanation": "Weak effect, narrow therapeutic window; not a favoured add-on."
+    },
+    {
+     "label": "E",
+     "text": "Long-term azithromycin",
+     "explanation": "A step 5 option for persistent asthma, not first add-on here."
+    }
+   ],
+   "answer": "C",
+   "explanation": "GINA 2026: if an adult or adolescent with house dust mite allergy isn't well controlled despite ICS-containing treatment, consider adding HDM sublingual immunotherapy, provided FEV1 is >70% predicted. Don't use SLIT if FEV1 is ≤70%. Biologics are reserved for severe asthma after phenotyping; maintenance OCS only as a last resort.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=27",
+     "supports": "HDM SLIT add-on; not if FEV1 ≤70%"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: GINA 2026 Summary p.27 'consider adding house dust mite sublingual immunotherapy' if not well controlled on ICS-containing treatment; 'Do not use sublingual immunotherapy if FEV1 is <=70% predicted'.",
+     "Best among options, though in practice GINA's next step for exacerbations on low-dose MART would also be stepping up to medium-dose MART (not offered, so no competing option). SLIT is mid-yield for IM exam; acceptable.",
+     "No duplicate: bank im-261215-21 uses flour immunotherapy only as distractor.",
+     "Link OK: PDF #page=27 = printed p.27."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-96",
+   "system": "Respirology",
+   "topic": "Severe eosinophilic asthma: biologic",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "44F w/ asthma; 3 prednisone courses in the past year despite high-dose ICS-LABA plus tiotropium. Adherence and technique confirmed; comorbidities treated. Specialist confirms severe asthma.\n\nBlood eosinophils 0.6 ×10⁹/L\nFeNO 45 ppb",
+   "lead": "Best next Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Anti-IL5/IL5R biologic",
+     "explanation": "Correct: type 2-targeted biologic for severe eosinophilic asthma."
+    },
+    {
+     "label": "B",
+     "text": "Prednisone 10 mg daily",
+     "explanation": "Maintenance OCS is a last resort because of common serious side effects."
+    },
+    {
+     "label": "C",
+     "text": "Add montelukast",
+     "explanation": "Small benefit; doesn't address severe eosinophilic exacerbations."
+    },
+    {
+     "label": "D",
+     "text": "Step down to low-dose ICS-LABA",
+     "explanation": "She is uncontrolled; stepping down is wrong."
+    },
+    {
+     "label": "E",
+     "text": "Bronchial thermoplasty",
+     "explanation": "Limited evidence; not before biologics in eosinophilic asthma."
+    }
+   ],
+   "answer": "A",
+   "explanation": "In severe eosinophilic asthma uncontrolled on optimized high-dose ICS-LABA, add a type 2-targeted biologic rather than maintenance OCS. GINA 2026 step 5 options include anti-IL5/5Rα, anti-IL4Rα (dupilumab) and anti-TSLP (tezepelumab), chosen after expert phenotyping. Maintenance OCS only as a last resort, at the lowest dose.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=26",
+     "supports": "Step 5 biologic options; refer for phenotyping"
+    },
+    {
+     "title": "GINA 2026 Summary Guide",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=27",
+     "supports": "Maintenance OCS only as a last resort"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: GINA 2026 Summary p.26 lists 'Anti-interleukin 5 or anti-interleukin 5 receptor alpha for severe eosinophilic asthma'; p.27 maintenance OCS only as last resort at lowest dose.",
+     "Single best answer clear (dupilumab/tezepelumab would also be reasonable but not offered).",
+     "Partial overlap: bank im-261214-03 explanation lists step-5 biologic classes after phenotyping and uses 'prednisone 5 mg daily' as distractor; this item tests the next decision (choosing a biologic once severe eosinophilic asthma is confirmed) - acceptable.",
+     "Link OK: #page=26 = printed p.26; second ref #page=27 = p.27."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-97",
+   "system": "Respirology",
+   "topic": "Asthma exacerbation: discharge criteria",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "24M w/ asthma exacerbation in urgent care. Given salbutamol plus ipratropium ×3 and prednisone. PEF 40% of personal best on arrival.\n\n1 h after last salbutamol: talking in sentences.\nHR 104, RR 20, SpO2 93% RA\nPEF 55% of personal best",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Discharge on MART, follow-up in 2–7 d",
+     "explanation": "Premature: PEF must be >70% before discharge."
+    },
+    {
+     "label": "B",
+     "text": "Discharge w/ PRN SABA and prednisone",
+     "explanation": "Never SABA alone, and PEF isn't yet adequate."
+    },
+    {
+     "label": "C",
+     "text": "Intubate",
+     "explanation": "Improving, talking in sentences; no indication."
+    },
+    {
+     "label": "D",
+     "text": "Continue Tx and reassess before discharge",
+     "explanation": "Correct: improving but doesn't meet discharge criteria."
+    },
+    {
+     "label": "E",
+     "text": "Add IV aminophylline",
+     "explanation": "Not recommended: poor efficacy and safety."
+    }
+   ],
+   "answer": "D",
+   "explanation": "Don't discharge after an asthma exacerbation until PEF is >70% of personal best or predicted. GINA 2026 discharge criteria: symptoms improved to 'mild' for 1–2 h after the last salbutamol, SpO2 ≥92% on room air, and PEF improving and >70%. Then discharge on ICS-containing treatment (not SABA alone) with follow-up in 2–7 days.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=36",
+     "supports": "Assess for discharge: mild for 1–2 h, SpO2 ≥92%, PEF >70%"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: GINA 2026 Figure 9 'Assess for discharge': symptoms 'mild' for at least 1-2 h after last salbutamol, SpO2 >=92% RA, 'PEF improving, and >70% of personal best or predicted', adequate home resources; follow-up adults 2-7 d.",
+     "Single best answer clear; high-yield. Distinct from bank im-261215-60 (follow-up timing) and im-261214-55 (MART after exacerbation).",
+     "Link OK: Figure 9 and '>70% of personal best or predicted' follow the p.36 running header and precede p.37; #page=36 correct."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-98",
+   "system": "Respirology",
+   "topic": "Anaphylaxis in a patient w/ asthma",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "31F w/ asthma and peanut allergy. 10 min after eating a cookie: wheeze, throat tightness, diffuse urticaria, lightheadedness.\n\nBP 82/50, HR 128, RR 28, SpO2 89% RA",
+   "lead": "First drug to give?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Nebulized salbutamol",
+     "explanation": "Treats bronchospasm only; give after epinephrine."
+    },
+    {
+     "label": "B",
+     "text": "IV methylprednisolone",
+     "explanation": "Onset over hours; an adjunct only."
+    },
+    {
+     "label": "C",
+     "text": "IV diphenhydramine",
+     "explanation": "Relieves skin symptoms; doesn't reverse shock or airway edema."
+    },
+    {
+     "label": "D",
+     "text": "IV magnesium sulfate",
+     "explanation": "Adjunct for severe asthma; doesn't treat anaphylaxis."
+    },
+    {
+     "label": "E",
+     "text": "IM epinephrine",
+     "explanation": "Correct: epinephrine first when anaphylaxis and asthma coexist."
+    }
+   ],
+   "answer": "E",
+   "explanation": "When anaphylaxis and asthma coexist, give epinephrine first. GINA 2026: if the patient has anaphylaxis and asthma, give IM (or nasal) epinephrine before other treatment. Bronchodilators, O2, steroids and antihistamines are adjuncts. Patients with asthma and food allergy should have an anaphylaxis plan.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=35",
+     "supports": "Anaphylaxis and asthma: give epinephrine first"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: GINA 2026 p.35 'If the patient has anaphylaxis and asthma, give epinephrine (IM or nasal) first.'",
+     "Easy but high-yield; single best answer. No duplicate (bank anaphylaxis mentions are drug allergy in CAP).",
+     "Link OK: #page=35 = printed p.35."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-99",
+   "system": "Respirology",
+   "topic": "Asthma: perioperative steroid cover",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "52M w/ severe asthma on high-dose ICS-LABA; prednisone courses totalling 4 wk in the past 6 mo. Booked for elective hernia repair. Asthma now well controlled.",
+   "lead": "Most appropriate perioperative plan?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Hold ICS-LABA the morning of surgery",
+     "explanation": "ICS-containing treatment should continue throughout the perioperative period."
+    },
+    {
+     "label": "B",
+     "text": "Continue ICS-LABA; intraoperative hydrocortisone",
+     "explanation": "Correct: steroid cover to reduce the risk of adrenal crisis."
+    },
+    {
+     "label": "C",
+     "text": "Postpone surgery 6 mo",
+     "explanation": "Asthma is well controlled; no reason to delay."
+    },
+    {
+     "label": "D",
+     "text": "Prednisone 40 mg ×5 d before surgery",
+     "explanation": "Not needed when asthma is controlled; doesn't replace intraoperative cover."
+    },
+    {
+     "label": "E",
+     "text": "Replace ICS-LABA w/ nebulized salbutamol",
+     "explanation": "Stopping ICS risks loss of control."
+    }
+   ],
+   "answer": "B",
+   "explanation": "Patients on long-term high-dose ICS, or who took OCS for >2 weeks in the past 6 months, should get intraoperative hydrocortisone to reduce the risk of adrenal crisis. GINA 2026: schedule surgery when asthma is well controlled if possible, and continue ICS-containing therapy throughout the perioperative period.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=32",
+     "supports": "Surgery: good control, continue ICS, hydrocortisone cover"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: GINA 2026 p.32 surgery when well controlled, continue ICS, intraoperative hydrocortisone for those on long-term high-dose ICS or OCS >2 weeks in previous 6 months to reduce adrenal crisis risk.",
+     "Minor: keyed option B is the only compound option (mild cue); acceptable. No duplicate in draft/bank.",
+     "Link OK: #page=32 = printed p.32."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-100",
+   "system": "Respirology",
+   "topic": "Malignant effusion: timing of definitive Rx",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "61F w/ new metastatic lung adenocarcinoma. Symptomatic R effusion, cytology positive; dyspnea relieved by 1.4 L thoracentesis but recurred in 10 d. Post-tap CXR showed full lung re-expansion. Chemo-immunotherapy starts next week.",
+   "lead": "Per BTS, when should IPC or talc pleurodesis be offered?",
+   "options": [
+    {
+     "label": "A",
+     "text": "After 2 cycles, if the effusion persists",
+     "explanation": "Deferring leaves her symptomatic and exposed to repeated taps."
+    },
+    {
+     "label": "B",
+     "text": "After the 3-mo restaging scan",
+     "explanation": "Same problem: systemic response is unpredictable."
+    },
+    {
+     "label": "C",
+     "text": "Only if systemic Tx fails",
+     "explanation": "Not recommended; definitive control shouldn't wait on SACT."
+    },
+    {
+     "label": "D",
+     "text": "Once she becomes too breathless to tap",
+     "explanation": "Reactive delay; worse symptoms and more procedures."
+    },
+    {
+     "label": "E",
+     "text": "Now, without waiting for systemic Tx",
+     "explanation": "Correct: don't defer definitive pleural intervention."
+    }
+   ],
+   "answer": "E",
+   "explanation": "BTS 2023: definitive pleural intervention for symptomatic malignant pleural effusion should not be deferred until after systemic anti-cancer therapy. With an expandable lung, offer an IPC or talc pleurodesis as first-line treatment based on her preferences; with >25% nonexpandable lung, an IPC is preferred.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for pleural disease (2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=Definitive%20pleural%20intervention%20should%20not%20be%20deferred",
+     "supports": "Don't defer definitive pleural intervention until after SACT"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: BTS 2023 recommendation 'Definitive pleural intervention should not be deferred until after systemic anti-cancer therapy (SACT)' under 'Systemic therapy for reducing the need for definitive pleural intervention for MPE'.",
+     "Overlap: stem setup mirrors bank im-261214-48 (expandable lung -> IPC or talc) and explanation's last sentence repeats bank im-261214-48/-37 points; the keyed teaching point (don't defer for SACT) is new. Optional: trim last explanation sentence; lead could drop 'Per BTS'.",
+     "Link OK: fragment text appears verbatim once; the heading contains 'definitive pleural intervention' (case-insensitive) but not the full phrase, so first full match is the recommendation."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-101",
+   "system": "Respirology",
+   "topic": "Pre-resection: poor stair climb",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "67M w/ 3-cm RUL NSCLC, candidate for lobectomy. Low cardiac risk.\n\nppoFEV1 48%\nppoDLCO 45%\nStair climb: stopped at 14 m (dyspnea)",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CPET w/ VO2max",
+     "explanation": "Correct: failed low-technology test → formal CPET."
+    },
+    {
+     "label": "B",
+     "text": "Proceed to lobectomy",
+     "explanation": "Poor stair performance means risk isn't yet quantified."
+    },
+    {
+     "label": "C",
+     "text": "Refer for SBRT; no surgery",
+     "explanation": "Premature: CPET may show acceptable risk."
+    },
+    {
+     "label": "D",
+     "text": "Repeat stair climb in 1 wk",
+     "explanation": "Doesn't add information; CPET is the next test."
+    },
+    {
+     "label": "E",
+     "text": "Quantitative V/Q scan",
+     "explanation": "Refines ppo estimates; doesn't measure exercise capacity."
+    }
+   ],
+   "answer": "A",
+   "explanation": "If ppoFEV1 or ppoDLCO is 30–60% and the patient climbs <22 m on a stair test or walks <25 shuttles (<400 m), ACCP 2013 recommends formal CPET with VO2max. Good low-technology performance means low risk without more testing. A VO2max >20 mL/kg/min on CPET predicts low risk.",
+   "references": [
+    {
+     "title": "ACCP 2013: Physiologic evaluation of the patient with lung cancer being considered for resectional surgery",
+     "url": "https://www.uthsc.edu/internal/residency/documents/consult-curriculum/lung-resectionaccp-20132013.pdf#page=13",
+     "supports": "Rec 3.9.1: <22 m stair climb or <25 shuttles → CPET (p. e178S)"
+    }
+   ],
+   "source": {
+    "book": "ACCP Lung Resection 2013"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: ACCP 2013 rec 3.9.1 (e178S): <25 shuttles (<400 m) or <22 m stair climb -> formal CPET with VO2max. VO2peak >20 mL/kg/min or 75% predicted = low risk (e179S).",
+     "Single best answer clear. Distinct from bank im-261214-29 (ppo >60% -> no tests; explanation mentions 30-60% -> low-tech test) - this tests the next step.",
+     "Draft duplication: last explanation sentence ('<10 mL/kg/min is high risk') pre-teaches im-261215-102's keyed point.",
+     "Link OK: rec 3.9.1 lies between the e178S and e179S page labels (labels precede page content); e178S - 165 = #page=13."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-102",
+   "system": "Respirology",
+   "topic": "Pre-resection: VO2max <10 mL/kg/min",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "72F w/ 2-cm peripheral LUL NSCLC, stage IA. Severe COPD.\n\nppoFEV1 28%\nppoDLCO 32%\nCPET: VO2max 9 mL/kg/min",
+   "lead": "Most appropriate counselling?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Standard lobectomy; risk acceptable",
+     "explanation": "VO2max <10 mL/kg/min means high risk after anatomic resection."
+    },
+    {
+     "label": "B",
+     "text": "Sublobar/minimally invasive surgery or nonoperative Tx",
+     "explanation": "Correct: counsel about lower-risk options such as SBRT."
+    },
+    {
+     "label": "C",
+     "text": "Pneumonectomy",
+     "explanation": "Highest-risk resection; inappropriate."
+    },
+    {
+     "label": "D",
+     "text": "Palliative care only; no cancer Tx",
+     "explanation": "Curative nonoperative options exist for stage IA disease."
+    },
+    {
+     "label": "E",
+     "text": "Lobectomy after 6 wk of rehab",
+     "explanation": "Rehab may help, but she still needs counselling about lower-risk options."
+    }
+   ],
+   "answer": "B",
+   "explanation": "VO2max <10 mL/kg/min (or <35% predicted) predicts high risk of death and complications after anatomic resection. ACCP 2013 recommends counselling about minimally invasive surgery, sublobar resection or nonoperative options (e.g. SBRT). VO2max >20 mL/kg/min predicts low risk, even for pneumonectomy.",
+   "references": [
+    {
+     "title": "ACCP 2013: Physiologic evaluation of the patient with lung cancer being considered for resectional surgery",
+     "url": "https://www.uthsc.edu/internal/residency/documents/consult-curriculum/lung-resectionaccp-20132013.pdf#page=13",
+     "supports": "Rec 3.9.2: VO2max <10 → counsel on sublobar/nonoperative options (p. e178S)"
+    }
+   ],
+   "source": {
+    "book": "ACCP Lung Resection 2013"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: ACCP 2013 rec 3.9.2 (e178S): VO2max <10 mL/kg/min or <35% predicted -> counsel about minimally invasive surgery, sublobar resection or nonoperative options; >20 mL/kg/min safe for any resection (e176S).",
+     "Single best answer clear; option B slightly longer than others but not cueing strongly.",
+     "Link OK: rec 3.9.2 between e178S and e179S labels; #page=13 correct."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-103",
+   "system": "Respirology",
+   "topic": "Lung resection in older adults",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "84M w/ 2.5-cm RLL adenocarcinoma; no nodal or distant disease on PET/CT and EBUS. Lives independently, walks 5 km daily. h/o HTN.\n\nFEV1 90% predicted\nDLCO 88% predicted",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "SBRT because of his age",
+     "explanation": "Age alone shouldn't steer a fit patient away from surgery."
+    },
+    {
+     "label": "B",
+     "text": "Observation, given age >80",
+     "explanation": "Withholds curative Tx from a fit patient."
+    },
+    {
+     "label": "C",
+     "text": "CPET before any decision",
+     "explanation": "Not needed: ppo values will be >60%."
+    },
+    {
+     "label": "D",
+     "text": "Full evaluation for lobectomy",
+     "explanation": "Correct: evaluate fully regardless of age."
+    },
+    {
+     "label": "E",
+     "text": "Chemotherapy alone",
+     "explanation": "Not curative for early-stage disease."
+    }
+   ],
+   "answer": "D",
+   "explanation": "Older patients with lung cancer who are potential surgical candidates should be fully evaluated regardless of age (ACCP 2013). Decisions rest on physiology, comorbidity and multidisciplinary review (thoracic surgery, medical and radiation oncology, respirology), not age alone. Here, ppoFEV1 and ppoDLCO will be >60%, so no exercise testing is needed.",
+   "references": [
+    {
+     "title": "ACCP 2013: Physiologic evaluation of the patient with lung cancer being considered for resectional surgery",
+     "url": "https://www.uthsc.edu/internal/residency/documents/consult-curriculum/lung-resectionaccp-20132013.pdf#page=7",
+     "supports": "Rec 2.6.2: elderly fully evaluated regardless of age; 2.6.1 multidisciplinary team (p. e172S)"
+    }
+   ],
+   "source": {
+    "book": "ACCP Lung Resection 2013"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: ACCP 2013 rec 2.6.2 'fully evaluated regardless of age' (Grade 1C); 2.6.1 multidisciplinary team. ppo values for RLL lobectomy ~65% (>60%), so no exercise testing (consistent with rec 3.2.1.1).",
+     "Single best answer clear; level OK. No duplicate (bank im-261214-29 teaches ppo >60% rule but not age).",
+     "Link OK: body text of 2.6.2 lies between the 'e172S Physiologic Evaluation of the Patient' label and the e173S label; e172S - 165 = #page=7. (Summary list copy is on e167S but link targets body text.)"
+    ]
+   }
+  },
+  {
+   "id": "im-261215-104",
+   "system": "Respirology",
+   "topic": "Central sleep apnea in HFrEF",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "64M w/ HFrEF (LVEF 30%), NYHA III, on furosemide and low-dose bisoprolol only. Wife notes periodic breathing at night.\n\nPSG: AHI 38/h, mostly central apneas w/ Cheyne-Stokes respiration",
+   "lead": "Best first step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Adaptive servo-ventilation",
+     "explanation": "SERVE-HF: increased mortality in HFrEF (LVEF ≤45%); never a first step."
+    },
+    {
+     "label": "B",
+     "text": "CPAP",
+     "explanation": "Considered only if CSA persists after HF therapy is optimized."
+    },
+    {
+     "label": "C",
+     "text": "Optimize guideline-directed HF therapy",
+     "explanation": "Correct: first step for CSA in heart failure."
+    },
+    {
+     "label": "D",
+     "text": "Nocturnal O2",
+     "explanation": "Not the first step; HF optimization comes first."
+    },
+    {
+     "label": "E",
+     "text": "Bilevel PAP, spontaneous mode",
+     "explanation": "Reserved for ventilatory failure; can worsen central apneas."
+    }
+   ],
+   "answer": "C",
+   "explanation": "In heart failure with central sleep apnea/Cheyne-Stokes respiration, first optimize guideline-directed HF therapy (CTS 2011; AASM 2025). If CSA persists, CTS suggests a 3-month CPAP trial, continued only if AHI falls <15. ASV raised all-cause and CV mortality in HFrEF (LVEF ≤45%) in SERVE-HF; AASM 2025 limits any ASV use in HFrEF to experienced centres.",
+   "references": [
+    {
+     "title": "Canadian Thoracic Society 2011 guideline update: diagnosis and treatment of sleep disordered breathing",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=Optimization%20of%20medical%20HF%20therapy%20should%20be%20the%20first%20step%20in%20the%20management",
+     "supports": "Optimize HF therapy first; CPAP trial if CSA persists"
+    },
+    {
+     "title": "SERVE-HF (ACC trial summary)",
+     "url": "https://www.acc.org/latest-in-cardiology/clinical-trials/2015/08/31/10/22/serve-hf",
+     "supports": "ASV increased mortality in HFrEF with LVEF ≤45%"
+    },
+    {
+     "title": "AASM 2025 guideline: treatment of central sleep apnea in adults",
+     "url": "https://aasm.org/wp-content/uploads/2026/02/central-sleep-apnea-guideline-AASM-2025.pdf",
+     "supports": "Optimize underlying condition first; ASV in HFrEF only in experienced centres"
+    }
+   ],
+   "source": {
+    "book": "CTS Sleep Disordered Breathing 2011"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Keyed answer correct: CTS 2011 Section VI rec 1 'Optimization of medical HF therapy should be the first step in the management of CSAS in patients with HF' (1C); rec 2: 3-mo CPAP trial if CSAS persists, continue only if AHI <15 (2C). AASM 2025 good-practice statement: prioritize optimizing therapy for the underlying condition. Patient clearly under-treated (no RAAS/ARNI, MRA, SGLT2i).",
+     "Currency: explanation 'ASV is avoided in HFrEF with LVEF <=45%' is outdated. AASM 2025 CSA guideline conditionally suggests ASV over no ASV for CSA due to HF, with use in HFrEF limited to experienced centres with close monitoring (SERVE-HF harm; ADVENT-HF no harm). SERVE-HF facts (LVEF <=45%; all-cause death 34.8% vs 29.3%, CV death 29.9% vs 24.0%) verified.",
+     "LINK FIX NEEDED: text fragments are case-insensitive; the lowercase phrase 'optimization of medical HF therapy should be the first step in its management' in Section VI Conclusions occurs before the numbered recommendation, so the current fragment snaps to the conclusions paragraph, not the recommendation. Extending the fragment to '...first step in the management' is unique to rec 1 (not present in chars 0-200000)."
+    ]
+   }
   }
  ],
- "version": "2026-12-15 07:27",
+ "version": "2026-12-15 10:12",
  "generator": {
   "type": "de-novo-rcpsc-im",
   "runs": [
@@ -10404,6 +11299,13 @@
     "questions": 11,
     "systems": {
      "Respirology": 11
+    }
+   },
+   {
+    "at": "2026-12-15 10:12",
+    "questions": 15,
+    "systems": {
+     "Respirology": 15
     }
    }
   ]
