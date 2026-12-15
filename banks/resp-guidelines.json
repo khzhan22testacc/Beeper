@@ -6226,9 +6226,863 @@
      "Option C ('cardiac risk irrelevant') is a strawman; replace with a plausible error."
     ]
    }
+  },
+  {
+   "id": "im-261215-16",
+   "system": "Respirology",
+   "topic": "Asthma Dx: bronchodilator responsiveness",
+   "kind": "diagnosis",
+   "tags": [
+    "diagnosis"
+   ],
+   "stem": "27F w/ 1 y of episodic wheeze and cough w/ colds and exercise. Not on any inhaler.\n\nSpirometry:\nPre-bronchodilator FEV1 2.50 L\nPost-bronchodilator FEV1 2.85 L",
+   "lead": "Per GINA 2026, interpretation of the bronchodilator response?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Uninterpretable without methacholine",
+     "explanation": "A positive BDR already shows variability; challenge testing isn't needed."
+    },
+    {
+     "label": "B",
+     "text": "Negative; needs ≥400 mL rise",
+     "explanation": "≥400 mL is a large response but isn't the threshold."
+    },
+    {
+     "label": "C",
+     "text": "Positive; supports asthma",
+     "explanation": "Correct: +350 mL and +14%, meeting ≥12% and ≥200 mL."
+    },
+    {
+     "label": "D",
+     "text": "Negative; needs ≥15% rise",
+     "explanation": "GINA's adult threshold is ≥12% and ≥200 mL."
+    },
+    {
+     "label": "E",
+     "text": "Suggests COPD instead",
+     "explanation": "A large BDR supports asthma; COPD is defined by the post-BD ratio."
+    }
+   ],
+   "answer": "C",
+   "explanation": "GINA 2026: in adults, a bronchodilator response of FEV1 (or FVC) increasing by ≥12% and ≥200 mL from the pre-bronchodilator value confirms excessive variability in lung function, supporting asthma alongside typical symptoms. Here: +350 mL (+14%). Test before starting ICS, since confirming asthma gets harder after treatment.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=8",
+     "supports": "Adults: FEV1 or FVC increases by ≥12% and ≥200 mL (printed p. 8, Table 1)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified on GINA 2026 Summary Guide printed p. 8 (Table 1): 'Adults: FEV1 or FVC increases by ≥12% and by ≥200 mL from the pre-bronchodilator value (or PEF increases by ≥20%)'. source_quote verbatim; #page=8 correct. +350 mL/+14% arithmetic correct. Single best answer clear; core PGY1 skill."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-17",
+   "system": "Respirology",
+   "topic": "Asthma: assessing symptom control",
+   "kind": "guideline",
+   "tags": [
+    "guideline"
+   ],
+   "stem": "34M w/ asthma on low-dose ICS daily plus PRN salbutamol. Past 4 wk: daytime Sx 3×/wk, salbutamol 3×/wk. No night waking. No activity limitation.",
+   "lead": "Per GINA 2026, level of symptom control?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Uncontrolled",
+     "explanation": "Requires 3–4 of the 4 criteria."
+    },
+    {
+     "label": "B",
+     "text": "Severe asthma",
+     "explanation": "Severity is defined by the treatment needed, not a 4-wk snapshot."
+    },
+    {
+     "label": "C",
+     "text": "Partly controlled",
+     "explanation": "Correct: 2 of 4 criteria present."
+    },
+    {
+     "label": "D",
+     "text": "Well controlled",
+     "explanation": "Requires none of the 4 criteria."
+    },
+    {
+     "label": "E",
+     "text": "Can't assess without spirometry",
+     "explanation": "Symptom control is assessed from symptoms; lung function assesses risk."
+    }
+   ],
+   "answer": "C",
+   "explanation": "GINA 2026 symptom control (past 4 wk): daytime symptoms >2×/wk, any night waking, SABA reliever >2×/wk, any activity limitation. None = well controlled; 1–2 = partly controlled; 3–4 = uncontrolled. He has 2. Check technique, adherence and triggers, then consider stepping up (e.g. to ICS-formoterol MART).",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=12",
+     "supports": "Symptom control questions and categories (printed p. 12, Table 2A)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified Table 2A on printed p. 12: 'Daytime symptoms more than twice/week?', 'SABA* reliever needed more than twice/week?' (applies only to SABA reliever users, as here), 'Any night waking due to asthma?', activity limitation; none = well, 1–2 = partly, 3–4 = uncontrolled. source_quote verbatim; #page=12 correct. Patient has 2 criteria -> partly controlled."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-18",
+   "system": "Respirology",
+   "topic": "Asthma: initial Tx w/ frequent Sx",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "29F, newly diagnosed asthma (confirmed BDR). Sx 5 d/wk, woken by cough ~1×/wk. No exacerbations.\n\nFEV1 82% predicted",
+   "lead": "Per GINA 2026, preferred initial Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Low-dose budesonide-formoterol maintenance and reliever",
+     "explanation": "Correct: Sx most days or night waking ≥1/wk → Step 3 MART."
+    },
+    {
+     "label": "B",
+     "text": "High-dose ICS-LABA plus PRN salbutamol",
+     "explanation": "Too much ICS for this presentation; not preferred track."
+    },
+    {
+     "label": "C",
+     "text": "Montelukast daily",
+     "explanation": "Less effective than ICS; not preferred."
+    },
+    {
+     "label": "D",
+     "text": "As-needed low-dose budesonide-formoterol only",
+     "explanation": "For less frequent Sx (Steps 1–2)."
+    },
+    {
+     "label": "E",
+     "text": "PRN salbutamol only",
+     "explanation": "SABA-only Tx isn't recommended in adults."
+    }
+   ],
+   "answer": "A",
+   "explanation": "GINA 2026 initial treatment: if symptoms occur most days (≥4 d/wk) or night waking ≥1/wk, or lung function is low, start low-dose ICS-formoterol maintenance-and-reliever therapy (MART, Step 3). As-needed-only ICS-formoterol suits less frequent symptoms. Starting MART uses one inhaler for maintenance and relief, reducing exacerbations.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=22",
+     "supports": "Sx most days or night waking ≥1/wk → low-dose ICS-formoterol MART (printed p. 22, Table 3)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified Table 3, printed p. 22: 'Asthma symptoms most days (e.g., ≥4 days/week), or night waking due to asthma once a week or more, or low lung function' -> 'Low-dose ICS-formoterol maintenance-and-reliever therapy (MART)'. source_quote verbatim; #page=22 correct. Distinct from bank item 'Mild asthma: initial reliever-based therapy' (that one keys as-needed ICS-formoterol for infrequent Sx); together they make a good pair.",
+     "Nit: option B explanation 'not preferred track' is vague."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-19",
+   "system": "Respirology",
+   "topic": "Asthma: stepping down",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "45F w/ asthma on medium-dose fluticasone-salmeterol BID plus PRN salbutamol. Well controlled ×3 mo; no exacerbations in past y. Normal FEV1. Asks to reduce her inhaler.",
+   "lead": "Most appropriate step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Switch to PRN salbutamol alone",
+     "explanation": "SABA-only Tx isn't recommended."
+    },
+    {
+     "label": "B",
+     "text": "Continue unchanged indefinitely",
+     "explanation": "Find the minimum effective dose once controlled."
+    },
+    {
+     "label": "C",
+     "text": "Stop ICS; continue salmeterol",
+     "explanation": "LABA without ICS increases risk of severe exacerbations and death."
+    },
+    {
+     "label": "D",
+     "text": "Stop all controllers",
+     "explanation": "Complete ICS withdrawal raises exacerbation risk."
+    },
+    {
+     "label": "E",
+     "text": "Reduce ICS dose by 25–50%",
+     "explanation": "Correct: step down after 2–3 mo of good control."
+    }
+   ],
+   "answer": "E",
+   "explanation": "GINA 2026: consider stepping down once good control has been maintained for 2–3 months, to find the lowest effective treatment. Reduce the ICS dose by 25–50% at 2–3-month intervals. Never stop ICS completely in adults or leave LABA alone. Choose a good time (no respiratory infection or travel) and give a written action plan.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=27",
+     "supports": "Step down after 2–3 mo of good control; reduce ICS by 25–50% (printed p. 27)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified printed p. 27: 'When good asthma control has been maintained for 2–3 months, consider stepping down treatment'; 'Reduce the maintenance ICS dose by 25–50%...'; 'wait 2–3 months to confirm asthma is stable before stepping down again'; 'Do not completely stop ICS in adults or adolescents with asthma'; timing 'no respiratory infection, patient not travelling, not pregnant'. source_quote verbatim; #page=27 correct."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-20",
+   "system": "Respirology",
+   "topic": "Montelukast adverse effects",
+   "kind": "pharmacology",
+   "tags": [
+    "pharmacology"
+   ],
+   "stem": "22M w/ asthma. 6 wk ago, montelukast added to low-dose ICS. Now c/o vivid nightmares, irritability and low mood. No prior psychiatric Hx. No new stressors.",
+   "lead": "Most likely cause?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Inhaled budesonide",
+     "explanation": "Low-dose ICS doesn't typically cause mood or sleep changes."
+    },
+    {
+     "label": "B",
+     "text": "Primary insomnia",
+     "explanation": "Timing after a new drug points to an adverse effect."
+    },
+    {
+     "label": "C",
+     "text": "Montelukast",
+     "explanation": "Correct: associated with serious neuropsychiatric adverse effects."
+    },
+    {
+     "label": "D",
+     "text": "PRN salbutamol",
+     "explanation": "Can cause tremor or palpitations, not nightmares."
+    },
+    {
+     "label": "E",
+     "text": "Uncontrolled nocturnal asthma",
+     "explanation": "Causes night waking with cough or wheeze, not nightmares or mood change."
+    }
+   ],
+   "answer": "C",
+   "explanation": "Montelukast is associated with serious neuropsychiatric effects: nightmares, sleep disturbance, agitation, depression and suicidal thinking (FDA boxed warning, 2020). GINA 2026 flags this risk and notes neuropsychiatric concerns wherever leukotriene antagonists are considered. Stop it; for ongoing Sx, GINA prefers stepping up ICS-containing therapy.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=27",
+     "supports": "Montelukast associated with risk of serious mental health effects (printed p. 27)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Keyed answer and p. 27 quote verified ('Montelukast has been associated with risk of serious mental health effects'); #page=27 correct; source_quote verbatim.",
+     "Explanation claims 'GINA 2026 says to counsel patients before prescribing it' — not in the Summary Guide (it says only that montelukast is associated with this risk, and p. 29 says to 'note concerns about potential neuropsychiatric adverse effects'). FDA boxed warning (March 2020) is accurate but is an FDA, not GINA, statement.",
+     "Yield is moderate (pharmacology adverse effect), acceptable for PGY1–2."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-21",
+   "system": "Respirology",
+   "topic": "Occupational asthma",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "38M baker w/ new-onset asthma over 1 y. Sx worse on workdays and improve on vacation. Spirometry confirms variable airflow limitation. ICS-formoterol started.",
+   "lead": "Most appropriate additional step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add montelukast and continue work",
+     "explanation": "Doesn't address the cause."
+    },
+    {
+     "label": "B",
+     "text": "Continue work w/ a simple mask",
+     "explanation": "Inadequate; ongoing exposure worsens prognosis."
+    },
+    {
+     "label": "C",
+     "text": "Remove exposure; refer to specialist",
+     "explanation": "Correct: early removal from the cause improves outcomes."
+    },
+    {
+     "label": "D",
+     "text": "Reassess in 1 y on ICS",
+     "explanation": "GINA advises referral without delay."
+    },
+    {
+     "label": "E",
+     "text": "Allergen immunotherapy to flour",
+     "explanation": "Not standard first-line management."
+    }
+   ],
+   "answer": "C",
+   "explanation": "GINA 2026: ask every adult with adult-onset asthma about work exposures. In suspected occupational asthma, confirm with objective tests, start ICS, eliminate exposure to the cause as early as possible and refer for expert advice without delay. Adding drugs or masks while exposure continues doesn't address the cause.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=31",
+     "supports": "Occupational asthma: start ICS, eliminate exposure, refer as soon as possible (printed p. 31)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Verified printed p. 31: 'Exposure to the cause should be eliminated' (only occurrence of 'eliminated'); same page: refer for expert advice as soon as possible and 'ICS treatment should be started immediately'. p. 19: 'Ask all patients with adult-onset asthma about their work history.' p. 9: refer without delay, exposure 'must be stopped immediately'. #page=31 correct; source_quote verbatim.",
+     "Explanation's 'since persistent exposure worsens long-term outcomes and confirmation has medicolegal and compensation implications' is not in the Summary Guide (checked pp. 9, 19, 31). Clinically true but unsupported by the cited reference.",
+     "Mild cueing: option C is the longest and the only two-part option."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-22",
+   "system": "Respirology",
+   "topic": "Confirming asthma Dx on ICS",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "40F told she had asthma 8 y ago; never had lung function testing. On low-dose ICS. Rare Sx, no exacerbations.\n\nFEV1 92% predicted, no bronchodilator response",
+   "lead": "Per GINA 2026, best next step to confirm the Dx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Increase ICS, retest in 1–2 mo",
+     "explanation": "For frequent Sx with FEV1 <70%."
+    },
+    {
+     "label": "B",
+     "text": "Continue ICS; diagnosis presumed",
+     "explanation": "Many adults with an asthma label have no asthma when retested."
+    },
+    {
+     "label": "C",
+     "text": "Stop ICS permanently; no testing",
+     "explanation": "Abrupt stopping without reassessment risks exacerbation."
+    },
+    {
+     "label": "D",
+     "text": "Chest CT",
+     "explanation": "Doesn't confirm asthma."
+    },
+    {
+     "label": "E",
+     "text": "Step down ICS, repeat lung function in 2–4 wk",
+     "explanation": "Correct: few Sx and FEV1 >70% → step down and retest."
+    }
+   ],
+   "answer": "E",
+   "explanation": "GINA 2026: to confirm asthma in a patient already on ICS, if symptoms are few and FEV1 is >70% predicted, step down the ICS and repeat lung function testing in 2–4 weeks (with an action plan); variable airflow limitation may appear. If symptoms are frequent and FEV1 <70%, step up and retest in 1–2 months instead.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=9",
+     "supports": "Confirming Dx on ICS: few Sx, FEV1 >70% → step down and retest in 2–4 wk (printed p. 9)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Verified printed p. 9: few symptoms and lung function >70% predicted -> 'consider stepping down ICS-containing treatment before measuring lung function again in 2–4 weeks'; frequent Sx and FEV1 <70% -> step up, retest 1–2 months; ensure written action plan. #page=9 correct.",
+     "source_quote 'step down ICS and retest in 2–4 weeks' is a paraphrase, NOT verbatim."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-23",
+   "system": "Respirology",
+   "topic": "Asthma action plan on ICS + SABA",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "50M w/ asthma on fluticasone 250 µg BID plus PRN salbutamol. 2d of worse Sx w/ a cold, using salbutamol 4×/d. Speaking in sentences.\n\nPEF 75% of personal best",
+   "lead": "Per GINA 2026, most appropriate self-management step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Start prednisone now",
+     "explanation": "Reserved for severe or nonresponding worsening."
+    },
+    {
+     "label": "B",
+     "text": "Add montelukast",
+     "explanation": "Not part of an asthma action plan."
+    },
+    {
+     "label": "C",
+     "text": "Increase ICS to 4× usual dose for 1–2 wk",
+     "explanation": "Correct: GINA's action-plan step for adults on a SABA reliever."
+    },
+    {
+     "label": "D",
+     "text": "Start amoxicillin",
+     "explanation": "Antibiotics aren't routine in asthma worsening."
+    },
+    {
+     "label": "E",
+     "text": "Double the ICS dose",
+     "explanation": "GINA advises a larger (4-fold) increase for adults."
+    }
+   ],
+   "answer": "C",
+   "explanation": "GINA 2026: in a written action plan for adults using a SABA reliever, worsening asthma can be managed by increasing the maintenance ICS dose to 4 times the usual dose for 1–2 weeks, plus reliever as needed. On MART, patients instead take extra ICS-formoterol reliever doses. Oral steroids are for severe worsening or failure to respond.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=34",
+     "supports": "Action plan: increase maintenance ICS to 4× usual dose for 1–2 wk in adults on SABA reliever (printed p. 34)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified printed p. 34: for 'Patients using SABA reliever (adults/adolescents, GINA Track 2 ...)', 'consider increasing maintenance ICS dose to 4 times usual dose for 1–2 weeks'. OCS if worsening 2–3 d despite reliever, rapid worsening, PEF/FEV1 <60% or prior sudden severe exacerbations — PEF 75% so OCS not yet indicated; keyed answer correct. source_quote is a slight trim of 'consider increasing maintenance ICS dose to 4 times usual dose for 1–2 weeks' (dropped 'consider') — still a verbatim substring. #page=34 correct."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-24",
+   "system": "Respirology",
+   "topic": "Asthma exacerbation: antibiotics",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "32F w/ asthma p/w 3d of wheeze after a cold. Yellow sputum. T 37.6°C, RR 22, SpO2 95%. Improving w/ salbutamol; prednisone started. Chest clear apart from wheeze.",
+   "lead": "Most appropriate Abx plan?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Doxycycline ×7 d",
+     "explanation": "Yellow sputum alone doesn't mean bacterial infection."
+    },
+    {
+     "label": "B",
+     "text": "Azithromycin ×5 d",
+     "explanation": "Not routine for acute exacerbations."
+    },
+    {
+     "label": "C",
+     "text": "Amoxicillin ×5 d",
+     "explanation": "Not routine; reserved for strong evidence of bacterial infection (e.g. pneumonia)."
+    },
+    {
+     "label": "D",
+     "text": "No antibiotics",
+     "explanation": "Correct: antibiotics aren't routinely prescribed for asthma exacerbations."
+    },
+    {
+     "label": "E",
+     "text": "CXR, then Abx if any opacity",
+     "explanation": "Routine CXR isn't recommended in uncomplicated exacerbations."
+    }
+   ],
+   "answer": "D",
+   "explanation": "GINA 2026: in asthma exacerbations, don't routinely perform chest X-ray or blood gases, or routinely prescribe antibiotics. Most triggers are viral; sputum colour doesn't distinguish bacterial infection. Give Abx only with strong evidence of infection such as pneumonia. Focus on SABA, systemic steroids and ICS at discharge.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=35",
+     "supports": "Don't routinely do CXR or blood gases, or routinely prescribe antibiotics (printed p. 35)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified printed p. 35: 'Do not routinely perform chest X-ray or blood gases, or routinely prescribe antibiotics.' source_quote verbatim; #page=35 correct. Distinct from bank 'Asthma exacerbation: OCS regimen'."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-25",
+   "system": "Respirology",
+   "topic": "Chronic cough on ACEi",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "61F w/ dry cough ×3 mo. Started ramipril for HTN 5 mo ago. Nonsmoker. Normal exam, CXR and spirometry.",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Switch ramipril to an ARB",
+     "explanation": "Correct: ACEi cough can begin months after starting; stop the ACEi."
+    },
+    {
+     "label": "B",
+     "text": "2–4 wk ICS trial",
+     "explanation": "Consider after removing the likely cause."
+    },
+    {
+     "label": "C",
+     "text": "Chest CT",
+     "explanation": "Not routine with normal CXR and exam."
+    },
+    {
+     "label": "D",
+     "text": "Empiric PPI",
+     "explanation": "Not routinely recommended for chronic cough."
+    },
+    {
+     "label": "E",
+     "text": "Codeine linctus",
+     "explanation": "Opioids are reserved for refractory cough; codeine isn't preferred."
+    }
+   ],
+   "answer": "A",
+   "explanation": "Stop the ACEi in anyone with cough. ERS 2020: ACE inhibitors cause cough in ~15% of users and, because they reset the cough reflex, cough may have no close temporal relation to starting or stopping the drug. No patient with a cough should be given an ACEi; ARBs don't affect the cough reflex. Allow time for resolution before further workup.",
+   "references": [
+    {
+     "title": "ERS guidelines on the diagnosis and treatment of chronic cough in adults and children (Eur Respir J 2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942543/#:~:text=No%20patient%20with%20a%20cough%20or%20who%20develops%20one%20should%20be%20given%20ACEI",
+     "supports": "ACEi should not be given to patients with or who develop cough"
+    }
+   ],
+   "source": {
+    "book": "ERS Chronic Cough 2020"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Fragment text 'No patient with a cough or who develops one should be given ACEI' appears verbatim; only occurrence (not in first 100k chars elsewhere, absent from remainder). source_quote verbatim. ERS also: 'Angiotensin II antagonists do not affect the cough reflex'; ACEi cough in ~15%.",
+     "Explanation timing claims ('Onset can be delayed weeks to months... resolution may take weeks (sometimes months)') are not stated by ERS 2020, which says instead that because the reflex is reset 'there may be no close temporal relation to drug administration or withdrawal and the cough'.",
+     "Explanation should lead with teaching point. High-yield; keyed answer clearly best."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-26",
+   "system": "Respirology",
+   "topic": "Chronic cough: initial evaluation",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "38F w/ cough ×10 wk. Never-smoker. No hemoptysis, weight loss or dyspnea. Not on ACEi. Normal exam. No prior investigations.",
+   "lead": "Most appropriate initial investigation?",
+   "options": [
+    {
+     "label": "A",
+     "text": "24-h esophageal pH monitoring",
+     "explanation": "Not first-line; anti-acid therapy isn't routinely recommended."
+    },
+    {
+     "label": "B",
+     "text": "Sputum culture",
+     "explanation": "Not useful in dry cough without other features."
+    },
+    {
+     "label": "C",
+     "text": "Spirometry and chest X-ray",
+     "explanation": "Correct: recommended initial evaluation for every adult with chronic cough."
+    },
+    {
+     "label": "D",
+     "text": "Chest CT",
+     "explanation": "Not routine first-line; reserved for abnormal CXR or red flags."
+    },
+    {
+     "label": "E",
+     "text": "Bronchoscopy",
+     "explanation": "Not indicated without red flags or imaging abnormality."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ERS 2020: initial evaluation of every adult with chronic cough (>8 wk) should include spirometry and a recent chest X-ray, plus a history for red flags, ACEi use and smoking. Then assess treatable traits (asthma/eosinophilic airway disease, reflux, rhinitis) with empirical trials. CT, pH monitoring and bronchoscopy aren't routine when CXR and exam are normal.",
+   "references": [
+    {
+     "title": "ERS guidelines on the diagnosis and treatment of chronic cough in adults and children (Eur Respir J 2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942543/#:~:text=Initial%20evaluation%20should%20include%20spirometry%20and%20a%20recent%20chest%20x",
+     "supports": "Initial evaluation: spirometry and recent CXR (good practice statement)"
+    }
+   ],
+   "source": {
+    "book": "ERS Chronic Cough 2020"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Fragment 'Initial evaluation should include spirometry and a recent chest x' verbatim and first occurrence (Good Practice Statement). source_quote verbatim.",
+     "Explanation 'Then consider blood eosinophils or FeNO' is not supported: ERS 2020 states 'no high-quality evidence for the routine use of FeNO or blood eosinophil counts' and makes only a research recommendation; it favours empirical treatment trials.",
+     "Overlaps with bank 'Chronic cough: role of chest CT' (near-identical vignette: 45F, 12 wk dry cough, never-smoker, no ACEi; teaches CT not routine). The draft's distinct point (spirometry + CXR first) is basic but acceptable; change the vignette to differ."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-27",
+   "system": "Respirology",
+   "topic": "Acute asthma: O2 target",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "36F w/ asthma p/w 1d of worsening dyspnea. Speaks in phrases, using accessory muscles.\n\nRR 28, HR 118, SpO2 89% on room air\nPEF 40% of predicted",
+   "lead": "Per GINA 2026, target SpO2 when giving O2?",
+   "options": [
+    {
+     "label": "A",
+     "text": "≥90%",
+     "explanation": "Open-ended; GINA sets a defined 92–95% range."
+    },
+    {
+     "label": "B",
+     "text": "92–95%",
+     "explanation": "Correct: titrate O2 to this range in acute asthma."
+    },
+    {
+     "label": "C",
+     "text": "96–100%",
+     "explanation": "High-concentration O2 can raise PaCO2 and worsen outcomes."
+    },
+    {
+     "label": "D",
+     "text": "88–92%",
+     "explanation": "The target for hypercapnic COPD, not asthma."
+    },
+    {
+     "label": "E",
+     "text": "85–89%",
+     "explanation": "Too low; leaves the patient hypoxemic."
+    }
+   ],
+   "answer": "B",
+   "explanation": "GINA 2026: in acute asthma, titrate oxygen (controlled flow) to a target SpO2 of 92–95% in adults and adolescents, alongside repeated SABA (with ipratropium if available) and systemic corticosteroids. Avoid both under- and over-oxygenation. Review response at 1 h or earlier; pulse oximetry may overestimate SpO2 in people with dark skin.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=36",
+     "supports": "Give oxygen; target saturation on oxygen 92–95% (printed p. 36, Figure 9)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Highlight link page is off by one. The GINA 2026 Summary Guide table of contents lists 'Figure 9. Management of asthma exacerbations in primary care' at p. 36, and the PDF's text-extraction page markers also put 'Give oxygen; target saturation on oxygen 92–95%*' on printed p. 36. Printed p. 37 begins with 'Follow-up after an exacerbation' (the text says 'within 1 week (see page 37)'). Because index = printed page, #page=37 should be #page=36, and 'supports'/'support' should say p. 36.",
+     "source_quote is verbatim (Figure 9 reads 'Give oxygen; target saturation on oxygen 92–95%*'; the asterisk is a footnote saying pulse oximetry may overestimate saturation in people with dark skin). The keyed answer is correct and current. Printed p. 35 also says 'Titrate oxygen, if needed, to maintain target saturation of 92–95%' and 'controlled flow oxygen, if needed and available'.",
+     "The explanation's claim that 'Controlled or titrated O2 gives better outcomes than high-flow 100% O2, which can cause hypercapnia' is not in the cited Summary Guide (no 'high-flow', '100% oxygen' or 'hypercapnia' anywhere in it). It comes from the full GINA report, which is not cited. Reword it to text the reference supports."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-28",
+   "system": "Respirology",
+   "topic": "OSA Dx: portable monitoring",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "52M w/ loud snoring, witnessed apneas and daytime sleepiness. BMI 34. Controlled HTN; no heart or lung disease. Wait time for in-lab polysomnography is 9 mo.",
+   "lead": "Per CTS 2011, acceptable alternative to confirm the Dx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Home level III portable sleep study",
+     "explanation": "Correct: acceptable w/ moderate–high pretest probability."
+    },
+    {
+     "label": "B",
+     "text": "STOP-BANG questionnaire alone",
+     "explanation": "Screening tool; doesn't confirm OSA."
+    },
+    {
+     "label": "C",
+     "text": "Epworth Sleepiness Scale alone",
+     "explanation": "Screens for sleepiness; doesn't diagnose OSA."
+    },
+    {
+     "label": "D",
+     "text": "Multiple sleep latency test",
+     "explanation": "Assesses hypersomnolence (e.g. narcolepsy), not OSA."
+    },
+    {
+     "label": "E",
+     "text": "Empiric APAP without testing",
+     "explanation": "Dx should be confirmed before Tx."
+    }
+   ],
+   "answer": "A",
+   "explanation": "CTS 2011: in-lab PSG remains the standard, but level II–IV portable monitoring can confirm OSA in patients with a moderate to high pretest probability, as part of a care pathway with sleep expertise and back-up PSG. Use it cautiously with comorbid disease (e.g. HF, COPD, neuromuscular disease) or suspected other sleep disorders.",
+   "references": [
+    {
+     "title": "Canadian Thoracic Society 2011 Guideline Update: Diagnosis and Treatment of Sleep Disordered Breathing",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=portable%20monitoring%20studies%20can%20be%20used%20to%20confirm%20the%20diagnosis%20of%20OSAS",
+     "supports": "Portable monitoring can confirm OSA with moderate-high pretest probability"
+    }
+   ],
+   "source": {
+    "book": "CTS Sleep Disordered Breathing 2011"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Fragment 'portable monitoring studies can be used to confirm the diagnosis of OSAS' verbatim; first occurrence is the Question 2 recommendation. Recommendation: Level II–IV PM can confirm OSA with moderate–high pretest probability, within a care package with expertise and backup PSG; caution with comorbidities; PSG remains standard (grade 1B). source_quote verbatim. CTS 2011 remains the current CTS guideline (search found no newer CTS update)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-29",
+   "system": "Respirology",
+   "topic": "OSA after bariatric surgery",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "48F w/ OSA (AHI 38) on CPAP. 14 mo after bariatric surgery, lost 50 kg. No longer snores; not sleepy. Asks to stop CPAP.",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Switch to an oral appliance",
+     "explanation": "Premature without knowing current OSA severity."
+    },
+    {
+     "label": "B",
+     "text": "Stop CPAP; symptoms resolved",
+     "explanation": "OSA can persist without symptoms after weight loss."
+    },
+    {
+     "label": "C",
+     "text": "Overnight oximetry; stop CPAP if normal",
+     "explanation": "Oximetry has limited ability to exclude OSA."
+    },
+    {
+     "label": "D",
+     "text": "Repeat diagnostic sleep study before stopping CPAP",
+     "explanation": "Correct: reassess after maximum weight loss."
+    },
+    {
+     "label": "E",
+     "text": "Continue CPAP lifelong",
+     "explanation": "Many improve substantially; retesting may allow stopping."
+    }
+   ],
+   "answer": "D",
+   "explanation": "CTS 2011: after bariatric surgery, a diagnostic sleep study should be done in asymptomatic patients once maximum weight loss is achieved (usually ~1 year), before CPAP or other OSA therapy is stopped. Weight loss often reduces but doesn't always cure OSA, and symptoms are unreliable for judging residual disease.",
+   "references": [
+    {
+     "title": "Canadian Thoracic Society 2011 Guideline Update: Diagnosis and Treatment of Sleep Disordered Breathing",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=A%20diagnostic%20sleep%20study%20should%20be%20undertaken%20in%20asymptomatic%20patients",
+     "supports": "Sleep study after maximum weight loss, before stopping CPAP"
+    }
+   ],
+   "source": {
+    "book": "CTS Sleep Disordered Breathing 2011"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Fragment 'A diagnostic sleep study should be undertaken in asymptomatic patients' verbatim, first occurrence is the recommendation; states after maximum weight loss (usually ~1 y after bariatric surgery), before stopping CPAP or other OSA therapy (grade 2C). source_quote verbatim."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-30",
+   "system": "Respirology",
+   "topic": "CPAP intolerance: BPAP?",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "60M w/ moderate OSA on home APAP ×1 mo. Uses it 5 h/night; residual AHI 3. Bothered by mask leak and dry mouth. Read online that BPAP is \"better\" and asks to switch.",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Switch to BPAP",
+     "explanation": "Not suggested for routine OSA; no adherence advantage."
+    },
+    {
+     "label": "B",
+     "text": "Switch to adaptive servo-ventilation",
+     "explanation": "For central sleep apnea, not routine OSA."
+    },
+    {
+     "label": "C",
+     "text": "Refer for upper airway surgery",
+     "explanation": "Premature; PAP is working and side effects are fixable."
+    },
+    {
+     "label": "D",
+     "text": "Continue APAP; troubleshoot mask and humidification",
+     "explanation": "Correct: APAP/CPAP is preferred; fix side effects."
+    },
+    {
+     "label": "E",
+     "text": "Stop PAP; start nocturnal O2",
+     "explanation": "O2 doesn't treat obstructive events."
+    }
+   ],
+   "answer": "D",
+   "explanation": "AASM 2019 suggests CPAP or APAP over BPAP for routine OSA: BPAP shows no clinically significant adherence advantage and costs more. It also suggests behavioral and troubleshooting interventions during the initial period of PAP: refit or change the mask and add heated humidification for dryness.",
+   "references": [
+    {
+     "title": "Treatment of Adult OSA with Positive Airway Pressure: AASM Clinical Practice Guideline (2019)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6374094/#:~:text=We%20suggest%20that%20clinicians%20use%20CPAP%20or%20APAP%20over%20BPAP",
+     "supports": "CPAP/APAP over BPAP in routine OSA (conditional)"
+    }
+   ],
+   "source": {
+    "book": "AASM OSA PAP 2019"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Fragment verbatim; first occurrence is Recommendation 6 (conditional) in the Abstract recommendation list. AASM cites no clinically significant adherence difference and higher BPAP cost; Rec 8 (conditional) behavioral/troubleshooting interventions during initial PAP period; text says to 'generally use heated humidification'.",
+     "'Chin strap' in explanation is not mentioned in AASM 2019; remove.",
+     "The PMC6374094 URL form was blocked by WebFetch provenance; the article opened at https://pmc.ncbi.nlm.nih.gov/articles/6374094 (search result). Fragment should still work on PMC6374094 since same page, but consider switching URL to the search-result form if the app's link check fails."
+    ]
+   }
   }
  ],
- "version": "2026-12-15 06:17",
+ "version": "2026-12-15 06:31",
  "generator": {
   "type": "de-novo-rcpsc-im",
   "runs": [
@@ -6276,6 +7130,13 @@
    },
    {
     "at": "2026-12-15 06:17",
+    "questions": 15,
+    "systems": {
+     "Respirology": 15
+    }
+   },
+   {
+    "at": "2026-12-15 06:31",
     "questions": 15,
     "systems": {
      "Respirology": 15
