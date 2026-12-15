@@ -9679,9 +9679,646 @@
      "Cueing: 'Arthritic hands; struggles w/ multiple devices' gives the answer away; CTS favours SITT regardless. Remove or neutralize."
     ]
    }
+  },
+  {
+   "id": "im-261215-76",
+   "system": "Respirology",
+   "topic": "PAH: anticoagulation",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "36F w/ idiopathic PAH on ambrisentan plus tadalafil, low risk. No AF, VTE or mechanical valve. Read that \"blood thinners\" help PAH and asks to start warfarin.",
+   "lead": "Most appropriate advice?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Start apixaban 5 mg BID",
+     "explanation": "No routine indication in PAH."
+    },
+    {
+     "label": "B",
+     "text": "No anticoagulation; continue current Tx",
+     "explanation": "Correct: not generally recommended in PAH; individualize."
+    },
+    {
+     "label": "C",
+     "text": "Start warfarin, INR 2–3",
+     "explanation": "Former practice; no longer routinely recommended."
+    },
+    {
+     "label": "D",
+     "text": "Start ASA 81 mg",
+     "explanation": "No proven benefit in PAH."
+    },
+    {
+     "label": "E",
+     "text": "Lifelong anticoagulation, as for CTEPH",
+     "explanation": "Lifelong anticoagulation is for CTEPH, not PAH."
+    }
+   ],
+   "answer": "B",
+   "explanation": "ESC/ERS 2022: anticoagulation is not generally recommended in PAH but may be considered on an individual basis; it increases bleeding risk and data are inconsistent (in SSc-associated PAH it may be harmful). Contrast CTEPH, where lifelong therapeutic anticoagulation is recommended. Anticoagulate PAH patients for the usual indications (AF, VTE).",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=Anticoagulation%20is%20not%20generally%20recommended%20in%20patients%20with%20PAH",
+     "supports": "Anticoagulation not generally recommended in PAH"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: ESC/ERS 2022 'Anticoagulation is not generally recommended in patients with PAH but may be considered on an individual basis' (Box 2 / recommendation table). Fragment verified; first occurrence is Box 2 (same recommendation), acceptable.",
+     "Explanation says bleeding risk is 'especially in CTD-associated PAH'; the guideline says anticoagulation increases bleeding risk generally and 'may be harmful' in SSc-associated PAH.",
+     "Option B is a statement while A, C, D, E are actions (non-homogeneous)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-77",
+   "system": "Respirology",
+   "topic": "Inpatient CAP w/ cephalosporin anaphylaxis",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "63F admitted to ward w/ nonsevere CAP. h/o anaphylaxis to ceftriaxone. No MRSA/Pseudomonas risk factors. QTc 430 ms.",
+   "lead": "Most appropriate empiric Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Azithromycin alone",
+     "explanation": "Macrolide monotherapy isn't recommended for inpatients."
+    },
+    {
+     "label": "B",
+     "text": "Vancomycin plus aztreonam",
+     "explanation": "Unnecessarily broad; misses atypicals."
+    },
+    {
+     "label": "C",
+     "text": "Doxycycline alone",
+     "explanation": "Not an inpatient monotherapy option."
+    },
+    {
+     "label": "D",
+     "text": "Ceftriaxone plus azithromycin",
+     "explanation": "Avoid re-exposure to the drug that caused anaphylaxis."
+    },
+    {
+     "label": "E",
+     "text": "Levofloxacin alone",
+     "explanation": "Correct: respiratory fluoroquinolone monotherapy is a recommended inpatient option."
+    }
+   ],
+   "answer": "E",
+   "explanation": "ATS/IDSA 2019: for nonsevere inpatient CAP without MRSA/Pseudomonas risk, give a β-lactam plus macrolide or a respiratory fluoroquinolone alone (levofloxacin 750 mg daily, moxifloxacin 400 mg daily); both are strong recommendations. After ceftriaxone anaphylaxis, FQ monotherapy is the clean choice. Amoxicillin anaphylaxis alone wouldn't preclude ceftriaxone (dissimilar side chain). Check QTc; warn about tendinopathy and C. difficile.",
+   "references": [
+    {
+     "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia: Official ATS/IDSA Clinical Practice Guideline (2019)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=monotherapy%20with%20a%20respiratory%20fluoroquinolone",
+     "supports": "Nonsevere inpatient: β-lactam + macrolide or respiratory FQ monotherapy"
+    }
+   ],
+   "source": {
+    "book": "ATS/IDSA CAP 2019"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Single best answer fails: after amoxicillin anaphylaxis, ceftriaxone (dissimilar R1 side chain) can be given; the 2022 AAAAI/ACAAI drug allergy practice parameter says a non-cross-reactive cephalosporin can be given routinely even after penicillin anaphylaxis. So D (ceftriaxone + azithromycin, also a strong ATS/IDSA recommendation) is fully defensible. D's own explanation concedes low cross-reactivity, and the main explanation teaches outdated allergy practice ('FQ avoids the β-lactam').",
+     "Cueing: E is the only option with a dose ('750 mg daily'); the others say 'X alone'.",
+     "Accuracy otherwise fine: ATS/IDSA 2019 Rec 9.1 (nonsevere inpatient) lists β-lactam + macrolide or respiratory FQ monotherapy (levofloxacin 750 mg daily, moxifloxacin 400 mg daily), both strong, high quality. The guideline gives no specific allergy algorithm; it only mentions 'documented β-lactam or macrolide allergy' as a factor in choosing among options (Q8)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-78",
+   "system": "Respirology",
+   "topic": "PH: air travel",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "58M w/ PAH (WHO FC II), on dual therapy. Not on home O2. Planning a 5-h flight.\n\nABG on room air: PaO2 56 mmHg",
+   "lead": "Per ESC/ERS 2022, most appropriate advice?",
+   "options": [
+    {
+     "label": "A",
+     "text": "No precautions needed",
+     "explanation": "Cabin hypoxia worsens PH; O2 advised at this PaO2."
+    },
+    {
+     "label": "B",
+     "text": "Increase tadalafil dose before flight",
+     "explanation": "No role."
+    },
+    {
+     "label": "C",
+     "text": "In-flight supplemental O2",
+     "explanation": "Correct: recommended if PaO2 <8 kPa (60 mmHg) at sea level."
+    },
+    {
+     "label": "D",
+     "text": "Hypoxic challenge test first",
+     "explanation": "Unnecessary: sea-level PaO2 is already <8 kPa."
+    },
+    {
+     "label": "E",
+     "text": "Avoid all air travel",
+     "explanation": "Not necessary with O2 and stable disease."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ESC/ERS 2022 (Class I): in-flight O2 is recommended for PH patients who use O2 or whose PaO2 is <8 kPa (60 mmHg) at sea level. Cabin pressure is equivalent to altitudes up to ~2400 m, and the resulting hypoxia worsens hypoxic pulmonary vasoconstriction and RV load. Air travel itself isn't prohibited in stable PH.",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=In%2Dflight%20oxygen%20administration%20is%20recommended",
+     "supports": "In-flight O2 recommended if on O2 or PaO2 <8 kPa (Class I)"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Highlight link broken: fragment text 'In-flight oxygen administration is advised' does not occur; the page says 'is recommended'.",
+     "source_quote is not verbatim. Guideline (Table 5, Class I, Level C): 'In-flight oxygen administration is recommended for patients using oxygen or whose arterial blood oxygen pressure is <8 kPa (60 mmHg) at sea level'. It is 'recommended' (Class I), not 'advised'.",
+     "Fragment start text verified; first occurrence is Box 2 (same recommendation), acceptable."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-79",
+   "system": "Respirology",
+   "topic": "Inoperable CTEPH: medical Tx",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "69M w/ CTEPH on apixaban. CTEPH team: distal disease, not operable. Persistent dyspnea WHO FC III. RHC: mPAP 42 mmHg, PVR 7 WU.",
+   "lead": "Most appropriate medical Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "IVC filter",
+     "explanation": "Doesn't treat established CTEPH; no indication while anticoagulated."
+    },
+    {
+     "label": "B",
+     "text": "Thrombolysis",
+     "explanation": "No role in chronic organized thrombus."
+    },
+    {
+     "label": "C",
+     "text": "Riociguat",
+     "explanation": "Correct: recommended for symptomatic inoperable CTEPH."
+    },
+    {
+     "label": "D",
+     "text": "Increase apixaban dose",
+     "explanation": "Doesn't treat organized thrombi or vasculopathy."
+    },
+    {
+     "label": "E",
+     "text": "Nifedipine",
+     "explanation": "No role in CTEPH."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ESC/ERS 2022: riociguat (a soluble guanylate cyclase stimulator) is recommended for symptomatic patients with inoperable CTEPH or persistent/recurrent PH after pulmonary endarterectomy. Balloon pulmonary angioplasty is another option for inoperable disease at expert centres. Continue lifelong anticoagulation. Don't combine riociguat with a PDE5i (hypotension).",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=Riociguat%20is%20recommended%20for%20symptomatic%20patients%20with%20inoperable%20CTEPH",
+     "supports": "Riociguat for symptomatic inoperable CTEPH"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy confirmed: ESC/ERS 2022 Box 2 and Recommendation Table 24 say 'Riociguat is recommended for symptomatic patients with inoperable CTEPH or persistent/recurrent PH after PEA' (Class I). BPA is Class I for technically inoperable distal disease; lifelong anticoagulation is correct.",
+     "Highlight link OK: the fragment is verbatim, and its first occurrence is Box 2 (selected revised/new recommendations, 2022 column, Class I shown), which is the recommendation itself. source_quote is verbatim.",
+     "Distractor A ('Sildenafil plus tadalafil') is implausible, unlike the others in form, and its explanation ('two PDE5i together is contraindicated') isn't from the guideline. Don't swap in a single PAH drug: off-label PAH drugs (and macitentan/sildenafil) are Class IIb in inoperable CTEPH, so that would be defensible."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-80",
+   "system": "Respirology",
+   "topic": "Severe CAP: urine antigens",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "57M admitted to ICU w/ severe CAP on ceftriaxone and azithromycin. Requiring vasopressors. Recent cruise travel.",
+   "lead": "Per ATS/IDSA 2019, which test is indicated?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Mycoplasma serology",
+     "explanation": "Not recommended routinely."
+    },
+    {
+     "label": "B",
+     "text": "No urine antigen testing",
+     "explanation": "Not routine in nonsevere CAP, but suggested in severe CAP."
+    },
+    {
+     "label": "C",
+     "text": "Serum procalcitonin to decide Abx",
+     "explanation": "Not used to decide initial Abx."
+    },
+    {
+     "label": "D",
+     "text": "Bronchoscopy for all ICU CAP",
+     "explanation": "Not routinely required."
+    },
+    {
+     "label": "E",
+     "text": "Legionella and pneumococcal urine antigens",
+     "explanation": "Correct: suggested in severe CAP (and Legionella for epidemiologic risk)."
+    }
+   ],
+   "answer": "E",
+   "explanation": "ATS/IDSA 2019 suggests not routinely testing urine for pneumococcal or Legionella antigen in CAP, except in severe CAP; Legionella antigen is also suggested with epidemiologic factors (outbreak, recent travel). In severe CAP also collect lower respiratory secretions for Legionella culture. A positive result can narrow therapy.",
+   "references": [
+    {
+     "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia: Official ATS/IDSA Clinical Practice Guideline (2019)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20suggest%20not%20routinely%20testing%20urine%20for%20pneumococcal%20antigen",
+     "supports": "Urine antigens not routine except severe CAP / Legionella risk"
+    }
+   ],
+   "source": {
+    "book": "ATS/IDSA CAP 2019"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: ATS/IDSA 2019 Question 3: 'We suggest not routinely testing urine for pneumococcal antigen in adults with CAP ... except in adults with severe CAP'; Legionella antigen indicated with outbreak or recent travel, or severe CAP. Fragment verified; first occurrence is the recommendation.",
+     "Explanation says 'Legionella PCR'; the guideline suggests collecting lower respiratory secretions for Legionella culture in severe CAP (verified wording).",
+     "Option B explanation is confusing."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-81",
+   "system": "Respirology",
+   "topic": "Acute asthma: ipratropium",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "31F w/ severe asthma exacerbation in ED. Speaks in words, RR 30, SpO2 91%. Receiving salbutamol by MDI + spacer and O2; prednisone given.",
+   "lead": "Per GINA 2026, most appropriate addition to salbutamol?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Ipratropium only if no response by 4 h",
+     "explanation": "Give it from the start in severe attacks."
+    },
+    {
+     "label": "B",
+     "text": "Montelukast PO",
+     "explanation": "No acute role."
+    },
+    {
+     "label": "C",
+     "text": "Long-acting tiotropium",
+     "explanation": "Not for acute Tx."
+    },
+    {
+     "label": "D",
+     "text": "Ipratropium w/ each salbutamol dose",
+     "explanation": "Correct: add ipratropium (up to 3 doses) in ED."
+    },
+    {
+     "label": "E",
+     "text": "IV aminophylline",
+     "explanation": "Not recommended; toxicity."
+    }
+   ],
+   "answer": "D",
+   "explanation": "GINA 2026: in severe exacerbations give SABA plus ipratropium if available (e.g. 4 puffs with each salbutamol dose, up to 3 times), with controlled O2 to 92–95% and systemic corticosteroids. In acute care, ipratropium plus SABA reduces hospital admission. Review response at 1 h or earlier. Montelukast and long-acting antimuscarinics have no acute role.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=37",
+     "supports": "If ipratropium is available, give 4 puffs each time salbutamol is given (printed p. 37)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Reference OK: GINA 2026 Summary Guide printed p. 37 = PDF index 37 (Figure 9) contains 'If ipratropium is available, give 4 puffs each time salbutamol is given, for up to 3 times'. p. 44: 'Short-term use in acute care for severe exacerbations: ipratropium plus SABA reduces risk of hospital admission'.",
+     "Figure 9 is titled 'Management of asthma exacerbations in primary care'; the stem is set in the ED. Answer still holds (p. 44 supports acute care), but say so in the explanation.",
+     "Summary Guide does not mention magnesium; 'consider IV magnesium' is unsupported by the cited reference. Remove it."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-82",
+   "system": "Respirology",
+   "topic": "Chronic cough: antileukotriene trial",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "39F w/ dry cough ×4 mo. Normal CXR and spirometry, not on ACEi. Blood eosinophils 0.5 ×10⁹/L. 4-wk ICS trial gave partial improvement.",
+   "lead": "Per ERS 2020, reasonable next empiric trial?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Montelukast ×2–4 wk",
+     "explanation": "Correct: short antileukotriene trial suggested in chronic cough."
+    },
+    {
+     "label": "B",
+     "text": "Azithromycin ×3 mo",
+     "explanation": "Insufficient evidence for routine macrolide use."
+    },
+    {
+     "label": "C",
+     "text": "Codeine linctus",
+     "explanation": "Opioids reserved for refractory cough; codeine not preferred."
+    },
+    {
+     "label": "D",
+     "text": "Omeprazole BID ×8 wk",
+     "explanation": "Anti-acid drugs aren't routinely recommended."
+    },
+    {
+     "label": "E",
+     "text": "Long-term prednisone",
+     "explanation": "Not indicated."
+    }
+   ],
+   "answer": "A",
+   "explanation": "ERS 2020 suggests a short-term (2–4 wk) antileukotriene trial in adults with chronic cough, particularly asthmatic cough, alongside an ICS trial; stop if no benefit. Counsel about montelukast neuropsychiatric adverse effects. Evidence is insufficient for routine macrolides, and anti-acid drugs shouldn't be used routinely without reflux features. Opioids are for refractory cough.",
+   "references": [
+    {
+     "title": "ERS guidelines on the diagnosis and treatment of chronic cough in adults and children (Eur Respir J 2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942543/#:~:text=We%20suggest%20a%20short%2Dterm%20antileukotriene%20trial",
+     "supports": "Recommendation 3c: short-term antileukotriene trial (2–4 wk)"
+    }
+   ],
+   "source": {
+    "book": "ERS Chronic Cough 2020"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: ERS 2020 Table 1 Recommendation 3c: 'We suggest a short-term antileukotriene trial (2–4 weeks) in adults with chronic cough, particularly in those with asthmatic cough' (conditional, low). Fragment first occurrence is Table 1 = the recommendation. source_quote verbatim.",
+     "Explanation overstates: macrolides - guideline says 'There is currently insufficient evidence to recommend the routine use of macrolide' therapy; anti-acid drugs - 'We suggest that clinicians do not routinely use' them.",
+     "Not a duplicate of bank ICS-trial question (im-261214-74), but closely related; acceptable."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-85",
+   "system": "Respirology",
+   "topic": "OSA w/ severe obesity",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "46M w/ severe OSA (AHI 58), BMI 44, T2DM. Couldn't tolerate CPAP despite mask changes and coaching; oral appliance ineffective. Lifestyle program over 1 y: lost 4 kg.",
+   "lead": "Per CTS 2011, most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Modafinil alone",
+     "explanation": "Doesn't treat airway obstruction."
+    },
+    {
+     "label": "B",
+     "text": "Refer for bariatric surgery assessment",
+     "explanation": "Correct: considered in morbidly obese OSA."
+    },
+    {
+     "label": "C",
+     "text": "UPPP",
+     "explanation": "Low success in severe OSA w/ obesity."
+    },
+    {
+     "label": "D",
+     "text": "No further Tx",
+     "explanation": "Severe OSA carries significant risk."
+    },
+    {
+     "label": "E",
+     "text": "Nocturnal O2 alone",
+     "explanation": "Doesn't treat obstructive events."
+    }
+   ],
+   "answer": "B",
+   "explanation": "CTS 2011: bariatric surgery should be considered for OSA in morbidly obese patients (BMI >40, or >35 with serious comorbidity) when diet and lifestyle approaches have failed. Patients stay on OSA treatment after surgery until reassessed. UPPP has poor success in severe OSA with obesity, and O2 or stimulants don't treat obstruction.",
+   "references": [
+    {
+     "title": "Canadian Thoracic Society 2011 Guideline Update: Diagnosis and Treatment of Sleep Disordered Breathing",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=Bariatric%20%28weight%20loss%29%20surgery%20should%20be%20considered",
+     "supports": "Bariatric surgery for OSA in morbid obesity"
+    }
+   ],
+   "source": {
+    "book": "CTS Sleep Disordered Breathing 2011"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: CTS 2011 'Bariatric (weight loss) surgery should be considered in the management of OSAS in morbidly obese patients (BMI of greater than 40 kg/m2)' or BMI >35 with serious comorbid disease, after failure of dietary and lifestyle approaches. Fragment first occurrence is the recommendation.",
+     "'Keep trying PAP perioperatively' is not in the guideline; it says patients should remain on OSA treatment after bariatric surgery.",
+     "Explanation's repeat-sleep-study point duplicates bank im-261215-29; drop it to keep this item's teaching point distinct."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-86",
+   "system": "Respirology",
+   "topic": "COPD: pneumococcal vaccine",
+   "kind": "guideline",
+   "tags": [
+    "guideline"
+   ],
+   "stem": "54F w/ COPD, never received any pneumococcal vaccine. Influenza and COVID-19 vaccines up to date.",
+   "lead": "Per GOLD 2027, preferred pneumococcal vaccination?",
+   "options": [
+    {
+     "label": "A",
+     "text": "PPSV23 alone",
+     "explanation": "Weaker, shorter-lived response; not preferred alone."
+    },
+    {
+     "label": "B",
+     "text": "Annual PPSV23",
+     "explanation": "Not given annually."
+    },
+    {
+     "label": "C",
+     "text": "PCV13 alone",
+     "explanation": "Incomplete; needs PPSV23 if used."
+    },
+    {
+     "label": "D",
+     "text": "PCV20 or PCV21 single dose",
+     "explanation": "Correct: GOLD's preferred option for COPD."
+    },
+    {
+     "label": "E",
+     "text": "Wait until age 65",
+     "explanation": "She qualifies now (age ≥50 and COPD)."
+    }
+   ],
+   "answer": "D",
+   "explanation": "GOLD 2027: pneumococcal vaccination is indicated for adults ≥50 and for adults 19–49 with chronic lung disease. For COPD, GOLD recommends PCV20 or PCV21; the alternative is PCV13 or PCV15 followed by PPSV23. Also offer annual influenza, RSV (≥50 with COPD), Tdap if not vaccinated in adolescence, zoster and COVID-19.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=74",
+     "supports": "We recommend the use of PCV20 or PCV21 in patients with COPD (printed p. 63)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Page off by one: the COPD-specific sentence 'We recommend the use of PCV20 or PCV21 in patients with COPD.' is on printed p. 63 (PDF index 74), not 73. Printed p. 62 (index 73) has the age criteria only.",
+     "source_quote 'PCV20' is a placeholder; use the full verbatim sentence.",
+     "Explanation OK: p. 63 'The current recommendation is PCV13 or PCV15 followed by PPSV23 or one-dose PCV20'; p. 62 'adults aged ≥ 50 years, and adults aged 19-49 years with an underlying medical condition'; p. 64 Tdap and 'Routine herpes zoster vaccination is recommended.'"
+    ]
+   }
+  },
+  {
+   "id": "im-261215-88",
+   "system": "Respirology",
+   "topic": "Difficult-to-treat vs severe asthma",
+   "kind": "diagnosis",
+   "tags": [
+    "diagnosis"
+   ],
+   "stem": "35F w/ asthma, uncontrolled on high-dose fluticasone-salmeterol. Pharmacy refills cover ~40% of doses; inhales the DPI weakly. Still smokes.",
+   "lead": "Best classification per GINA 2026?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Mild asthma",
+     "explanation": "Severity is defined by Tx needed; she's on high-dose."
+    },
+    {
+     "label": "B",
+     "text": "COPD",
+     "explanation": "No info suggesting fixed obstruction."
+    },
+    {
+     "label": "C",
+     "text": "Severe asthma",
+     "explanation": "Requires uncontrolled despite good adherence and technique on optimized high-dose Tx."
+    },
+    {
+     "label": "D",
+     "text": "Moderate asthma, well controlled",
+     "explanation": "She's uncontrolled."
+    },
+    {
+     "label": "E",
+     "text": "Difficult-to-treat asthma",
+     "explanation": "Correct: uncontrolled on high-dose ICS-LABA; modifiable factors present."
+    }
+   ],
+   "answer": "E",
+   "explanation": "GINA 2026: difficult-to-treat asthma is uncontrolled despite medium/high-dose ICS-LABA (or needing maintenance OCS); it often reflects modifiable factors (poor adherence, technique, smoking, comorbidities). Severe asthma is a subset that stays uncontrolled despite good adherence and technique on optimized high-dose ICS-LABA. Fix adherence, technique and smoking first.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=13",
+     "supports": "Definitions of difficult-to-treat and severe asthma (printed p. 13)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Reference page correct: printed p. 13 = PDF index 13 ('www.ginasthma.org 13' header precedes the text). Definitions verified: difficult-to-treat = 'uncontrolled despite prescribing of medium- or high-dose ICS-LABA' or requiring high-dose treatment/maintenance OCS; severe = 'still uncontrolled despite good adherence to optimized high-dose ICS-LABA' and management of contributory factors; 'treatable factors such as incorrect inhaler technique, poor adherence, smoking or comorbidities'.",
+     "source_quote is not verbatim: the PDF uses double quotes (\"difficult patient\"), and it is not the supporting text anyway.",
+     "Good level; distinct from bank im-261214-03."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-89",
+   "system": "Respirology",
+   "topic": "PAH w/ RV failure: fluid",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "52F w/ PAH on ambrisentan plus tadalafil p/w 2 wk of worse dyspnea, 4 kg weight gain, ankle edema, raised JVP. BP 108/70, HR 96. Cr stable.",
+   "lead": "Most appropriate immediate addition?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Start sacubitril-valsartan",
+     "explanation": "HFrEF therapy; not indicated for PAH."
+    },
+    {
+     "label": "B",
+     "text": "Start amlodipine",
+     "explanation": "CCBs aren't indicated without vasoreactivity."
+    },
+    {
+     "label": "C",
+     "text": "Start metoprolol",
+     "explanation": "β-blockers aren't recommended in PAH; can worsen RV output."
+    },
+    {
+     "label": "D",
+     "text": "Stop ambrisentan",
+     "explanation": "Fluid retention can occur with ERAs, but stopping PAH Tx worsens RV failure; diurese first."
+    },
+    {
+     "label": "E",
+     "text": "Loop diuretic",
+     "explanation": "Correct: diuretics for RV failure with fluid retention."
+    }
+   ],
+   "answer": "E",
+   "explanation": "ESC/ERS 2022: diuretic treatment is recommended in PAH with signs of RV failure and fluid retention, with monitoring of renal function and electrolytes. Also reassess risk and escalate PAH therapy (refer to the PH centre); look for triggers such as arrhythmia, infection, nonadherence or ERA-related fluid retention.",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=Diuretic%20treatment%20is%20recommended%20in%20patients%20with%20PAH",
+     "supports": "Diuretics for PAH with RV failure and fluid retention"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: ESC/ERS 2022 Table 5 'Diuretic treatment is recommended in patients with PAH with signs of RV failure and fluid retention' (Class I, C); 'Kidney function and serum electrolytes should be regularly monitored'. Beta-blockers/ACEi/ARB/ARNI 'not recommended in patients with PAH unless required by comorbidities' (Class III) supports option C/A explanations. Fragment verified; not found in first 100000 chars so first occurrence is the recommendation.",
+     "Not a duplicate."
+    ]
+   }
   }
  ],
- "version": "2026-12-15 07:17",
+ "version": "2026-12-15 07:27",
  "generator": {
   "type": "de-novo-rcpsc-im",
   "runs": [
@@ -9760,6 +10397,13 @@
     "questions": 15,
     "systems": {
      "Respirology": 15
+    }
+   },
+   {
+    "at": "2026-12-15 07:27",
+    "questions": 11,
+    "systems": {
+     "Respirology": 11
     }
    }
   ]
