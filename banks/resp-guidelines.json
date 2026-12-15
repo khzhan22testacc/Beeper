@@ -5339,9 +5339,896 @@
      "Level: upper end for PGY1–2, but PPF is now mainstream. OK."
     ]
    }
+  },
+  {
+   "id": "im-261215-01",
+   "system": "Respirology",
+   "topic": "COPD: AATD testing",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "52F, ex-smoker 25 pack-y, newly diagnosed COPD (post-bronchodilator FEV1/FVC 0.62, FEV1 71%). No family Hx of lung or liver disease. LFTs normal.",
+   "lead": "Per GOLD 2027, which test should she have?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Sputum culture",
+     "explanation": "Not indicated in stable COPD without exacerbation or bronchiectasis."
+    },
+    {
+     "label": "B",
+     "text": "Serum total IgE",
+     "explanation": "Used for ABPA or allergic asthma workup, not routine COPD."
+    },
+    {
+     "label": "C",
+     "text": "Alpha-1 antitrypsin level",
+     "explanation": "Correct: GOLD recommends AATD testing for every patient diagnosed with COPD."
+    },
+    {
+     "label": "D",
+     "text": "Echocardiogram",
+     "explanation": "Only if PH or heart disease is suspected clinically."
+    },
+    {
+     "label": "E",
+     "text": "Sweat chloride test",
+     "explanation": "For suspected CF; not part of routine COPD workup."
+    }
+   ],
+   "answer": "C",
+   "explanation": "GOLD 2027 recommends testing every patient diagnosed with COPD for alpha-1 antitrypsin deficiency, regardless of age, smoking history or family history. Finding AATD prompts family testing and assessment for augmentation therapy. Sputum culture, IgE, echo and sweat chloride are reserved for specific clinical suspicions.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=65",
+     "supports": "All patients with COPD should be tested for AATD (printed p. 54)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: GOLD 2027 printed p.54 (between page markers 54/55; #page=65 correct): 'GOLD recommends that all patients with a diagnosis of COPD should be tested for AATD.' source_quote verbatim.",
+     "Explanation adds claims not on the cited page and not verified: 'once', 'Testing only patients who are young or never-smokers misses many cases', and the genotyping step.",
+     "Canadian context: patient is 52 (COPD onset <65), so targeted-testing criteria also apply; no conflict."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-02",
+   "system": "Respirology",
+   "topic": "COPD: RSV vaccination",
+   "kind": "guideline",
+   "tags": [
+    "guideline"
+   ],
+   "stem": "68M w/ COPD (GOLD 2), stable on LAMA/LABA. Up to date on influenza, COVID-19 and pneumococcal vaccines. Never had RSV vaccine.",
+   "lead": "Per GOLD 2027, most appropriate recommendation about RSV vaccine?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Only after an RSV infection",
+     "explanation": "Vaccination is preventive; prior infection isn't required."
+    },
+    {
+     "label": "B",
+     "text": "Wait until age 75",
+     "explanation": "Universal at ≥75, but COPD qualifies him now."
+    },
+    {
+     "label": "C",
+     "text": "Offer RSV vaccine now",
+     "explanation": "Correct: adults with chronic lung disease are recommended to receive it (GOLD ≥50 y; NACI ≥65 y)."
+    },
+    {
+     "label": "D",
+     "text": "Annual RSV vaccine every fall",
+     "explanation": "Not given annually; it's a single dose in those not previously vaccinated."
+    },
+    {
+     "label": "E",
+     "text": "Defer 1 y after influenza vaccine",
+     "explanation": "RSV vaccine can be co-administered with other adult vaccines."
+    }
+   ],
+   "answer": "C",
+   "explanation": "GOLD 2027 recommends RSV vaccine for adults 50–74 with a risk factor such as chronic lung or heart disease, and for all adults ≥75 not previously vaccinated. NACI (2026) strongly recommends it at 65–74 for those at increased risk. It is a single dose, not annual, and can be given with other adult vaccines.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=75",
+     "supports": "RSV vaccination for adults 50–74 with risk factors; universal ≥75; co-administration (printed p. 64)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy vs GOLD OK: printed p.64 (#page=75 correct): RSV vaccine recommended for adults 50-74 with a risk factor such as chronic heart or lung disease, universal ≥75 not previously vaccinated, co-administration at the same visit; single dose (protection over 3 seasons). source_quote verbatim.",
+     "Conflict with Canadian guidance: NACI (Apr 10 2026) strongly recommends RSV vaccine for adults ≥75 and 65-74 at increased risk, but for 50-64 with COPD (not on home O2) it is discretionary and says younger adults may benefit more by waiting until older. At age 62, a Canadian examiner could defend deferring (option B-type answer). Fix by making him 68 so GOLD and NACI agree.",
+     "Option E is awkwardly phrased ('Contraindicated within 1 y of flu vaccine')."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-03",
+   "system": "Respirology",
+   "topic": "COPD: roflumilast",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "66M w/ COPD, current smoker despite counselling. On LAMA/LABA/ICS w/ good technique. Daily productive cough for years. Admitted ×1 for exacerbation in past y.\n\nFEV1 38% predicted\nEosinophils 0.15 ×10⁹/L",
+   "lead": "Most appropriate addition to reduce exacerbations?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Roflumilast",
+     "explanation": "Correct: FEV1 <50%, chronic bronchitis and a prior severe exacerbation."
+    },
+    {
+     "label": "B",
+     "text": "Increase ICS to high dose",
+     "explanation": "Higher ICS doses add pneumonia risk without proven extra benefit."
+    },
+    {
+     "label": "C",
+     "text": "Montelukast",
+     "explanation": "No role in reducing COPD exacerbations."
+    },
+    {
+     "label": "D",
+     "text": "Theophylline",
+     "explanation": "Small benefit and narrow therapeutic window; not preferred."
+    },
+    {
+     "label": "E",
+     "text": "Azithromycin",
+     "explanation": "GOLD suggests it mainly in people not currently smoking."
+    }
+   ],
+   "answer": "A",
+   "explanation": "On LABA+LAMA+ICS with ongoing exacerbations, GOLD 2027 suggests roflumilast for patients with FEV1 <50%, chronic bronchitis and a prior severe exacerbation. Azithromycin is the alternative, but evidence favours it in people not currently smoking. Roflumilast commonly causes diarrhea, nausea and weight loss.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=81",
+     "supports": "Follow-up: roflumilast if FEV1 <50%, chronic bronchitis, prior severe exacerbation; azithromycin in those not currently smoking (printed p. 70)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: GOLD 2027 printed p.70-71 (#page=81 correct): roflumilast 'Among those with FEV1 < 50%, symptoms of chronic bronchitis and history of a prior severe exacerbation' (verbatim); azithromycin preferably in those not currently smoking.",
+     "Single best answer problem: on LABA+LAMA+ICS with exacerbations and eosinophils 0.3 ×10⁹/L (=300/µL) plus chronic bronchitis, GOLD 2027 suggests dupilumab (or mepolizumab). Not an option here, but the stem then contradicts the guideline pathway and the bank already teaches this (im-261214-33). Lower eosinophils.",
+     "Option B wording 'Second ICS at higher dose' is unclear."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-04",
+   "system": "Respirology",
+   "topic": "COPD: exacerbations on LABA/LAMA",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "70F w/ COPD on LAMA/LABA w/ good adherence and technique. 2 exacerbations treated w/ prednisone and Abx in past y. No Hx of pneumonia.\n\nEosinophils 0.22 ×10⁹/L",
+   "lead": "Most appropriate change?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Switch to ICS/LABA",
+     "explanation": "LABA+ICS is not encouraged in COPD; triple is preferred."
+    },
+    {
+     "label": "B",
+     "text": "Daily prednisone 5 mg",
+     "explanation": "Long-term oral steroids have no role in stable COPD."
+    },
+    {
+     "label": "C",
+     "text": "Continue; add PRN SABA",
+     "explanation": "Doesn't address exacerbation risk."
+    },
+    {
+     "label": "D",
+     "text": "Add roflumilast",
+     "explanation": "Needs FEV1 <50%, chronic bronchitis and a prior severe exacerbation."
+    },
+    {
+     "label": "E",
+     "text": "Escalate to LAMA/LABA/ICS",
+     "explanation": "Correct: exacerbations on LABA+LAMA with eosinophils ≥100/µL."
+    }
+   ],
+   "answer": "E",
+   "explanation": "GOLD 2027 follow-up: a patient on LABA+LAMA with moderate or severe exacerbations should escalate to LABA+LAMA+ICS if blood eosinophils are ≥100 cells/µL; benefit is greater at higher counts. If eosinophils are <100, ICS isn't indicated: consider azithromycin or roflumilast instead. LABA+ICS is not encouraged.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=81",
+     "supports": "Escalate LABA+LAMA to LABA+LAMA+ICS if eosinophils ≥100; roflumilast/azithromycin if <100 (printed p. 70)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: GOLD 2027 printed p.70 (#page=81): escalate LABA+LAMA to LABA+LAMA+ICS for exacerbations; 'A beneficial response after the addition of ICS may be observed at blood eosinophil counts ≥ 100 cells/µL' (verbatim), greater with higher counts; 'Use of LABA+ICS in COPD is not encouraged.'",
+     "Option D explanation is incomplete/misleading: roflumilast also requires FEV1 <50%, chronic bronchitis and a prior severe exacerbation.",
+     "Related to bank im-261214-35 (CTS: triple for dyspnea + high risk) but tests the GOLD follow-up eosinophil threshold; acceptable."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-05",
+   "system": "Respirology",
+   "topic": "COPD: dyspnea on monotherapy",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "64M w/ COPD (FEV1 58%) on tiotropium ×6 mo. Correct technique, good adherence. Persistent dyspnea (mMRC 2, CAT 18). No exacerbations.\n\nEosinophils 0.15 ×10⁹/L",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add ICS",
+     "explanation": "ICS targets exacerbations, not dyspnea, and he has none."
+    },
+    {
+     "label": "B",
+     "text": "Add roflumilast",
+     "explanation": "For exacerbations with chronic bronchitis and FEV1 <50%."
+    },
+    {
+     "label": "C",
+     "text": "Add azithromycin",
+     "explanation": "For exacerbation prevention, not dyspnea."
+    },
+    {
+     "label": "D",
+     "text": "Switch to a different LAMA",
+     "explanation": "Changing within a class doesn't add bronchodilation."
+    },
+    {
+     "label": "E",
+     "text": "Switch to LAMA/LABA",
+     "explanation": "Correct: persistent breathlessness on monotherapy → two long-acting bronchodilators."
+    }
+   ],
+   "answer": "E",
+   "explanation": "GOLD 2027: for persistent breathlessness or exercise limitation on bronchodilator monotherapy, use a LABA plus a LAMA. Before escalating, confirm technique, adherence and other causes of dyspnea (e.g. HF, deconditioning). ICS doesn't treat dyspnea; its role is exacerbation prevention.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=81",
+     "supports": "Follow-up for persistent dyspnea on monotherapy: LABA+LAMA (printed p. 70)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: GOLD 2027 printed p.70 (#page=81): 'For patients with persistent breathlessness or exercise limitation on bronchodilator monotherapy' → LABA+LAMA (verbatim).",
+     "Minor overlap: explanation's 'confirm technique, adherence' is the teaching point of Q06; acceptable."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-06",
+   "system": "Respirology",
+   "topic": "COPD: review before escalation",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "76F w/ COPD on LAMA/LABA soft-mist inhaler. Worse dyspnea over 3 mo; no exacerbations. At clinic she sprays the device and inhales a few seconds later. Takes it \"most days\".",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Order long-term O2",
+     "explanation": "No evidence of resting hypoxemia."
+    },
+    {
+     "label": "B",
+     "text": "Correct technique; reinforce adherence",
+     "explanation": "Correct: check adherence and technique before changing therapy."
+    },
+    {
+     "label": "C",
+     "text": "Start roflumilast",
+     "explanation": "Not indicated without exacerbations and chronic bronchitis."
+    },
+    {
+     "label": "D",
+     "text": "Refer for lung volume reduction",
+     "explanation": "Premature before optimizing current treatment."
+    },
+    {
+     "label": "E",
+     "text": "Add ICS",
+     "explanation": "No exacerbations; escalation before fixing technique is premature."
+    }
+   ],
+   "answer": "B",
+   "explanation": "Before changing COPD treatment, GOLD 2027 says to check adherence, inhaler technique and possible interfering comorbidities. Poor technique (here, not coordinating inhalation with actuation) and inconsistent use are common causes of apparent treatment failure. Fix these, or switch to a device she can use, before adding drugs.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=80",
+     "supports": "Check adherence, inhaler technique and comorbidities before changing treatment (printed p. 69)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: GOLD 2027 printed p.69 (#page=80): 'Check adherence, inhaler technique and possible interfering comorbidities.' (verbatim). Soft-mist error (actuating then inhaling later) is a realistic technique fault."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-07",
+   "system": "Respirology",
+   "topic": "COPD: moderate desaturation and LTOT",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "69M w/ stable COPD (FEV1 42%), on LAMA/LABA. No edema.\n\nResting SpO2 91% on room air (×2, 3 wk apart)\nABG: PaO2 62 mmHg\n6-min walk: SpO2 falls to 86%\nHb 148 g/L",
+   "lead": "Long-term O2 therapy?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Indicated 24 h/d",
+     "explanation": "No indication at this degree of hypoxemia."
+    },
+    {
+     "label": "B",
+     "text": "Indicated ≥15 h/d",
+     "explanation": "He doesn't meet PaO2 ≤55 mmHg, or 55–60 mmHg with PH, edema or polycythemia."
+    },
+    {
+     "label": "C",
+     "text": "Not indicated",
+     "explanation": "Correct: LTOT doesn't improve survival in moderate resting or exertional desaturation."
+    },
+    {
+     "label": "D",
+     "text": "Indicated if SpO2 <92% at rest",
+     "explanation": "Threshold is too high; criteria are PaO2 ≤55 mmHg or SaO2 ≤88%."
+    },
+    {
+     "label": "E",
+     "text": "Indicated during sleep only",
+     "explanation": "No nocturnal criteria shown; not supported for survival."
+    }
+   ],
+   "answer": "C",
+   "explanation": "GOLD 2027: in moderate resting or exercise-induced desaturation, LTOT does not lengthen time to death or first hospitalization and gives no sustained benefit. LTOT is for resting PaO2 ≤55 mmHg or SaO2 ≤88% (confirmed twice over 3 wk), or PaO2 55–60 mmHg with pulmonary hypertension, peripheral edema or polycythemia (Hct >55%).",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=98",
+     "supports": "LTOT doesn't lengthen survival in moderate resting or exercise-induced desaturation (printed p. 87)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: GOLD 2027 printed p.87 (#page=98 correct): moderate resting or exercise-induced desaturation — LTOT does not lengthen time to death or first hospitalization, no sustained benefit (source_quote verbatim).",
+     "LTOT criteria misstated vs GOLD: GOLD gives PaO2 ≤55 mmHg or SaO2 ≤88%, or PaO2 55–60 mmHg (SaO2 88%) with pulmonary hypertension, peripheral edema suggesting CHF, or polycythemia (Hct >55%). Draft says '56–59 with right HF or erythrocytosis' (explanation) and '≤59 mmHg' (option B).",
+     "Stem PaO2 60 mmHg sits on GOLD's upper bound (55–60); use 62 mmHg to avoid ambiguity."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-08",
+   "system": "Respirology",
+   "topic": "COPD: home NIV after admission",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "67F w/ severe COPD, discharged 3 wk ago after a hypercapnic exacerbation needing BiPAP. Now clinically stable on triple therapy and O2.\n\nABG (on usual O2): pH 7.37, PaCO2 60 mmHg, PaO2 64 mmHg",
+   "lead": "Most appropriate addition?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Nocturnal O2 only",
+     "explanation": "Doesn't treat persistent hypercapnia; may worsen it."
+    },
+    {
+     "label": "B",
+     "text": "Increase O2 flow",
+     "explanation": "Worsens hypercapnia; target remains 88–92%."
+    },
+    {
+     "label": "C",
+     "text": "Repeat ABG in 6 mo",
+     "explanation": "Persistent hypercapnia now warrants home NIV assessment."
+    },
+    {
+     "label": "D",
+     "text": "Home noninvasive ventilation",
+     "explanation": "Correct: persistent hypercapnia (PaCO2 >53) 2–4 wk after discharge."
+    },
+    {
+     "label": "E",
+     "text": "Acetazolamide",
+     "explanation": "No proven role in chronic hypercapnic COPD."
+    }
+   ],
+   "answer": "D",
+   "explanation": "GOLD 2027: long-term home NIV may benefit selected patients with pronounced daytime hypercapnia after a recent hospitalization, specifically persistent hypercapnia (PaCO2 >53 mmHg) 2–4 weeks after discharge; it can reduce readmission or death. Screen for coexisting OSA, which would call for CPAP.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=100",
+     "supports": "Home NIV for persistent hypercapnia (PaCO2 >53 mmHg) 2–4 wk after discharge (printed p. 89)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: GOLD 2027 printed p.89 (#page=100 correct): RCT of home NIV in 'persistent hypercapnia (PaCO2 > 53 mmHg) 2-4 weeks after hospital discharge' (verbatim) prolonged time to readmission or death; GOLD also says use after hospitalization 'remains undetermined', so explanation's 'may benefit selected patients' is the right hedge.",
+     "OSA/CPAP: GOLD p.89 notes CPAP benefit in COPD–OSA overlap just before the NIV paragraph; acceptable.",
+     "Option A (home high-flow nasal O2) is risky: GOLD 2027 discusses home HFNT in hypercapnic COPD (p.118), so it is a partly defensible distractor. Replace."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-09",
+   "system": "Respirology",
+   "topic": "COPD exacerbation: bronchodilators",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "71M w/ COPD p/w 3d of increased dyspnea and sputum. Speaking in sentences.\n\nRR 24, HR 102, SpO2 89% on room air\nABG: pH 7.38, PaCO2 47 mmHg",
+   "lead": "Best initial bronchodilator Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Inhaled LAMA/LABA alone",
+     "explanation": "Maintenance therapy; short-acting agents are initial Tx for exacerbations."
+    },
+    {
+     "label": "B",
+     "text": "IV aminophylline",
+     "explanation": "Methylxanthines are not recommended because of side effects."
+    },
+    {
+     "label": "C",
+     "text": "Nebulized budesonide alone",
+     "explanation": "No bronchodilator effect; systemic steroids are given in addition."
+    },
+    {
+     "label": "D",
+     "text": "Inhaled salbutamol ± ipratropium",
+     "explanation": "Correct: short-acting bronchodilators are initial Tx for exacerbations."
+    },
+    {
+     "label": "E",
+     "text": "IV magnesium sulfate",
+     "explanation": "An asthma rescue Tx; not standard initial COPD exacerbation Tx."
+    }
+   ],
+   "answer": "D",
+   "explanation": "GOLD 2027: inhaled short-acting β2-agonists, with or without short-acting anticholinergics, are the initial bronchodilators for COPD exacerbations; MDI with spacer or nebulizer both work. IV methylxanthines (aminophylline, theophylline) are not recommended because of significant side effects. Add prednisone 40 mg ×5 d and Abx if indicated.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=125",
+     "supports": "Inhaled SABAs ± short-acting anticholinergics are initial bronchodilators; methylxanthines not recommended (printed p. 114)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: GOLD 2027 printed p.114 (#page=125 correct). source_quote not verbatim: PDF reads 'recommended that inhaled SABAs, with or without shortacting anticholinergics, are the initial bronchodilators for acute treatment' (hyphen lost at line break; acceptable as 'short-acting'). IV methylxanthines not recommended due to significant side effects; prednisone 40 mg ×5 d also p.114.",
+     "Too easy / weak distractors: SC epinephrine and roflumilast are implausible and heterogeneous (roflumilast is not a bronchodilator choice). Replace with plausible alternatives.",
+     "Stem ABG is not needed for the decision but harmless."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-10",
+   "system": "Respirology",
+   "topic": "Spirometry: PRISm",
+   "kind": "diagnosis",
+   "tags": [
+    "diagnosis"
+   ],
+   "stem": "48M, current smoker 30 pack-y, c/o exertional dyspnea. BMI 27.\n\nPost-bronchodilator spirometry:\nFEV1/FVC 0.76\nFEV1 68% predicted\nFVC 70% predicted",
+   "lead": "Best description of these results?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Preserved ratio impaired spirometry",
+     "explanation": "Correct: normal ratio with abnormal spirometry (reduced FEV1)."
+    },
+    {
+     "label": "B",
+     "text": "Normal spirometry",
+     "explanation": "FEV1 is reduced."
+    },
+    {
+     "label": "C",
+     "text": "Confirmed restrictive defect",
+     "explanation": "Restriction needs reduced TLC on lung volumes."
+    },
+    {
+     "label": "D",
+     "text": "COPD, GOLD 2",
+     "explanation": "COPD requires post-bronchodilator FEV1/FVC <0.7."
+    },
+    {
+     "label": "E",
+     "text": "Asthma",
+     "explanation": "No bronchodilator responsiveness or variability shown."
+    }
+   ],
+   "answer": "A",
+   "explanation": "COPD requires post-bronchodilator FEV1/FVC <0.7. A normal ratio with reduced FEV1 is PRISm (preserved ratio impaired spirometry). GOLD 2027 notes people with PRISm or pre-COPD are at risk of developing airflow obstruction, though not all do. Don't label it COPD; reassess over time, treat risk factors (smoking) and consider lung volumes.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=18",
+     "supports": "COPD diagnosis needs post-BD FEV1/FVC <0.7; PRISm = normal ratio, abnormal spirometry (printed p. 7)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: GOLD 2027 printed p.7 (#page=18 correct): 'non-fully reversible airflow obstruction (FEV1/FVC < 0.7 post-bronchodilation)' (verbatim); PRISm 'normal ratio but abnormal spirometry'; 'Subjects with pre-COPD or PRISm are at risk of developing airflow obstruction over time, but not all of them do.'",
+     "No duplication in bank."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-11",
+   "system": "Respirology",
+   "topic": "COPD: lung volume reduction",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "63F, ex-smoker, severe emphysema. On LAMA/LABA, completed pulmonary rehab; still mMRC 3. No exacerbations.\n\nFEV1 27% predicted\nTLC 138%, RV 240% predicted\nResting SpO2 94%\nCT: upper-lobe-predominant emphysema",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Long-term O2",
+     "explanation": "Normoxemic at rest."
+    },
+    {
+     "label": "B",
+     "text": "Repeat pulmonary rehab only",
+     "explanation": "She is already rehabilitated; this leaves an effective option unused."
+    },
+    {
+     "label": "C",
+     "text": "Add ICS",
+     "explanation": "No exacerbations; ICS doesn't target hyperinflation."
+    },
+    {
+     "label": "D",
+     "text": "Refer for lung volume reduction evaluation",
+     "explanation": "Correct: severe hyperinflation, heterogeneous emphysema, maximal Tx."
+    },
+    {
+     "label": "E",
+     "text": "Add roflumilast",
+     "explanation": "For exacerbations with chronic bronchitis."
+    }
+   ],
+   "answer": "D",
+   "explanation": "GOLD 2027: patients with post-bronchodilator FEV1 15–45% and marked hyperinflation may benefit from endobronchial valves, and LVRS prolongs survival in upper-lobe emphysema with low exercise capacity after rehab. Refer optimized, rehabilitated patients for evaluation; CT assesses emphysema distribution and fissure integrity to choose the approach.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=62",
+     "supports": "FEV1 15–45% with marked hyperinflation may benefit from lung volume reduction (printed p. 51)"
+    },
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=102",
+     "supports": "LVRS benefits selected upper-lobe emphysema with low exercise capacity after rehab (printed p. 91)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: GOLD printed p.51 (#page=62 correct) sentence (verbatim source_quote) is about patients who 'may benefit' from endobronchial valve therapy, in the CT/imaging section; printed p.91 (#page=102 correct): LVRS prolongs survival in 'predominantly upper lobe emphysema, and low exercise capacity post-rehabilitation'.",
+     "Explanation's 'may benefit from lung volume reduction, by endobronchial valves or surgery' slightly overstates the p.51 sentence (valves). Reword.",
+     "Option B distractor is weak; acceptable."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-12",
+   "system": "Respirology",
+   "topic": "Pre-resection: DLCO despite normal FEV1",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "61M, ex-smoker, w/ 2.5 cm RUL adenocarcinoma planned for lobectomy. Walks 5 km daily w/o dyspnea. Low cardiac risk.\n\nFEV1 94% predicted\nFEV1/FVC 0.74",
+   "lead": "Most appropriate next step in physiologic evaluation?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Proceed to surgery",
+     "explanation": "Normal FEV1 doesn't exclude a low DLCO, which predicts complications and mortality."
+    },
+    {
+     "label": "B",
+     "text": "Cardiopulmonary exercise test",
+     "explanation": "Only after ppo values or low-tech testing suggest higher risk."
+    },
+    {
+     "label": "C",
+     "text": "Quantitative V/Q scan",
+     "explanation": "Refines ppo estimates; not a substitute for DLCO."
+    },
+    {
+     "label": "D",
+     "text": "Measure DLCO",
+     "explanation": "Correct: FEV1 and DLCO should be measured in all resection candidates."
+    },
+    {
+     "label": "E",
+     "text": "Stair climb test",
+     "explanation": "Indicated when ppoFEV1 or ppoDLCO is 30–60%."
+    }
+   ],
+   "answer": "D",
+   "explanation": "Measure both FEV1 and DLCO in every lung resection candidate, then calculate ppoFEV1 and ppoDLCO (ACCP 2013, Grade 1B; ERS/ESTS 2025, strong). DLCO can be reduced when FEV1 is normal, and a reduced ppoDLCO predicts cardiopulmonary complications and mortality even when FEV1 is otherwise normal.",
+   "references": [
+    {
+     "title": "Physiologic Evaluation of the Patient With Lung Cancer Being Considered for Resectional Surgery: ACCP Guidelines (2013)",
+     "url": "https://www.uthsc.edu/internal/residency/documents/consult-curriculum/lung-resectionaccp-20132013.pdf#page=8",
+     "supports": "Rec 3.1.1.1: measure both FEV1 and DLCO in all patients (p. e173S)"
+    },
+    {
+     "title": "ERS/ESTS clinical practice guidelines on fitness for curative intent treatment of lung cancer (Eur Respir J 2025;66:2500156)",
+     "url": "https://publications.ersnet.org/content/erj/66/5/2500156",
+     "supports": "Recommendation 1: perform pre-operative DLCO measurement (strong)"
+    }
+   ],
+   "source": {
+    "book": "ACCP Lung Resection 2013"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: the key is supported. ACCP 2013 Rec 3.1.1.1 (Grade 1B, p. e173S) says both FEV1 and DLCO should be measured in all patients, with ppoFEV1 and ppoDLCO calculated. The same page says a reduced ppoDLCO predicts cardiopulmonary complications and mortality 'even in patients with an otherwise normal FEV1'. The distractor explanations (30-60% leads to a low-tech test, CPET when values are lower, V/Q to refine ppo) match Recs 3.2.1.x on e175S.",
+     "Highlight link OK: the PDF starts at e166S (the title page, index 1), so e173S = #page=8. WebFetch listed the page markers in order e166S...e175S. The support text is on e173S.",
+     "source_quote 'be measured in all patients' is verbatim (on e173S, and also in the summary on e167S)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-13",
+   "system": "Respirology",
+   "topic": "COPD on ICS/LABA w/ low eosinophils",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "73M w/ COPD on budesonide/formoterol BID ×3 y, good technique. 2 exacerbations in past y, 1 w/ pneumonia. No asthma Hx.\n\nEosinophils 0.07 ×10⁹/L (×2)",
+   "lead": "Per GOLD 2027, most appropriate change?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Switch to LAMA/LABA",
+     "explanation": "Correct: exacerbations on LABA+ICS with eosinophils <100/µL."
+    },
+    {
+     "label": "B",
+     "text": "Add LAMA (triple therapy)",
+     "explanation": "GOLD reserves triple therapy for eosinophils ≥100/µL (CTS 2023 would escalate)."
+    },
+    {
+     "label": "C",
+     "text": "Continue; add PRN SABA",
+     "explanation": "Ongoing exacerbations need a treatment change."
+    },
+    {
+     "label": "D",
+     "text": "Add dupilumab",
+     "explanation": "For eosinophils ≥300/µL on triple therapy."
+    },
+    {
+     "label": "E",
+     "text": "Increase to high-dose ICS/LABA",
+     "explanation": "More ICS adds pneumonia risk without benefit at low eosinophils."
+    }
+   ],
+   "answer": "A",
+   "explanation": "GOLD 2027: on LABA+ICS with further exacerbations, escalate to LABA+LAMA+ICS if eosinophils are ≥100 cells/µL, but switch to LABA+LAMA if <100, where ICS adds little and raises pneumonia risk. His pneumonia favours stopping ICS. LABA+ICS is not encouraged in COPD. CTS 2023 differs: it uses no eosinophil cutoff and escalates high-risk patients to triple therapy.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=84",
+     "supports": "On LABA+ICS with exacerbations: triple if eos ≥100, switch to LABA+LAMA if <100 (printed p. 73)"
+    },
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=79",
+     "supports": "Use of LABA+ICS in COPD is not encouraged (printed p. 68)"
+    },
+    {
+     "title": "2023 Canadian Thoracic Society Guideline on Pharmacotherapy in Patients With Stable COPD",
+     "url": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf",
+     "supports": "CTS: triple therapy for high exacerbation risk, no eosinophil cutoff; LAMA/LABA has less pneumonia than ICS/LABA"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Replacement for rejected/withdrawn item; Page links off by one: in the GOLD PDF text the standalone page numbers are page HEADERS (checked against the table of contents). The LABA+ICS follow-up bullet ('escalated to LABA+LAMA+ICS if the blood eosinophil count is ≥ 100 cells/µL or switched to LABA+LAMA if it is < 100 cells/µL') sits after header 73 and before 74, so it is on printed p. 73, which is #page=84, not 85. 'Use of LABA+ICS in COPD is not encouraged.' is in the Group E bullets on printed p. 68, which is #page=79, not 80. The bank's Group A item already uses #page=79 for p. 68, which agrees."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-14",
+   "system": "Respirology",
+   "topic": "COPD exacerbation: post-discharge follow-up",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "74F admitted ×5 d for COPD exacerbation, now at baseline on room air. Discharge planned on LAMA/LABA/ICS, prednisone to finish, and referral to pulmonary rehab.",
+   "lead": "Per GOLD 2027, timing of first follow-up visit?",
+   "options": [
+    {
+     "label": "A",
+     "text": "At 6 mo",
+     "explanation": "Too late; misses the high-risk early post-discharge period."
+    },
+    {
+     "label": "B",
+     "text": "At 12 mo",
+     "explanation": "Too late; misses early review of status and therapy."
+    },
+    {
+     "label": "C",
+     "text": "At 3 mo",
+     "explanation": "A 3-month review is also advised, but after an earlier first visit."
+    },
+    {
+     "label": "D",
+     "text": "Only if Sx worsen",
+     "explanation": "Scheduled early review is linked to fewer readmissions."
+    },
+    {
+     "label": "E",
+     "text": "Within 1 mo",
+     "explanation": "Correct: early follow-up is associated with fewer readmissions."
+    }
+   ],
+   "answer": "E",
+   "explanation": "GOLD 2027: after an exacerbation admission, early follow-up (within one month) to review status and therapy should be undertaken when possible; it is associated with fewer readmissions. Review again at 3 months (symptoms, spirometry, reassess need for LTOT). Discharge bundles include inhaler technique, comorbidity management and pulmonary rehab.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=131",
+     "supports": "Early follow-up within one month after discharge (printed p. 120)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Replacement for rejected/withdrawn item; Accurate. The page is correct (#page=131 = printed p. 120, where the sentence starts and runs onto p. 121). source_quote is verbatim: 'early follow-up (within one month) following discharge to review patient status and therapy should be' ... 'undertaken when possible, as this has been related to fewer readmissions.' The 3-month follow-up (symptoms, spirometry, LTOT reassessment) and the discharge bundle (inhaler technique, comorbidities, pulmonary rehab) are also confirmed."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-15",
+   "system": "Respirology",
+   "topic": "Pre-resection: cardiac risk first",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "70M w/ NSCLC planned for pneumonectomy. h/o MI, on ASA and statin. Cr 190 µmol/L. Climbs 1 flight w/o chest pain.",
+   "lead": "Per ACCP 2013, most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Routine coronary angiography",
+     "explanation": "Not routine; cardiology evaluation decides on testing."
+    },
+    {
+     "label": "B",
+     "text": "Preoperative cardiology evaluation",
+     "explanation": "Correct: high thoracic cardiac risk (MI, Cr >177, pneumonectomy)."
+    },
+    {
+     "label": "C",
+     "text": "Start β-blocker; proceed to surgery",
+     "explanation": "Starting a β-blocker doesn't replace risk assessment."
+    },
+    {
+     "label": "D",
+     "text": "Stop ASA 7 d before surgery",
+     "explanation": "Doesn't assess or address his risk."
+    },
+    {
+     "label": "E",
+     "text": "CPET only",
+     "explanation": "Cardiac assessment comes first in high-risk patients."
+    }
+   ],
+   "answer": "B",
+   "explanation": "ACCP 2013: assess cardiac risk first with the thoracic RCRI (ischemic heart disease 1.5, cerebrovascular disease 1.5, Cr >177 µmol/L 1, pneumonectomy 1.5). Refer for cardiology evaluation if ThRCRI >1.5 (here 4), a cardiac condition needs medication, one is newly suspected, or the patient can't climb 2 flights. Low-risk patients proceed to pulmonary function assessment.",
+   "references": [
+    {
+     "title": "Physiologic Evaluation of the Patient With Lung Cancer Being Considered for Resectional Surgery: ACCP Guidelines (2013)",
+     "url": "https://www.uthsc.edu/internal/residency/documents/consult-curriculum/lung-resectionaccp-20132013.pdf#page=7",
+     "supports": "Rec 2.6.3: preoperative cardiology evaluation for increased cardiovascular risk (p. e172S)"
+    },
+    {
+     "title": "Physiologic Evaluation of the Patient With Lung Cancer Being Considered for Resectional Surgery: ACCP Guidelines (2013)",
+     "url": "https://www.uthsc.edu/internal/residency/documents/consult-curriculum/lung-resectionaccp-20132013.pdf#page=5",
+     "supports": "ThRCRI >1.5 → cardiology referral (p. e170S)"
+    }
+   ],
+   "source": {
+    "book": "ACCP Lung Resection 2013"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: Rec 2.6.3 on e172S (#page=7 correct), 'a preoperative cardiologic evaluation is recommended' verbatim; referral criteria on e170S (#page=5 correct): ThRCRI >1.5, cardiac condition requiring medication, newly suspected cardiac condition, or inability to climb 2 flights. ThRCRI (Fig 1, e171S): IHD 1.5, stroke/TIA 1.5, Cr >2 mg/dL 1, pneumonectomy 1.5 → 4 here.",
+     "Explanation says 'new murmur' and 'poor functional capacity'; ACCP wording is 'newly suspected cardiac condition' and 'unable to climb 2 flights'.",
+     "Option C ('cardiac risk irrelevant') is a strawman; replace with a plausible error."
+    ]
+   }
   }
  ],
- "version": "2026-12-14 23:30",
+ "version": "2026-12-15 06:17",
  "generator": {
   "type": "de-novo-rcpsc-im",
   "runs": [
@@ -5382,6 +6269,13 @@
    },
    {
     "at": "2026-12-14 23:30",
+    "questions": 15,
+    "systems": {
+     "Respirology": 15
+    }
+   },
+   {
+    "at": "2026-12-15 06:17",
     "questions": 15,
     "systems": {
      "Respirology": 15
