@@ -11211,9 +11211,379 @@
      "LINK FIX NEEDED: text fragments are case-insensitive; the lowercase phrase 'optimization of medical HF therapy should be the first step in its management' in Section VI Conclusions occurs before the numbered recommendation, so the current fragment snaps to the conclusions paragraph, not the recommendation. Extending the fragment to '...first step in the management' is unique to rec 1 (not present in chars 0-200000)."
     ]
    }
+  },
+  {
+   "id": "im-261215-105",
+   "system": "Respirology",
+   "topic": "COPD Dx: borderline FEV1/FVC",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "56M, 30 pack-years, quit smoking 5 y ago. Chronic morning cough, breathless on hills. No asthma Hx. First-ever spirometry, after salbutamol:\n\nFEV1/FVC 0.68\nFEV1 78% predicted",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Diagnose COPD; no further testing",
+     "explanation": "A borderline ratio may cross 0.7 on repeat; confirm first."
+    },
+    {
+     "label": "B",
+     "text": "Methacholine challenge",
+     "explanation": "Not indicated when airflow obstruction is already present."
+    },
+    {
+     "label": "C",
+     "text": "Repeat spirometry on a separate occasion",
+     "explanation": "Correct: confirm a post-BD ratio between 0.6 and 0.8."
+    },
+    {
+     "label": "D",
+     "text": "Diagnose PRISm",
+     "explanation": "PRISm needs a preserved ratio (≥0.7); his is reduced."
+    },
+    {
+     "label": "E",
+     "text": "Full PFTs w/ DLCO before any Dx",
+     "explanation": "Not required to diagnose COPD; spirometry is the test."
+    }
+   ],
+   "answer": "C",
+   "explanation": "A post-bronchodilator FEV1/FVC between 0.6 and 0.8 should be confirmed by repeat spirometry on a separate occasion before diagnosing COPD, because measurement variability can move a borderline result across 0.7 (GOLD 2027). A ratio <0.6 is very unlikely to rise above 0.7, so one test suffices.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=44",
+     "supports": "Ratio 0.6–0.8: confirm by repeat spirometry (printed p. 33)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: supported. GOLD 2027 printed p.33: post-BD FEV1/FVC 0.6-0.8 should be confirmed by repeat spirometry on a separate occasion; ratio <0.6 very unlikely to rise above 0.7.",
+     "Link check: PDF page verified printed p. 33 (#page=44 = 33+11); supporting text lies between markers 33 and 34.",
+     "Single best answer clear per GOLD; A is the main temptation and is correctly refuted.",
+     "Level/yield: good, PGY1-2 appropriate; new teaching point. PRISm already taught in bank im-261215-10 but used here only as a distractor (acceptable).",
+     "Style nit: 'Ratio FEV1:FVC 0.68' is non-standard; bank uses 'FEV1/FVC'. Put the ratio first (it is the diagnostic value)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-106",
+   "system": "Respirology",
+   "topic": "Stable COPD: persistent dyspnea",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "67F w/ COPD (FEV1 52% predicted) on LAMA/LABA w/ good technique and adherence. No exacerbations in 2 y. mMRC 2: stops to rest walking to the mailbox.\n\nSpO2 94% RA",
+   "lead": "Best next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add ICS to LAMA/LABA",
+     "explanation": "No exacerbations; ICS doesn't relieve dyspnea and adds pneumonia risk."
+    },
+    {
+     "label": "B",
+     "text": "Add roflumilast",
+     "explanation": "For exacerbations w/ chronic bronchitis and FEV1 <50%, not dyspnea."
+    },
+    {
+     "label": "C",
+     "text": "Add theophylline",
+     "explanation": "Not recommended: small benefit, toxicity, interactions."
+    },
+    {
+     "label": "D",
+     "text": "Start home oxygen",
+     "explanation": "No resting hypoxemia; LTOT not indicated."
+    },
+    {
+     "label": "E",
+     "text": "Pulmonary rehabilitation",
+     "explanation": "Correct: improves exercise capacity, dyspnea and quality of life."
+    }
+   ],
+   "answer": "E",
+   "explanation": "Persistent dyspnea despite optimized bronchodilators calls for pulmonary rehabilitation. GOLD 2027 strongly recommends rehab for stable COPD as well as after an admission; it improves exercise capacity, breathlessness and quality of life without changing lung function. Encourage it for groups B and E and anyone still dyspneic at follow-up.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=94",
+     "supports": "Pulmonary rehab strongly recommended in stable COPD (printed p. 83)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: supported. GOLD 2027 printed p.83: rehab strongly recommended in stable COPD and after admission; improves exercise capacity, dyspnea and HRQoL without necessarily improving lung function; groups B and E and those dyspneic at follow-up should be encouraged.",
+     "Link check: PDF page verified printed p. 83 (#page=94); 'strongly recommended', benefits and 'Groups B and E' text all lie between markers 83 and 84.",
+     "Single best answer: clear.",
+     "Option length heterogeneous and cueing: correct E (34 chars) is longest vs A 'Add ICS' (7 chars).",
+     "Duplication: bank im-261214-78 (rehab within 4 wk of discharge) teaches the same benefits in its explanation; this item's distinct point (stable outpatient with persistent dyspnea despite LAMA/LABA) is acceptable. Within draft, -107's keyed answer also includes pulmonary rehab (see -107)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-107",
+   "system": "Respirology",
+   "topic": "COPD w/ anxiety and depression",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "70M w/ COPD (FEV1 45% predicted) on LAMA/LABA. Avoids activity for fear of breathlessness; low mood.\n\nPHQ-2 score 4; GAD-2 score 4. No suicidal ideation.",
+   "lead": "Most appropriate initial management?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Pulmonary rehab with CBT",
+     "explanation": "Correct: effective for anxiety and depressive symptoms in COPD."
+    },
+    {
+     "label": "B",
+     "text": "Lorazepam PRN for dyspnea",
+     "explanation": "Sedation and respiratory depression risk; not a treatment for COPD anxiety."
+    },
+    {
+     "label": "C",
+     "text": "Add ICS for breathlessness",
+     "explanation": "No exacerbation indication; doesn't address anxiety or mood."
+    },
+    {
+     "label": "D",
+     "text": "Step down bronchodilators",
+     "explanation": "COPD should be treated as usual despite anxiety or depression."
+    },
+    {
+     "label": "E",
+     "text": "Psychiatric admission",
+     "explanation": "For severe depression w/ suicidality, not this presentation."
+    }
+   ],
+   "answer": "A",
+   "explanation": "In COPD with anxiety or depression, keep treating COPD as usual and offer pulmonary rehabilitation combined with CBT, which is effective for both. GOLD 2027 suggests PHQ-2 and GAD-2 for screening (scores ≥3 warrant assessment), cautious use of antidepressants, and prompt specialist referral for severe depression or suicidality.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=149",
+     "supports": "Anxiety/depression: rehab + CBT; PHQ-2/GAD-2 (printed p. 138)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: supported. GOLD 2027 printed p.138: PHQ-2/GAD-2 (<3 suggests no important depression/anxiety); COPD treated as usual; rehab combined with CBT effective; antidepressants with caution; severe depression/suicidality referred promptly.",
+     "Link check: PDF page verified printed p. 138 (#page=149); PHQ-2, CBT, antidepressant and suicidality text lie between markers 138 and 139 (the section heading sentence starts on p.137).",
+     "Within-draft overlap: keyed answer contains pulmonary rehab, the answer of -106; distinct point (CBT) must be what the option highlights.",
+     "Option D refers to tremor not in stem (incoherent distractor); keyed A is a composite with 'plus' and options are uneven. Distractors are weak (easy item).",
+     "Level/yield: moderate (GOLD comorbidity section); acceptable for PGY1-2. No bank duplication found."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-108",
+   "system": "Respirology",
+   "topic": "Mild asthma when ICS-formoterol unavailable",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "26F w/ asthma confirmed on spirometry. Sx about once a month, no night waking, no exacerbations. Her plan doesn't cover ICS-formoterol or ICS-SABA; she has salbutamol and can get beclomethasone.",
+   "lead": "Most appropriate regimen?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Salbutamol PRN alone",
+     "explanation": "SABA-only treatment raises the risk of severe exacerbations and death."
+    },
+    {
+     "label": "B",
+     "text": "Salmeterol PRN",
+     "explanation": "LABA without ICS is unsafe in asthma."
+    },
+    {
+     "label": "C",
+     "text": "Montelukast daily",
+     "explanation": "Less effective than ICS-containing treatment."
+    },
+    {
+     "label": "D",
+     "text": "Low-dose ICS whenever salbutamol is used",
+     "explanation": "Correct: GINA Track 2, step 1."
+    },
+    {
+     "label": "E",
+     "text": "High-dose ICS daily",
+     "explanation": "Overtreatment for infrequent symptoms."
+    }
+   ],
+   "answer": "D",
+   "explanation": "When only a SABA reliever is available, GINA 2026 Track 2 step 1 is low-dose ICS taken immediately after each SABA dose (or an ICS-SABA reliever if available). This suits infrequent Sx (≤2 d/wk); more frequent Sx warrant daily low-dose ICS plus reliever (step 2). Montelukast is less effective than ICS, and LABA without ICS is unsafe.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=25",
+     "supports": "Track 2 step 1: low-dose ICS immediately after each SABA dose"
+    },
+    {
+     "title": "GINA 2026 Summary Guide",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=22",
+     "supports": "Initial treatment by symptom frequency (Table 3)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy of keyed answer: supported. GINA 2026 Summary Guide printed p.25 (Figure 7B): if SABA is the only reliever, take low-dose ICS immediately after each SABA dose; Step 1 box 'Take ICS whenever SABA is taken'; Step 2 'Low dose maintenance ICS'.",
+     "Link check: PDF page verified printed p. 25 (#page=25; index = printed page).",
+     "Outdated detail in explanation: 'If symptoms occur twice a month or more, step 2 is daily low-dose ICS' - the 'twice a month' threshold does not appear in GINA 2026 Summary Guide; Table 3 (p.22) uses infrequent Sx (≤2 d/wk) -> as-needed ICS+SABA (combination or separate inhalers) vs <3-5 d/wk -> daily low-dose ICS + reliever.",
+     "Cueing: keyed D (43 chars) is much longer than the others (14-20).",
+     "Duplication: 'SABA-only never recommended' is already taught in bank im-261214-36, -55, -65 and others; trim from explanation. Track 2 step 1 point itself is new.",
+     "Level/yield: moderate; note CTS 2021 (Canadian) does not describe ICS-whenever-SABA, so this is a GINA-specific point; acceptable."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-109",
+   "system": "Respirology",
+   "topic": "COPD admission: VTE prophylaxis",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "74F admitted w/ COPD exacerbation; on prednisone, nebulized bronchodilators and doxycycline. Mostly bedbound for now. No bleeding Hx.\n\nPlt 240 ×10⁹/L\neGFR 70 mL/min/1.73 m²",
+   "lead": "Regarding VTE, most appropriate?",
+   "options": [
+    {
+     "label": "A",
+     "text": "No prophylaxis; low risk in COPD",
+     "explanation": "Hospitalized COPD exacerbations carry increased DVT and PE risk."
+    },
+    {
+     "label": "B",
+     "text": "Prophylactic-dose LMWH",
+     "explanation": "Correct: thromboprophylaxis for hospitalized exacerbations."
+    },
+    {
+     "label": "C",
+     "text": "Therapeutic-dose apixaban",
+     "explanation": "No VTE diagnosed; full anticoagulation adds bleeding risk."
+    },
+    {
+     "label": "D",
+     "text": "CTPA to screen for PE",
+     "explanation": "No clinical suspicion; screening isn't indicated."
+    },
+    {
+     "label": "E",
+     "text": "ASA 81 mg daily",
+     "explanation": "Not adequate VTE prophylaxis for a medical inpatient."
+    }
+   ],
+   "answer": "B",
+   "explanation": "Patients hospitalized for a COPD exacerbation are at increased risk of DVT and PE; GOLD 2027 says prophylactic measures for thromboembolism should be instituted. Use pharmacologic prophylaxis (e.g. LMWH or UFH) unless contraindicated. Without suspected VTE, therapeutic anticoagulation or CTPA screening isn't indicated.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=127",
+     "supports": "Hospitalized exacerbations: thromboembolism prophylaxis (printed p. 116)"
+    },
+    {
+     "title": "ASH 2018 guidelines: prophylaxis for hospitalized and nonhospitalized medical patients",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30482763/",
+     "supports": "Pharmacologic VTE prophylaxis for acutely ill inpatients at acceptable bleeding risk; no DOACs in hospital"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: supported. GOLD 2027 printed p.116: hospitalized exacerbation patients at increased DVT/PE risk; 'Prophylactic measures for thromboembolism should be instituted'. Choice of LMWH/UFH and avoiding DOACs in hospital is supported by ASH 2018 (strong rec for pharmacologic prophylaxis in acutely ill inpatients at acceptable bleeding risk; against DOACs in hospital).",
+     "Link check: PDF page verified printed p. 116 (#page=127); quote lies between markers 116 and 117.",
+     "Single best answer clear; level appropriate and high-yield for inpatient medicine.",
+     "Duplication: last explanation sentence ('Keep PE in the differential when an exacerbation doesn't improve') is the teaching point of bank im-261215-67; remove.",
+     "Consider adding ASH 2018 as second reference for the drug choice (GOLD does not name agents)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-110",
+   "system": "Respirology",
+   "topic": "COPD admission: sputum culture",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "68M w/ COPD (FEV1 28% predicted); 4 exacerbations this year, each treated w/ Abx. Admitted w/ another: more dyspnea and purulent sputum. CXR clear.",
+   "lead": "Before starting Abx, best additional test?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CT chest",
+     "explanation": "CXR clear; CT doesn't guide antibiotic choice."
+    },
+    {
+     "label": "B",
+     "text": "Blood cultures ×2",
+     "explanation": "Low yield without pneumonia or sepsis."
+    },
+    {
+     "label": "C",
+     "text": "Bronchoscopy w/ BAL",
+     "explanation": "Invasive; not routine for exacerbations."
+    },
+    {
+     "label": "D",
+     "text": "Viral PCR only",
+     "explanation": "Doesn't identify resistant bacteria that would change Abx choice."
+    },
+    {
+     "label": "E",
+     "text": "Sputum culture",
+     "explanation": "Correct: frequent exacerbations and severe obstruction → risk of resistant organisms."
+    }
+   ],
+   "answer": "E",
+   "explanation": "In patients with frequent exacerbations, severe airflow limitation or needing mechanical ventilation, GOLD 2027 recommends sputum (or lower airway) cultures, since resistant gram-negatives such as Pseudomonas may be present and change antibiotic choice. In typical outpatients cultures aren't needed. Results guide targeted (e.g. antipseudomonal) therapy.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=127",
+     "supports": "Cultures in frequent exacerbators/severe obstruction/ventilated (printed p. 116)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: supported. GOLD 2027 printed p.116: in frequent exacerbations, severe airflow obstruction and/or ventilated exacerbations, cultures from sputum or other lung material should be performed (gram-negatives e.g. Pseudomonas). Procalcitonin text is on p.115.",
+     "Link check: PDF page verified printed p. 116 (#page=127); the culture sentence begins at the end of p.115 ('In patients') but its content lies between markers 116 and 117.",
+     "Single best answer clear; level appropriate.",
+     "Duplication: procalcitonin-not-recommended in COPD exacerbation is already taught in bank im-261214-76 (option B) and in CAP items im-261214-34/-68; distractor A and the explanation's last sentence repeat it. 'Cultures not needed in outpatients' is also in im-261214-76 option D explanation, but the inpatient frequent-exacerbator indication is new."
+    ]
+   }
   }
  ],
- "version": "2026-12-15 10:12",
+ "version": "2026-12-15 10:23",
  "generator": {
   "type": "de-novo-rcpsc-im",
   "runs": [
@@ -11306,6 +11676,13 @@
     "questions": 15,
     "systems": {
      "Respirology": 15
+    }
+   },
+   {
+    "at": "2026-12-15 10:23",
+    "questions": 6,
+    "systems": {
+     "Respirology": 6
     }
    }
   ]
