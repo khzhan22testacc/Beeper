@@ -890,14 +890,906 @@
      "Reporting rules vary by province (Ontario mandatory, others not), so a single best answer is hard to defend for a national exam."
     ]
    }
+  },
+  {
+   "id": "im-261214-16",
+   "system": "Respirology",
+   "topic": "Inpatient CAP: positive viral test",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "71F w/ COPD admitted w/ CAP; started ceftriaxone plus azithromycin.\n\nDay 1: multiplex PCR returns RSV positive.\nT 38.6, HR 102, RR 24, BP 128/70, SpO2 91% on 2 L. Alert.\nCXR: LLL consolidation.",
+   "lead": "Most appropriate antimicrobial plan?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Continue ceftriaxone plus azithromycin",
+     "explanation": "Correct: inpatients w/ nonsevere CAP still get empiric Abx despite a positive viral test."
+    },
+    {
+     "label": "B",
+     "text": "Abx only if procalcitonin >0.5",
+     "explanation": "Procalcitonin doesn't reliably exclude bacterial coinfection; don't delay Abx."
+    },
+    {
+     "label": "C",
+     "text": "Oral ribavirin",
+     "explanation": "No role in adult RSV pneumonia here; doesn't address bacterial coinfection."
+    },
+    {
+     "label": "D",
+     "text": "Stop antibiotics; supportive care",
+     "explanation": "Withholding Abx is for low-risk outpatients without comorbidities, not admitted patients."
+    },
+    {
+     "label": "E",
+     "text": "Piperacillin-tazobactam plus vancomycin",
+     "explanation": "No MRSA or Pseudomonas risk factors given; unnecessarily broad."
+    }
+   ],
+   "answer": "A",
+   "explanation": "ATS 2025: for adult inpatients with nonsevere CAP who test positive for a respiratory virus, suggest empiric antibiotics because of concern for bacterial-viral coinfection (conditional, very low certainty). Only low-risk outpatients without comorbidities can be managed without antibiotics.",
+   "references": [
+    {
+     "title": "Diagnosis and Management of Community-acquired Pneumonia: An Official ATS Clinical Practice Guideline (AJRCCM 2025)",
+     "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770#:~:text=For%20adult%20inpatients%20with%20clinical%20and%20imaging%20evidence%20of%20nonsevere%20CAP",
+     "supports": "Recommendation 2: empiric Abx for inpatients with nonsevere CAP and positive viral test"
+    }
+   ],
+   "source": {
+    "book": "ATS CAP 2025"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: ATS 2025 Rec 2 suggests empiric antibiotics for inpatients with nonsevere CAP and a positive respiratory virus test (conditional, very low certainty, 12/15 votes). Stem is nonsevere (no IDSA/ATS major/minor criteria; urea 6.0 <7). Ceftriaxone + azithromycin is the standard ATS/IDSA 2019 regimen.",
+     "Highlight link FAILS: 'because of concern for bacterial-viral coinfection' occurs three times in Rec 2 (outpatients with comorbidities, inpatients nonsevere, inpatients severe). The FIRST hit is the outpatient-with-comorbidities sentence, not the inpatient nonsevere one.",
+     "Duplication: same vignette and same keyed answer as im-261030-143 in rcpsc-im-v2 (68M COPD, ward-admitted nonsevere CAP -> ceftriaxone + azithromycin). The only new teaching point is that a positive viral test doesn't change management. It complements im-261214-04 (outpatient, no comorbidities, viral positive -> no Abx), and Q04's answer reappears here as distractor D, which is fine.",
+     "Level and format fine. Explanation teaching point first."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-17",
+   "system": "Respirology",
+   "topic": "Lung ultrasound to diagnose CAP",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "38M p/w 2d fever, productive cough, R pleuritic pain. ED w/ credentialed point-of-care US physicians on site.\n\nT 38.7, RR 22, SpO2 94% RA.\nCrackles R base.",
+   "lead": "Per ATS 2025, role of lung US for Dx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Reserved for pregnancy",
+     "explanation": "Not limited to pregnancy."
+    },
+    {
+     "label": "B",
+     "text": "Not recommended for diagnosis",
+     "explanation": "Outdated; ATS 2025 accepts it as a diagnostic alternative."
+    },
+    {
+     "label": "C",
+     "text": "Preferred over CT",
+     "explanation": "CT isn't routine for CAP; LUS was compared with CXR, not CT."
+    },
+    {
+     "label": "D",
+     "text": "Acceptable alternative to CXR",
+     "explanation": "Correct: suggested where appropriate clinical expertise exists."
+    },
+    {
+     "label": "E",
+     "text": "Adjunct after negative CXR",
+     "explanation": "It can replace CXR with local expertise, not just follow it."
+    }
+   ],
+   "answer": "D",
+   "explanation": "ATS 2025 suggests lung ultrasound is an acceptable diagnostic alternative to chest radiography for suspected CAP in centres with appropriate clinical expertise (conditional, low certainty). Accuracy depends on operator skill, so CXR remains the default where that expertise isn't available.",
+   "references": [
+    {
+     "title": "Diagnosis and Management of Community-acquired Pneumonia: An Official ATS Clinical Practice Guideline (AJRCCM 2025)",
+     "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770#:~:text=we%20suggest%20lung%20ultrasound%20is%20an%20acceptable%20diagnostic%20alternative%20to%20chest%20radiography",
+     "supports": "Recommendation 1: LUS acceptable alternative to CXR with expertise"
+    }
+   ],
+   "source": {
+    "book": "ATS CAP 2025"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: ATS 2025 Rec 1 suggests lung ultrasound is an acceptable diagnostic alternative to chest radiography where appropriate clinical expertise exists (conditional, low certainty). Link fragment confirmed; first occurrence is Summary item 1, not in abstract.",
+     "Cueing: three distractors use absolute qualifiers ('Only in pregnancy', 'Replaces CT in all', 'Only after a negative CXR'). The keyed answer is the only hedged option, so test-wise readers can pick it without knowing the guideline.",
+     "Stem gives the answer away by stating 'at a centre with experienced point-of-care ultrasound users'. The condition is necessary, but phrase it neutrally.",
+     "Yield: moderate. It's a new 2025 recommendation, a bit guideline-trivia-ish, but relevant to POCUS-heavy Canadian IM. No duplicate found in draft, resp-guidelines or rcpsc-im-v2."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-18",
+   "system": "Respirology",
+   "topic": "COPD: chest CT at initial evaluation",
+   "kind": "guideline",
+   "tags": [
+    "guideline"
+   ],
+   "stem": "62M, newly Dx COPD on spirometry (FEV1 61% predicted). Former smoker, 20 pack-y, quit 20y ago.",
+   "lead": "Per GOLD 2027, imaging at initial evaluation?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Non-contrast chest CT",
+     "explanation": "Correct: identifies emphysema, bronchiectasis, mucus plugging, ILA and comorbidities."
+    },
+    {
+     "label": "B",
+     "text": "CT pulmonary angiogram",
+     "explanation": "Contrast PE study isn't indicated without suspected PE."
+    },
+    {
+     "label": "C",
+     "text": "CXR only if symptoms change",
+     "explanation": "GOLD 2027 recommends CT, not CXR, as part of the initial evaluation where available."
+    },
+    {
+     "label": "D",
+     "text": "No imaging needed",
+     "explanation": "GOLD 2027 recommends CT for all patients with COPD where available."
+    },
+    {
+     "label": "E",
+     "text": "Annual low-dose CT screening",
+     "explanation": "Lung cancer screening follows separate eligibility criteria."
+    }
+   ],
+   "answer": "A",
+   "explanation": "GOLD 2027 recommends a non-contrast chest CT with inspiratory and expiratory images in the initial evaluation of COPD where available, to show emphysema, airway disease, mucus plugging, bronchiectasis, ILA and comorbidities (e.g. coronary calcification). CT doesn't replace spirometry for Dx. Canadian (CTS) guidance hasn't adopted routine CT.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report: Global Strategy for the Diagnosis, Management, and Prevention of COPD (printed p.44)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=55",
+     "supports": "Chest CT as part of initial evaluation"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: GOLD 2027 printed p.44 (Initial Assessment > Imaging) says verbatim 'GOLD now recommends a chest CT (non-contrast) with inspiratory and expiratory images ... as part of the initial evaluation for all patients with COPD where available'. source_quote is verbatim.",
+     "GOLD is internally hedged. p.51 (Additional Investigations > CT) says 'GOLD suggests considering non-contrast chest CT ... at least once in all patients with COPD, where available.' Option D's explanation ('now recommends CT for all patients') leaves out 'where available'.",
+     "Canadian practice: the CTS doesn't recommend routine CT in all COPD. This is a brand-new (Nov 2026) GOLD change, so it is low-yield and possibly contestable for the Royal College exam. Consider reject if the bank prioritizes Canadian standard of care; keep only as an explicitly 'Per GOLD 2027' item.",
+     "Cueing: option A is the longest and most specific option. Option C's explanation ('GOLD 2027 goes further') is vague.",
+     "Link: #page=55 can't be verified directly (PDF host blocked for download). WebFetch shows the TOC places Initial Assessment > Imaging at printed p.44, and printed p.1 follows a cover + i–x, so index 55 is plausible but unconfirmed.",
+     "Duplication: none on CT. Q02 (im-261214-02) is also a GOLD 2027 item."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-19",
+   "system": "Respirology",
+   "topic": "Asthma in pregnancy",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "29F, 10 wk pregnant. Asthma well controlled on budesonide-formoterol MART.\n\nStopped all inhalers after positive pregnancy test, worried about the baby. Now night waking 3×/wk.",
+   "lead": "Most appropriate advice?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Switch to montelukast",
+     "explanation": "Less effective than ICS; no reason to swap a well-studied ICS."
+    },
+    {
+     "label": "B",
+     "text": "Resume budesonide-formoterol MART",
+     "explanation": "Correct: uncontrolled asthma and exacerbations pose greater fetal risk than ICS."
+    },
+    {
+     "label": "C",
+     "text": "Defer treatment until after delivery",
+     "explanation": "Untreated asthma increases preterm birth and perinatal risk."
+    },
+    {
+     "label": "D",
+     "text": "No inhalers; prednisone if severe",
+     "explanation": "Avoiding controllers invites exacerbations and more systemic steroid exposure."
+    },
+    {
+     "label": "E",
+     "text": "PRN salbutamol only until 2nd trimester",
+     "explanation": "SABA alone leaves inflammation untreated and raises exacerbation risk."
+    }
+   ],
+   "answer": "B",
+   "explanation": "GINA 2026: all pregnant women with asthma should get ICS-containing treatment, and usual asthma treatment shouldn't be stopped in pregnancy. Exacerbations are linked to preterm delivery, low birth weight and perinatal mortality; ICS lowers these risks, and ICS and beta2-agonists aren't associated with fetal abnormalities.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide for Asthma Management and Prevention, Pregnancy (printed p.31)",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=31",
+     "supports": "Pregnancy: ICS-containing treatment; don't stop usual treatment"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: GINA 2026 summary guide p.31: 'All pregnant women with asthma should receive treatment that includes ICS, because asthma exacerbations are associated with increased risk of pre-term delivery, low birth weight and increased perinatal mortality, and these risks are reduced by ICS.' Also 'Usual asthma treatment should not be stopped.' and 'ICS and beta2-agonists are not associated with increased risk of fetal abnormalities.' Explanation matches.",
+     "source_quote is a paraphrase. The verbatim sentences were found (above).",
+     "Stem wording 'PRN budesonide-formoterol plus daily maintenance' is ambiguous. Write it as budesonide-formoterol maintenance-and-reliever therapy (MART).",
+     "Keyed option 'Resume ICS-containing treatment' is generic, while the distractors are specific. Making it concrete reads better and avoids a category-vs-instance cue.",
+     "Link: per WebFetch the PDF has an unnumbered cover and credits page, then TOC printed p.3, so printed p.31 ≈ PDF index 31. Plausible, not directly confirmed.",
+     "High-yield, PGY1–2 appropriate. No duplicate found."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-20",
+   "system": "Respirology",
+   "topic": "IPF: when biopsy is unnecessary",
+   "kind": "diagnosis",
+   "tags": [
+    "diagnosis"
+   ],
+   "stem": "73F, ex-smoker. 1y progressive exertional dyspnea and dry cough. Bibasal inspiratory crackles.\n\nNo exposures or drugs of concern. CTD serologies negative.\nHRCT: subpleural, basal-predominant reticulation w/ honeycombing and traction bronchiectasis.",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Transbronchial lung cryobiopsy",
+     "explanation": "An alternative to surgical biopsy only when histology is actually needed."
+    },
+    {
+     "label": "B",
+     "text": "Bronchoalveolar lavage",
+     "explanation": "Not needed with typical UIP; mainly to exclude alternatives like HP."
+    },
+    {
+     "label": "C",
+     "text": "Repeat HRCT in 6 mo",
+     "explanation": "Delays Dx and antifibrotic therapy without adding information."
+    },
+    {
+     "label": "D",
+     "text": "Surgical lung biopsy",
+     "explanation": "Not required when HRCT shows UIP in the right clinical context."
+    },
+    {
+     "label": "E",
+     "text": "Diagnose IPF; no biopsy needed",
+     "explanation": "Correct: HRCT UIP + compatible context + MDD establishes IPF."
+    }
+   ],
+   "answer": "E",
+   "explanation": "ATS/ERS/JRS/ALAT 2022: with a UIP (or probable UIP) pattern on HRCT in the right clinical context, histopathological confirmation isn't required to diagnose IPF. Exclude known causes (exposures, drugs, CTD), then confirm at multidisciplinary discussion. Biopsy (surgical or cryobiopsy) is for indeterminate patterns or concern for an alternative Dx. Confirm at multidisciplinary discussion.",
+   "references": [
+    {
+     "title": "Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis in Adults: ATS/ERS/JRS/ALAT Guideline (2022)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=histopathological%20confirmation%20of%20the%20UIP%20pattern%20is%20not%20required",
+     "supports": "UIP/probable UIP on HRCT: histology not required for IPF diagnosis"
+    }
+   ],
+   "source": {
+    "book": "ATS/ERS/JRS/ALAT IPF/PPF 2022"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: the 2022 ATS/ERS/JRS/ALAT guideline says that with a UIP or probable UIP HRCT pattern in the appropriate clinical context, histopathological confirmation isn't required. Fragment phrase confirmed verbatim, one occurrence (Part I, radiological features/probable UIP subsection).",
+     "Diagnosis given away: 'Multidisciplinary discussion: typical UIP' in the stem effectively states the answer. Lead 'next step to confirm Dx' clashes with the keyed 'no biopsy' answer.",
+     "Stem nearly identical to im-261030-94 in rcpsc-im-v2 (68M, progressive dyspnea, dry cough, crackles, clubbing, negative CTD serologies, no exposures, subpleural basal reticulation + honeycombing). That item asks about nintedanib; this one asks about biopsy. Different teaching point, but vary the vignette.",
+     "Option D's explanation and option E's overlap in content. Fine.",
+     "URL uses non-standard form /articles/9851481 (no 'PMC' prefix). It resolved via WebFetch, but the canonical /articles/PMC9851481/ is safer. Not independently fetched (allowlist)."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-21",
+   "system": "Respirology",
+   "topic": "Parapneumonic effusion: intermediate pH",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "58M admitted w/ CAP; fever persists at 72 h of ceftriaxone plus azithromycin.\n\nUS: moderate free-flowing L effusion, safe window.\nPleural fluid:\npH 7.30\nGlucose 4.2 mmol/L\nLDH 1250 U/L\nGram stain negative",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Switch to IV meropenem only",
+     "explanation": "Source control, not broader Abx, is the issue."
+    },
+    {
+     "label": "B",
+     "text": "Continue Abx, repeat US in 1 wk",
+     "explanation": "pH 7.2–7.4 with LDH >900 makes complicated effusion likely; waiting risks progression."
+    },
+    {
+     "label": "C",
+     "text": "VATS decortication",
+     "explanation": "Surgery is for failure of drainage and medical therapy."
+    },
+    {
+     "label": "D",
+     "text": "Intrapleural tPA/DNase now",
+     "explanation": "tPA/DNase is for a residual collection after drainage has stopped, not first line."
+    },
+    {
+     "label": "E",
+     "text": "Insert intercostal drain",
+     "explanation": "Correct: intermediate pH plus LDH >900 IU/L means drainage should be considered."
+    }
+   ],
+   "answer": "E",
+   "explanation": "BTS 2023: pleural fluid pH ≤7.2 means high risk of complicated parapneumonic effusion (drain). pH >7.2 and <7.4 is intermediate risk: measure LDH, and if >900 IU/L, drainage should be considered, especially with ongoing sepsis. pH ≥7.4 makes it unlikely.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for Pleural Disease: summary of recommendations (Thorax 2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=if%20%3E900%20IU%2FL%20intercostal%20drainage%20should%20be%20considered",
+     "supports": "Intermediate pH (7.2–7.4) + LDH >900: consider intercostal drainage"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: BTS 2023 pH ≤7.2 high risk -> ICD; pH >7.2 and <7.4 intermediate -> measure LDH, if >900 IU/L ICD 'should be considered' (especially with other features of CPPE); pH ≥7.4 low risk. Fragment confirmed, one occurrence.",
+     "Option D explanation is inaccurate. BTS 2023 says combined tPA/DNase should be considered when drainage has stopped but a residual collection remains, not for 'loculated infection' as a first step.",
+     "Teaching point (intermediate pH + LDH rule) is BTS-specific. Acceptable at PGY2 level. It complements im-261030-36 (pH 7.08 -> drain), but the stem opener is near-identical ('day 3 of Abx for CAP, still febrile'). Vary it.",
+     "Keyed answer is best; B is defensible only to someone unaware of the LDH rule. Fine."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-22",
+   "system": "Respirology",
+   "topic": "PAH: initial therapy",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "34F, idiopathic PAH confirmed on RHC; vasoreactivity test negative.\n\nWHO functional class III, 6-min walk 380 m, NT-proBNP moderately elevated (intermediate risk). No cardiopulmonary comorbidity.",
+   "lead": "Most appropriate initial Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "High-dose nifedipine",
+     "explanation": "Only for vasoreactive patients; she isn't."
+    },
+    {
+     "label": "B",
+     "text": "Ambrisentan plus tadalafil",
+     "explanation": "Correct: initial dual oral ERA + PDE5i for low or intermediate risk."
+    },
+    {
+     "label": "C",
+     "text": "IV epoprostenol triple therapy",
+     "explanation": "Reserved for high-risk presentation."
+    },
+    {
+     "label": "D",
+     "text": "Sildenafil monotherapy",
+     "explanation": "Monotherapy is for selected patients (e.g. older, cardiopulmonary comorbidity)."
+    },
+    {
+     "label": "E",
+     "text": "Warfarin alone",
+     "explanation": "Anticoagulation isn't PAH therapy and isn't routinely recommended in IPAH."
+    }
+   ],
+   "answer": "B",
+   "explanation": "ESC/ERS 2022: in newly diagnosed idiopathic, heritable or drug-associated PAH at low or intermediate risk without cardiopulmonary comorbidity, start initial combination therapy with a PDE5i and an ERA. High-risk patients need triple therapy including IV/SC prostacyclin; CCBs are only for vasoreactive patients.",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension (Eur Respir J 2023)",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=initial%20combination%20therapy%20with%20a%20PDE5i%20and%20an%20ERA%20is%20recommended",
+     "supports": "Initial ERA + PDE5i for low/intermediate risk IPAH/HPAH/DPAH"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: ESC/ERS 2022 recommends initial combination PDE5i + ERA for IPAH/HPAH/DPAH at low or intermediate risk (no cardiopulmonary comorbidity per algorithm). High risk: PDE5i + ERA + IV/SC prostacyclin should be considered (IIa). Anticoagulation not generally recommended (IIb individual). Fragment confirmed, single occurrence in the recommendation box.",
+     "Level: PAH drug selection is borderline fellowship-level, but 'vasoreactive -> CCB; otherwise dual oral' is a reasonable Royal College point. Stem states 'intermediate risk' so no memorization of risk-score thresholds is needed. Good.",
+     "Minor: 'WHO FC II–III' is vague. Pick one (III).",
+     "No duplicate (bank has PH workup/V/Q and RHC classification)."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-23",
+   "system": "Respirology",
+   "topic": "PH due to left heart disease",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "76F w/ HFpEF (EF 60%), AF, CKD. Exertional dyspnea, edema.\n\nRHC:\nmPAP 32 mmHg\nPAWP 22 mmHg\nPVR 1.8 WU",
+   "lead": "Most appropriate Tx for her PH?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Riociguat",
+     "explanation": "Not indicated for PH from left heart disease."
+    },
+    {
+     "label": "B",
+     "text": "Sildenafil",
+     "explanation": "PDE5i is not recommended in HFpEF with isolated post-capillary PH."
+    },
+    {
+     "label": "C",
+     "text": "Optimize HF Tx and comorbidities",
+     "explanation": "Correct: isolated post-capillary PH is treated through the underlying left heart disease."
+    },
+    {
+     "label": "D",
+     "text": "Inhaled treprostinil",
+     "explanation": "Not indicated for group 2 PH."
+    },
+    {
+     "label": "E",
+     "text": "Bosentan",
+     "explanation": "PAH drugs lack benefit and can cause harm (e.g. fluid retention) in PH-LHD."
+    }
+   ],
+   "answer": "C",
+   "explanation": "PAWP >15 with PVR ≤2 WU is isolated post-capillary PH (group 2). Treat the left heart disease: decongest, control BP and rhythm, treat comorbidities. ESC/ERS 2022 recommends against PDE5i in HFpEF with isolated post-capillary PH; PAH drugs aren't used for PH-LHD.",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension (Eur Respir J 2023)",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=The%20use%20of%20PDE5i%20in%20patients%20with%20HFpEF%20and%20isolated%20post%2Dcapillary%20PH%20is%20not%20recommended",
+     "supports": "PDE5i not recommended in HFpEF with IpcPH"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: ESC/ERS 2022: 'The use of PDE5i in patients with HFpEF and isolated post-capillary PH is not recommended' (Class III). Fragment confirmed, single occurrence. Haemodynamics (mPAP 32, PAWP 22, PVR 1.8) = IpcPH.",
+     "Some overlap with im-261214-09 (RHC classification). The explanation repeats the definitions, but the management point is new. Acceptable.",
+     "Option C is the only non-drug option (slight cue). Acceptable for this format."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-24",
+   "system": "Respirology",
+   "topic": "Bronchiectasis: initial cause workup",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "48F, newly Dx bronchiectasis on CT (lower lobes). Chronic productive cough; childhood pneumonia. No infertility, sinusitis or GI Sx.",
+   "lead": "Which test is recommended for all such patients?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Alpha-1 antitrypsin level",
+     "explanation": "Not part of the routine all-patient workup for bronchiectasis."
+    },
+    {
+     "label": "B",
+     "text": "Sweat chloride test",
+     "explanation": "CF testing only with suggestive features (early onset, infertility, malabsorption)."
+    },
+    {
+     "label": "C",
+     "text": "Nasal nitric oxide",
+     "explanation": "PCD testing only with suggestive features (neonatal distress, otitis, sinusitis)."
+    },
+    {
+     "label": "D",
+     "text": "Total IgE and Aspergillus sensitization",
+     "explanation": "Correct: screens for ABPA, a treatable cause; recommended in all."
+    },
+    {
+     "label": "E",
+     "text": "Diagnostic bronchoscopy",
+     "explanation": "Not routine; for localized disease or suspected obstruction."
+    }
+   ],
+   "answer": "D",
+   "explanation": "BTS 2019: in all adults with bronchiectasis, check CBC, serum total IgE and sensitization to Aspergillus (specific IgE or skin prick) for ABPA; serum IgG, IgA and IgM for immunodeficiency; and sputum cultures including mycobacteria. CF and PCD testing are only for patients with suggestive features. ERS 2025 recommends the same core bundle.",
+   "references": [
+    {
+     "title": "British Thoracic Society guideline for bronchiectasis in adults: summary of recommendations (BMJ Open Resp Res 2018; full guideline Thorax 2019)",
+     "url": "https://bmjopenrespres.bmj.com/content/5/1/e000348#:~:text=serum%20total%20IgE%20and%20assessment%20of%20sensitisation",
+     "supports": "All-patient investigations: total IgE, Aspergillus sensitization, immunoglobulins"
+    }
+   ],
+   "source": {
+    "book": "BTS Bronchiectasis 2019"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: BTS bronchiectasis guideline recommends for all patients FBC, serum total IgE and Aspergillus sensitisation (specific IgE or SPT), serum IgG/IgA/IgM, and sputum routine + mycobacterial culture. CF and PCD testing only with suggestive features. AAT only with basal panacinar emphysema. Bronchoscopy for localized disease. Fragment confirmed, one occurrence.",
+     "Current: the 2025 ERS adult bronchiectasis guideline (per Breathe 2026 summary) keeps the same all-patient bundle (FBC, Ig, total IgE + Aspergillus IgE/IgG, NTM sputum) and reserves CF/PCD/AAT testing for suggestive features.",
+     "Minor: reference title says 'BMJ Open Resp Res 2018' while source.book says 'BTS 2019'. The summary was approved July 2018; the full guideline is Thorax 2019. Harmonize.",
+     "Related but not duplicate: im-261101-67 (ABPA in asthma) and im-261101-87 (CVID). Teaching point differs."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-25",
+   "system": "Respirology",
+   "topic": "Suspected cardiac sarcoidosis",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "44M w/ biopsy-proven pulmonary sarcoidosis. Intermittent palpitations.\n\nECG: new RBBB and first-degree AV block.\nTTE: normal.",
+   "lead": "Best next test?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Serum ACE",
+     "explanation": "Neither sensitive nor specific; doesn't assess cardiac involvement."
+    },
+    {
+     "label": "B",
+     "text": "Coronary angiography",
+     "explanation": "Conduction disease here points to infiltration, not ischemia."
+    },
+    {
+     "label": "C",
+     "text": "Cardiac MRI",
+     "explanation": "Correct: suggested over PET or TTE for diagnostic and prognostic information."
+    },
+    {
+     "label": "D",
+     "text": "Repeat TTE in 6 mo",
+     "explanation": "Normal TTE doesn't exclude cardiac sarcoid; delay risks arrhythmia or block."
+    },
+    {
+     "label": "E",
+     "text": "FDG-PET",
+     "explanation": "Second choice when cardiac MRI isn't available."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ATS 2020: in extracardiac sarcoidosis with suspected cardiac involvement (e.g. new conduction disease, palpitations), suggest cardiac MRI rather than PET or TTE, for diagnostic and prognostic information; use dedicated PET if MRI is unavailable. Cardiac sarcoid can cause heart block, VT and sudden death.",
+   "references": [
+    {
+     "title": "Diagnosis and Detection of Sarcoidosis: An Official ATS Clinical Practice Guideline (AJRCCM 2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7159433/#:~:text=For%20patients%20with%20extracardiac%20sarcoidosis%20and%20suspected%20cardiac%20involvement%2C%20we%20suggest%20cardiac%20magnetic%20resonance%20imaging",
+     "supports": "Suspected cardiac involvement: cardiac MRI over PET or TTE"
+    }
+   ],
+   "source": {
+    "book": "ATS Sarcoidosis Diagnosis 2020"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: ATS 2020 suggests CMR over PET or TTE for extracardiac sarcoidosis with suspected cardiac involvement, and dedicated PET over TTE if CMR is unavailable (both conditional, very low). Fragment confirmed; first occurrence is the Summary of Recommendations.",
+     "Current: the 2024 European (HFA/EACVI/EHRA) consensus also advises routine CMR when CS is suspected, with FDG-PET for workup and monitoring. Consistent.",
+     "FDG-PET (E) is defensible in practice (often done in addition), but the guideline clearly prefers CMR first. Fine.",
+     "Minor overlap with im-261214-11's explanation (mentions cardiac MRI/PET for abnormal ECG). Acceptable."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-26",
+   "system": "Respirology",
+   "topic": "Tobacco treatment duration",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "55F started varenicline 12 wk ago. Smoke-free for 8 wk, tolerating it well; worried about relapse.",
+   "lead": "Most appropriate plan?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Switch to bupropion",
+     "explanation": "No reason to switch from an effective, tolerated first-line agent."
+    },
+    {
+     "label": "B",
+     "text": "Continue varenicline beyond 12 wk",
+     "explanation": "Correct: extended-duration controller therapy (>12 wk) is recommended."
+    },
+    {
+     "label": "C",
+     "text": "Stop varenicline now",
+     "explanation": "Standard 12-wk courses have higher relapse; extended duration is recommended."
+    },
+    {
+     "label": "D",
+     "text": "Taper over 1 wk and stop",
+     "explanation": "Shortens rather than extends therapy."
+    },
+    {
+     "label": "E",
+     "text": "Replace with nicotine patch",
+     "explanation": "Downgrades to a less effective agent."
+    }
+   ],
+   "answer": "B",
+   "explanation": "ATS 2020 strongly recommends extended-duration controller therapy (>12 wk) over standard duration (6–12 wk) for tobacco dependence. Treat it like a chronic disease: continue as long as needed to prevent relapse.",
+   "references": [
+    {
+     "title": "Initiating Pharmacologic Treatment in Tobacco-Dependent Adults: An Official ATS Clinical Practice Guideline (2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361#:~:text=we%20recommend%20using%20extended%2Dduration%20%28%3E12%20wk%29%20over%20standard%2Dduration",
+     "supports": "Recommendation 7: extended-duration (>12 wk) therapy"
+    }
+   ],
+   "source": {
+    "book": "ATS Tobacco Treatment 2020"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: ATS 2020 Rec 7 (strong, moderate certainty): 'we recommend using extended-duration (>12 wk) over standard-duration (6–12 wk) therapy'. Fragment confirmed; first occurrence is Summary item 7.",
+     "Minor overlap: im-261214-13's explanation already notes that courses >12 wk are recommended. As a stand-alone teaching point it's acceptable.",
+     "Format good: homogeneous short options, no cueing."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-27",
+   "system": "Respirology",
+   "topic": "Severe CAP: antibiotic duration",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "63M admitted to ICU w/ severe CAP; briefly needed norepinephrine. Pneumococcal urinary antigen positive; blood cultures negative.\n\nDay 4 of ceftriaxone plus azithromycin: afebrile 48 h, off vasopressors, HR 88, RR 18, SpO2 95% on 2 L, eating.",
+   "lead": "Most appropriate antibiotic plan?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Stop antibiotics today",
+     "explanation": "Severe CAP needs at least 5 days even after reaching stability."
+    },
+    {
+     "label": "B",
+     "text": "Continue for 14 days",
+     "explanation": "No complication (bacteremia, empyema, resistant organism) to justify long courses."
+    },
+    {
+     "label": "C",
+     "text": "Complete at least 5 days total",
+     "explanation": "Correct: ≥5 days for severe CAP once clinically stable."
+    },
+    {
+     "label": "D",
+     "text": "Oral amoxicillin for 3 more wk",
+     "explanation": "Unnecessarily long; prolongs exposure without benefit."
+    },
+    {
+     "label": "E",
+     "text": "Continue until CRP normalizes",
+     "explanation": "Biomarker normalization isn't the stopping rule; clinical stability is."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ATS 2025: for inpatients with severe CAP who reach clinical stability, give ≥5 days of antibiotics (strong recommendation), since undertreatment can be fatal. Outpatients and inpatients with nonsevere CAP who reach stability can stop at <5 days (minimum 3). Extend for complications such as empyema, bacteremia, S. aureus or Pseudomonas.",
+   "references": [
+    {
+     "title": "Diagnosis and Management of Community-acquired Pneumonia: An Official ATS Clinical Practice Guideline (AJRCCM 2025)",
+     "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770#:~:text=For%20adult%20inpatients%20with%20severe%20CAP%20who%20reach%20clinical%20stability",
+     "supports": "Recommendation 3: ≥5 days for severe CAP at stability; <5 days (min 3) for nonsevere"
+    }
+   ],
+   "source": {
+    "book": "ATS CAP 2025"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "replaced: original duplicated im-261030-168"
+    ]
+   }
+  },
+  {
+   "id": "im-261214-28",
+   "system": "Respirology",
+   "topic": "Refractory chronic cough",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "60F, 2y dry cough. Never-smoker, no ACEi. Normal CT and spirometry.\n\nTrials for asthma/eosinophilic airway disease, GERD and rhinitis: no benefit.",
+   "lead": "Most appropriate pharmacologic trial?",
+   "options": [
+    {
+     "label": "A",
+     "text": "High-dose PPI BID",
+     "explanation": "PPIs are not recommended without acid reflux symptoms or evidence."
+    },
+    {
+     "label": "B",
+     "text": "Long-term azithromycin",
+     "explanation": "Not recommended for refractory chronic cough in adults."
+    },
+    {
+     "label": "C",
+     "text": "Codeine linctus",
+     "explanation": "Generally not recommended: variable CYP2D6 metabolism makes response unpredictable."
+    },
+    {
+     "label": "D",
+     "text": "Low-dose slow-release morphine",
+     "explanation": "Correct: strongly recommended trial (5–10 mg BID) for refractory chronic cough."
+    },
+    {
+     "label": "E",
+     "text": "Oral prednisone course",
+     "explanation": "No evidence of eosinophilic disease; steroids not indicated."
+    }
+   ],
+   "answer": "D",
+   "explanation": "ERS 2020 recommends a trial of low-dose slow-release morphine (5–10 mg BID) for adults with refractory chronic cough, and suggests gabapentin or pregabalin as an alternative. Refractory means treatable traits have been addressed without benefit.",
+   "references": [
+    {
+     "title": "ERS guidelines on the diagnosis and treatment of chronic cough in adults and children (Eur Respir J 2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942543/#:~:text=We%20recommend%20a%20trial%20of%20low%20dose%20slow%20release%20morphine",
+     "supports": "Recommendation 6a morphine; 6b gabapentin/pregabalin"
+    }
+   ],
+   "source": {
+    "book": "ERS Chronic Cough 2020"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: ERS 2020 strongly recommends a trial of low-dose slow-release morphine (5–10 mg bd) for refractory chronic cough (strong, moderate), and gabapentin/pregabalin as a conditional alternative. Fragment confirmed: one occurrence, in the Neuromodulators body text (Table 1 omits 'slow release'). source_quote verbatim apart from hyphen vs en dash.",
+     "Option C explanation is inaccurate. ERS says codeine is generally not recommended because of variable CYP2D6 metabolism and a less predictable response. It doesn't say codeine is 'less effective'.",
+     "Option A explanation: ERS recommends against routine PPI use; no benefit shown without acid reflux. OK as written.",
+     "Currency: ERS 2020 predates P2X3 antagonists (e.g. gefapixant, approved in some jurisdictions; not checked here). Not an option here, so the keyed answer stands. Consider one line in the explanation.",
+     "No duplicate (bank has chronic cough CT and ACEi cough)."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-29",
+   "system": "Respirology",
+   "topic": "Preop lung function before lung resection",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "66M, stage IA NSCLC, planned lobectomy. Low cardiac risk.\n\nPredicted postoperative FEV1 68%\nPredicted postoperative DLCO 64%",
+   "lead": "Most appropriate further pulmonary testing?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Quantitative V/Q scan",
+     "explanation": "Used to refine ppo estimates, mainly for pneumonectomy."
+    },
+    {
+     "label": "B",
+     "text": "6-min walk test",
+     "explanation": "Not recommended for selecting surgical candidates."
+    },
+    {
+     "label": "C",
+     "text": "CPET with VO2max",
+     "explanation": "For either ppo value <30% or poor low-technology test."
+    },
+    {
+     "label": "D",
+     "text": "No further testing",
+     "explanation": "Correct: both ppoFEV1 and ppoDLCO >60% means low risk."
+    },
+    {
+     "label": "E",
+     "text": "Stair climb test",
+     "explanation": "For either ppo value 30–60%."
+    }
+   ],
+   "answer": "D",
+   "explanation": "ACCP 2013: in lung resection candidates, measure FEV1 and DLCO and calculate predicted postoperative (ppo) values. If both are >60% predicted, no further tests are needed. If either is 30–60%, do a low-technology exercise test (stair climb or shuttle walk); if either is <30%, do formal CPET.",
+   "references": [
+    {
+     "title": "Physiologic Evaluation of the Patient With Lung Cancer Being Considered for Resectional Surgery: ACCP Guidelines, 3rd ed (Chest 2013), section 3.2.1 (p.e175S)",
+     "url": "https://www.uthsc.edu/internal/residency/documents/consult-curriculum/lung-resectionaccp-20132013.pdf#page=10",
+     "supports": "Recommendations 3.2.1: ppo >60% no further tests; 30–60% low-tech test; <30% CPET"
+    }
+   ],
+   "source": {
+    "book": "ACCP Lung Resection 2013"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: ACCP 2013 3.2.1.1 (1C): both ppoFEV1 and ppoDLCO >60% -> no further tests; 3.2.1.2: 30–60% -> stair climb or shuttle walk; 3.2.1.3 (1B): <30% -> CPET with VO2max. 6MWT is not recommended (not standardized). Text confirmed on e167S (summary) and e175S.",
+     "source_quote verbatim (the PDF text layer garbles '>' as '.').",
+     "Link: PDF begins at e166S with no cover, so e175S = index 10. Consistent with what WebFetch showed, but page markers couldn't be confirmed directly (host blocked for download).",
+     "Currency: still the reference algorithm (no newer ACCP edition found). Level: perioperative medicine, acceptable for Royal College IM."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-30",
+   "system": "Respirology",
+   "topic": "Undiagnosed effusion with negative cytology",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "70F, 2 mo dyspnea, weight loss. Former smoker.\n\nUnilateral R effusion: lymphocytic exudate, cytology negative.\nCT: nodular pleural thickening.",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Empiric anti-TB therapy",
+     "explanation": "Needs tissue or microbiological Dx; malignancy is the leading concern."
+    },
+    {
+     "label": "B",
+     "text": "Blind (Abrams) pleural biopsy",
+     "explanation": "Not recommended; lower yield than image-guided or thoracoscopic biopsy."
+    },
+    {
+     "label": "C",
+     "text": "Image-guided or thoracoscopic biopsy",
+     "explanation": "Correct: negative cytology w/ ongoing suspicion warrants targeted pleural biopsy."
+    },
+    {
+     "label": "D",
+     "text": "Repeat cytology, observe if negative",
+     "explanation": "Cytology sensitivity is limited; nodular thickening needs tissue."
+    },
+    {
+     "label": "E",
+     "text": "Indwelling pleural catheter",
+     "explanation": "Palliation before a Dx is established is premature."
+    }
+   ],
+   "answer": "C",
+   "explanation": "BTS 2023: pleural fluid cytology is the first test for suspected malignant effusion, but a negative result should prompt further investigation. Use thoracoscopic or image-guided pleural biopsy depending on the clinical picture; blind (non-image-guided) biopsy should not be done.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for Pleural Disease: summary of recommendations (Thorax 2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=Thoracoscopic%20or%20image%2Dguided%20pleural%20biopsy%20may%20be%20used",
+     "supports": "Negative cytology: thoracoscopic or image-guided biopsy; no blind biopsy"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: BTS 2023: cytology first-line; 'a negative cytology should lead to consideration of further investigation'; 'Thoracoscopic or image-guided pleural biopsy may be used depending on the clinical indication and local availability'; 'Blind (non-image guided) pleural biopsies should not be conducted.' Fragment confirmed, one occurrence (pleural biopsy section).",
+     "source_quote verbatim but truncated (continues 'and local availability'). Fine.",
+     "Single best answer: clear. Biopsy also covers TB in the differential. No duplicate (im-261101-08 is ADA for TB pleuritis in a young migrant)."
+    ]
+   }
   }
  ],
- "version": "2026-12-14 21:44",
+ "version": "2026-12-14 22:11",
  "generator": {
   "type": "de-novo-rcpsc-im",
   "runs": [
    {
     "at": "2026-12-14 21:44",
+    "questions": 15,
+    "systems": {
+     "Respirology": 15
+    }
+   },
+   {
+    "at": "2026-12-14 22:11",
     "questions": 15,
     "systems": {
      "Respirology": 15
