@@ -5175,7 +5175,7 @@
    "tags": [
     "management"
    ],
-   "stem": "57F admitted to ICU w/ CAP. No prior MRSA or Pseudomonas, no recent hospitalization or IV Abx.\n\nRR 32, BP 86/50 on norepinephrine, SpO2 88% on high-flow O2.\nCXR: multilobar consolidation.",
+   "stem": "57F, previously well, brought in w/ 2d fever, rigors, confusion.\n\nRR 32, BP 86/50 on norepinephrine, SpO2 88% on high-flow O2.\nCXR: multilobar consolidation.\nNo prior resistant organisms; no hospital stay or IV Abx in past 90d.",
    "lead": "Most appropriate empiric antibiotics?",
    "options": [
     {
