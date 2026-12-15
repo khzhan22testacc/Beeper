@@ -8812,9 +8812,876 @@
      "Minor overlap: bank im-261214-55 ends 'review within 1 week'; consistent, but the teaching point here is the timing itself."
     ]
    }
+  },
+  {
+   "id": "im-261215-61",
+   "system": "Respirology",
+   "topic": "Nonsevere inpatient CAP: Abx duration",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "66F admitted w/ nonsevere CAP on ceftriaxone plus azithromycin. Day 3: afebrile ×48 h, HR 84, RR 18, SpO2 95% on room air, eating, mentating normally.",
+   "lead": "Per ATS 2025, total Abx duration?",
+   "options": [
+    {
+     "label": "A",
+     "text": "3–4 d (stop now or tomorrow)",
+     "explanation": "Correct: <5 d, minimum 3 d, once clinically stable."
+    },
+    {
+     "label": "B",
+     "text": "Until CXR clears",
+     "explanation": "Radiographic resolution lags; don't guide duration by CXR."
+    },
+    {
+     "label": "C",
+     "text": "Minimum 5 d",
+     "explanation": "Previous ATS/IDSA 2019 minimum; 2025 suggests shorter."
+    },
+    {
+     "label": "D",
+     "text": "7 d",
+     "explanation": "Longer than needed for nonsevere CAP."
+    },
+    {
+     "label": "E",
+     "text": "10 d",
+     "explanation": "No benefit; more adverse effects and resistance."
+    }
+   ],
+   "answer": "A",
+   "explanation": "ATS 2025: for adult inpatients (and outpatients) with nonsevere CAP who reach clinical stability, suggest <5 days of antibiotics, with a minimum of 3 days (conditional, low certainty). This shortens the 2019 minimum of 5 days. Severe CAP still needs ≥5 days. Clinical stability (vitals, oral intake, mentation) guides stopping.",
+   "references": [
+    {
+     "title": "Diagnosis and Management of Community-acquired Pneumonia: An Official ATS Clinical Practice Guideline (2025)",
+     "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770#:~:text=For%20adult%20inpatients%20with%20nonsevere%20CAP%20who%20reach%20clinical%20stability",
+     "supports": "Nonsevere CAP reaching stability: <5 d, minimum 3 d"
+    }
+   ],
+   "source": {
+    "book": "ATS CAP 2025"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified: fragment 'For adult inpatients with nonsevere CAP who reach clinical stability' is verbatim; first occurrence is the Summary of Recommendations, followed by 'we suggest less than 5 days of antibiotics'. source_quote 'suggest less than 5 days of antibiotics (minimum of 3-d duration)' is verbatim. Conditional, low-quality evidence confirmed.",
+     "Partial overlap with bank im-261214-27 (Severe CAP: >=5 d), whose explanation already states the nonsevere <5 d (min 3) rule. Complementary (severe vs nonsevere), so acceptable as a pair."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-62",
+   "system": "Respirology",
+   "topic": "Pleural infection: initial drainage vs surgery",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "54M w/ pleural infection: turbid fluid, pH 7.02, small loculations on US. Started IV Abx. Stable; fit for surgery. Thoracic surgery offers early VATS.",
+   "lead": "Per BTS 2023, most appropriate initial drainage?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Early VATS decortication",
+     "explanation": "Not preferred over chest tube drainage initially."
+    },
+    {
+     "label": "B",
+     "text": "Abx alone; repeat tap in 1 wk",
+     "explanation": "pH ≤7.2 needs drainage."
+    },
+    {
+     "label": "C",
+     "text": "Small-bore (≤14F) chest tube",
+     "explanation": "Correct: chest tube drainage first; early surgery isn't preferred."
+    },
+    {
+     "label": "D",
+     "text": "Indwelling pleural catheter",
+     "explanation": "For malignant effusion, not acute infection."
+    },
+    {
+     "label": "E",
+     "text": "Open thoracotomy",
+     "explanation": "VATS is favoured over thoracotomy when surgery is needed."
+    }
+   ],
+   "answer": "C",
+   "explanation": "BTS 2023: early surgical drainage (VATS or thoracotomy) should not be considered over chest tube (\"medical\") drainage for the initial treatment of pleural infection, as supporting evidence is lacking. Drain plus Abx first; if drainage stops with a residual collection, intrapleural tPA/DNase; refer for surgery (VATS over thoracotomy) if this fails.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for pleural disease (Thorax 2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=should%20not%20be%20considered%20over%20chest%20tube",
+     "supports": "Early surgery not over chest tube drainage for initial Tx"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: BTS 2023 states early surgical drainage (VATS or thoracotomy) should not be considered over chest tube ('medical') drainage for initial treatment; verified on page, under 'Optimal initial drainage strategy for established pleural infection'. pH <=7.2 drainage threshold, small-bore (14F or smaller) drain, tPA+DNase for residual collection and VATS over thoracotomy all verified.",
+     "Explanation says 'even with loculations' - not stated in the BTS statement (its stated basis is lack of supporting evidence). Remove.",
+     "Option C 'image-guided': BTS explicitly says image-guided for thoracentesis; drain recommendation is 'small bore chest tube (14F or smaller)'. Better to word option C by size."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-63",
+   "system": "Respirology",
+   "topic": "CTEPH: definitive Tx",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "58F, 1 y after PE, w/ exertional dyspnea despite apixaban. V/Q: multiple mismatched defects. RHC: mPAP 38 mmHg, PAWP 10, PVR 6 WU. CTPA: organized thrombi in main and lobar arteries. Fit for surgery.",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "IVC filter",
+     "explanation": "Not indicated; doesn't treat CTEPH."
+    },
+    {
+     "label": "B",
+     "text": "Switch apixaban to warfarin",
+     "explanation": "Doesn't treat organized thrombi."
+    },
+    {
+     "label": "C",
+     "text": "Systemic thrombolysis",
+     "explanation": "No role in chronic organized thrombus."
+    },
+    {
+     "label": "D",
+     "text": "Start riociguat; no surgery",
+     "explanation": "For inoperable or persistent/recurrent CTEPH."
+    },
+    {
+     "label": "E",
+     "text": "Refer to CTEPH team for pulmonary endarterectomy",
+     "explanation": "Correct: PEA is the treatment of choice for operable CTEPH."
+    }
+   ],
+   "answer": "E",
+   "explanation": "ESC/ERS 2022: all patients with CTEPH should be reviewed by a multidisciplinary CTEPH team for operability, and pulmonary endarterectomy (PEA) is recommended as the treatment of choice for operable patients; it can be curative. Riociguat and balloon pulmonary angioplasty are for inoperable or residual disease. Lifelong anticoagulation continues.",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=PEA%20is%20recommended%20as%20the%20treatment%20of%20choice",
+     "supports": "PEA is treatment of choice for operable CTEPH; CTEPH team review"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified: 'PEA is recommended as the treatment of choice' verbatim; first occurrence is in the Box 2 recommendations table ('...PEA is recommended as the treatment of choice for patients with CTEPH...'). source_quote verbatim.",
+     "Distinct from bank im-261214-39 (V/Q screening after PE) and im-261214-67 (lifelong anticoagulation); high-yield.",
+     "Nit: options are uneven in length (E longest). Optional shorten E to 'Pulmonary endarterectomy referral'."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-64",
+   "system": "Respirology",
+   "topic": "ABPA: Tx",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "42F w/ asthma and central bronchiectasis. Worse wheeze, brown mucus plugs.\n\nEosinophils 1.2 ×10⁹/L\nTotal IgE 2400 kU/L (was 600)\nAspergillus-specific IgE elevated\nCT: new mucoid impaction",
+   "lead": "Most appropriate Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Inhaled amphotericin",
+     "explanation": "Not standard Tx."
+    },
+    {
+     "label": "B",
+     "text": "Long-term azithromycin",
+     "explanation": "Doesn't treat ABPA."
+    },
+    {
+     "label": "C",
+     "text": "Omalizumab",
+     "explanation": "Not first-line; reserved for steroid-dependent or refractory ABPA."
+    },
+    {
+     "label": "D",
+     "text": "Oral prednisone",
+     "explanation": "Correct: active ABPA is treated with oral corticosteroids."
+    },
+    {
+     "label": "E",
+     "text": "Surgical resection",
+     "explanation": "No role in ABPA."
+    }
+   ],
+   "answer": "D",
+   "explanation": "Active ABPA: treat with oral corticosteroid (BTS: 0.5 mg/kg/day for 2 weeks, then taper), monitoring response with total IgE. Itraconazole is a steroid-sparing option for relapse or difficult weaning; ISHAM 2024 also accepts oral itraconazole alone for acute ABPA and the combination for recurrent exacerbations.",
+   "references": [
+    {
+     "title": "British Thoracic Society guideline for bronchiectasis in adults: summary (BMJ Open Respir Res 2018)",
+     "url": "https://bmjopenrespres.bmj.com/content/5/1/e000348#:~:text=Offer%20oral%20corticosteroid%20to%20patients%20with%20active%20ABPA",
+     "supports": "Active ABPA: oral corticosteroid; itraconazole as steroid-sparing"
+    }
+   ],
+   "source": {
+    "book": "BTS Bronchiectasis 2019"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Verified: 'Offer oral corticosteroid to patients with active ABPA' verbatim, single occurrence, followed by 'An initial dose of 0.5 mg/kg/day for 2 weeks is recommended'; 'Consider itraconazole as a steroid-sparing agent' present. source_quote verbatim. BTS says 'oral corticosteroid', not prednisolone (minor).",
+     "Currency: the 2024 revised ISHAM-ABPA working group guideline (ERJ 2024) recommends EITHER oral prednisolone (0.5 mg/kg/d for 2–4 wk, tapered over 4 mo) OR oral itraconazole monotherapy for acute ABPA, and the combination for recurrent exacerbations. So option C's explanation ('Azoles are steroid-sparing adjuncts, not ... monotherapy') is now inaccurate, and an azole option invites argument. Replace C with an unarguable distractor.",
+     "Weak distractors (inhaled amphotericin, surgery). Last explanation sentence (screen bronchiectasis for ABPA) repeats bank im-261214-24; drop it."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-65",
+   "system": "Respirology",
+   "topic": "Asthma: SABA overuse and death risk",
+   "kind": "guideline",
+   "tags": [
+    "guideline"
+   ],
+   "stem": "23M w/ asthma uses only PRN salbutamol. Feels \"fine\" most days. Never on ICS. Pharmacy is reviewing his dispensing record.",
+   "lead": "Per GINA 2026, annual SABA dispensing linked to increased risk of asthma death?",
+   "options": [
+    {
+     "label": "A",
+     "text": "≥1 canister",
+     "explanation": "Any SABA-only use is suboptimal, but this isn't the death-risk threshold."
+    },
+    {
+     "label": "B",
+     "text": "≥3 canisters",
+     "explanation": "Over-use threshold linked to more exacerbations."
+    },
+    {
+     "label": "C",
+     "text": "≥6 canisters",
+     "explanation": "Not the GINA threshold."
+    },
+    {
+     "label": "D",
+     "text": "≥12 canisters",
+     "explanation": "Correct: associated with increased risk of asthma death."
+    },
+    {
+     "label": "E",
+     "text": "≥24 canisters",
+     "explanation": "Risk rises well before this."
+    }
+   ],
+   "answer": "D",
+   "explanation": "GINA 2026: SABA overuse (≥3 × 200-dose canisters/year) increases exacerbation risk, and dispensing of ≥12 canisters a year is associated with asthma death. SABA-only treatment is not recommended. Start ICS-containing treatment, preferably as-needed or maintenance ICS-formoterol, and review technique and adherence.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=15",
+     "supports": "Dispensing ≥12 SABA canisters/y associated with asthma death (printed p. 15)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Page wrong: in the GINA 2026 Summary Guide the page markers are headers (TOC 'Managing asthma: general principles ... 15' matches text after marker 15). 'Dispensing of >=12 SABA canisters (possibly less) in a year is associated with increased risk of death' is on printed p. 15, not 16. Use #page=15. source_quote is verbatim.",
+     ">=3 x 200-dose canisters/year confirmed (Table 2, p. 12; also p. 15).",
+     "Format: lead 'Why is his SABA use concerning?' with heterogeneous options; A, B, C are implausible and E ('It's safe') is a giveaway. Teaching point that SABA-only treatment raises death risk is already in bank im-261214-36 explanation, so focus this item on the dispensing thresholds with homogeneous numeric options."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-66",
+   "system": "Respirology",
+   "topic": "Asthma: Sx w/ exercise on MART",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "20F w/ well-controlled asthma on low-dose budesonide-formoterol MART. Gets chest tightness 10 min into soccer practice. Otherwise no Sx; normal FEV1.",
+   "lead": "Most appropriate advice?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Avoid sports",
+     "explanation": "Exercise should be encouraged, not avoided."
+    },
+    {
+     "label": "B",
+     "text": "Add montelukast daily",
+     "explanation": "Adds adverse effects; not needed."
+    },
+    {
+     "label": "C",
+     "text": "Add salbutamol before exercise",
+     "explanation": "A separate SABA isn't needed on MART."
+    },
+    {
+     "label": "D",
+     "text": "Take budesonide-formoterol before exercise",
+     "explanation": "Correct: the ICS-formoterol reliever can be used before exercise."
+    },
+    {
+     "label": "E",
+     "text": "Step up to medium-dose MART",
+     "explanation": "Asthma is otherwise controlled."
+    }
+   ],
+   "answer": "D",
+   "explanation": "GINA 2026: patients with asthma should not avoid exercise. For exercise-induced symptoms, the as-needed ICS-formoterol reliever can be taken before exercise at any treatment step, so patients on MART or AIR don't need a separate SABA. If exercise symptoms reflect poor overall control, review and step up.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=26",
+     "supports": "Reliever (ICS-formoterol) can be taken before exercise (printed p. 26)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "source_quote 'can be taken before exercise' is NOT verbatim. Printed p. 26 reads 'At any step, patients can also take their reliever before exercise, if needed.' Page 26 is correct for that sentence. p. 24 also says 'Patients can also use low-dose ICS-formoterol before exercise'. 'should not be avoided' (exercise) is on p. 19.",
+     "No exercise-asthma item in bank; teaching point new and practical."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-67",
+   "system": "Respirology",
+   "topic": "COPD 'exacerbation' not improving",
+   "kind": "differential",
+   "tags": [
+    "differential"
+   ],
+   "stem": "72M w/ COPD admitted ×3 d for presumed exacerbation; no better on bronchodilators, prednisone, Abx. No change in sputum. Left calf swelling, pleuritic pain.\n\nHR 112, SpO2 88% on 2 L\nCXR: hyperinflation, no consolidation",
+   "lead": "Most appropriate next test?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CT pulmonary angiogram",
+     "explanation": "Correct: PE is a key COPD exacerbation mimic."
+    },
+    {
+     "label": "B",
+     "text": "Repeat CXR in 48 h",
+     "explanation": "Delays Dx of a treatable mimic."
+    },
+    {
+     "label": "C",
+     "text": "Spirometry",
+     "explanation": "Not useful acutely."
+    },
+    {
+     "label": "D",
+     "text": "Procalcitonin",
+     "explanation": "Doesn't address the suspected Dx."
+    },
+    {
+     "label": "E",
+     "text": "Sputum culture",
+     "explanation": "Unlikely to explain this picture."
+    }
+   ],
+   "answer": "A",
+   "explanation": "GOLD 2027: when assessing a COPD exacerbation, consider conditions that mimic or aggravate it: pneumonia, pulmonary embolism, acute HF, pneumothorax, MI and arrhythmia. Calf swelling, pleuritic pain, tachycardia and hypoxemia without sputum change or response to Tx suggest PE; CTPA is the test.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=113",
+     "supports": "Differentials: pneumonia, PE, acute HF, pneumothorax (printed p. 102, key points)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Verified: printed p. 102 Key Points box: 'These include pneumonia, pulmonary embolism, acute heart failure, and pneumothorax.' #page=113 = 102+11 correct; source_quote verbatim. MI and arrhythmias are on p. 107 ('Conditions to be considered') — fine for the explanation.",
+     "Easy (calf swelling and pleuritic pain point straight to PE) but a key PGY1-level mimic; no bank duplicate."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-68",
+   "system": "Respirology",
+   "topic": "CAP: procalcitonin",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "61M p/w 2d of fever, productive cough, crackles. CXR: new RML consolidation. Procalcitonin 0.08 µg/L (low). Nonsevere.",
+   "lead": "Best management of antibiotics?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Start Abx only if procalcitonin >0.5",
+     "explanation": "Not a valid threshold for initiating Tx."
+    },
+    {
+     "label": "B",
+     "text": "Withhold Abx; viral swab first",
+     "explanation": "Abx are started while awaiting viral testing."
+    },
+    {
+     "label": "C",
+     "text": "Start empiric Abx regardless of procalcitonin",
+     "explanation": "Correct: procalcitonin shouldn't decide initial Abx in CAP."
+    },
+    {
+     "label": "D",
+     "text": "Repeat procalcitonin in 12 h before Abx",
+     "explanation": "Delays indicated treatment."
+    },
+    {
+     "label": "E",
+     "text": "Withhold Abx; procalcitonin is low",
+     "explanation": "Low procalcitonin doesn't exclude bacterial CAP."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ATS/IDSA 2019: start empiric antibiotics in clinically suspected, radiographically confirmed CAP regardless of initial serum procalcitonin. Procalcitonin's sensitivity for bacterial infection is too low to withhold treatment. It may help guide stopping antibiotics.",
+   "references": [
+    {
+     "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia: Official ATS/IDSA Clinical Practice Guideline (2019)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=regardless%20of%20initial%20serum%20procalcitonin",
+     "supports": "Procalcitonin not to determine need for initial antibiotics"
+    }
+   ],
+   "source": {
+    "book": "ATS/IDSA CAP 2019"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Fragment 'Not recommended to determine need for initial antibacterial therapy' is verbatim and occurs once, but in Table 2 (differences 2019 vs 2007 guideline, 'Use of procalcitonin' row), not the recommendation. The actual recommendation contains 'regardless of initial serum procalcitonin' (single occurrence, Question 5 recommendation). Prefer that fragment.",
+     "Explanation's last sentence ('Viral co-detection doesn't change this in inpatients') is off-topic and the stem doesn't state the setting; ATS 2025 allows withholding Abx in low-risk outpatients with a positive viral test, so the sentence can mislead. Delete.",
+     "Overlap: procalcitonin already appears as a distractor with this exact teaching in bank im-261214-34, -16, -63 and -04. Acceptable as a dedicated item but low novelty; drop if the bank needs diversity."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-69",
+   "system": "Respirology",
+   "topic": "COPD exacerbation: Abx choice",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "68F w/ COPD p/w 4d of more dyspnea, increased volume of purulent sputum. No pneumonia on CXR. Outpatient management. No Pseudomonas risk factors. No allergies.",
+   "lead": "Most appropriate empiric Abx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Ciprofloxacin",
+     "explanation": "Quinolones only in selected patients (e.g. Pseudomonas risk)."
+    },
+    {
+     "label": "B",
+     "text": "TMP-SMX",
+     "explanation": "Not a GOLD first-line choice."
+    },
+    {
+     "label": "C",
+     "text": "Vancomycin",
+     "explanation": "No MRSA indication."
+    },
+    {
+     "label": "D",
+     "text": "Amoxicillin-clavulanate",
+     "explanation": "Correct: aminopenicillin/clavulanate, a macrolide or a tetracycline."
+    },
+    {
+     "label": "E",
+     "text": "Piperacillin-tazobactam",
+     "explanation": "IV, broad; not for outpatient exacerbations."
+    }
+   ],
+   "answer": "D",
+   "explanation": "GOLD 2027: when a COPD exacerbation needs antibiotics, initial empiric treatment is usually an aminopenicillin with clavulanic acid, a macrolide or a tetracycline, chosen by local resistance patterns. Quinolones are for selected patients only (e.g. Pseudomonas risk). Broad IV agents are not needed for outpatients.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=126",
+     "supports": "Empiric Abx: aminopenicillin/clavulanate, macrolide or tetracycline (printed p. 115)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: GOLD 2027 printed p.115 (PDF index 126; page marker 115 precedes text, header convention) verified: 'Usually, initial empirical treatment is an aminopenicillin with clavulanic acid, a macrolide, a tetracycline or, in selected patients, a quinolone', guided by local bacterial resistance patterns. #page=126 correct. source_quote verbatim.",
+     "Explanation's antibiotic indication ('purulent sputum plus another cardinal symptom') is outdated wording: GOLD 2027 gives antibiotics with at least two of increased dyspnea, fever, sputum volume or sputum purulence (or prior positive sputum culture / mechanical ventilation).",
+     "'Give ≤5 days to outpatients' (GOLD p.116, verified) repeats bank im-261214-77 teaching point and indication repeats im-261214-76; trim. Choice-of-agent teaching point itself is not in the bank (bank im-261214-76/77 cover when and how long)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-70",
+   "system": "Respirology",
+   "topic": "IPF: follow-up interval",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "71M w/ newly diagnosed IPF (MDD consensus), starting nintedanib. FVC 72%, DLCO 55% predicted. Stable on room air.",
+   "lead": "How often should he be evaluated for progression?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Every 3–6 mo",
+     "explanation": "Correct: guideline-suggested monitoring interval."
+    },
+    {
+     "label": "B",
+     "text": "Every 2 wk",
+     "explanation": "Too frequent unless clinically unstable."
+    },
+    {
+     "label": "C",
+     "text": "Annually",
+     "explanation": "Too infrequent; progression would be missed."
+    },
+    {
+     "label": "D",
+     "text": "Every 2 y",
+     "explanation": "Far too infrequent."
+    },
+    {
+     "label": "E",
+     "text": "Only if Sx worsen",
+     "explanation": "Silent physiological decline is common."
+    }
+   ],
+   "answer": "A",
+   "explanation": "ATS/ERS/JRS/ALAT 2022: patients with IPF should be evaluated every 3–6 months, or sooner if needed, for disease progression: symptoms, PFTs (FVC, DLCO), oxygenation, and imaging as indicated. Physiological decline is often silent, so waiting for symptoms or yearly review risks missing progression.",
+   "references": [
+    {
+     "title": "Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis in Adults: ATS/ERS/JRS/ALAT Guideline (2022)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=Patients%20should%20be%20evaluated%20every%203%E2%80%936%20months",
+     "supports": "Figure 11: evaluate every 3–6 months for progression"
+    }
+   ],
+   "source": {
+    "book": "ATS/ERS/JRS/ALAT IPF/PPF 2022"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: Figure 11 legend (Management Approach, IPF) reads 'Patients should be evaluated every 3–6 months or more often for disease progression' - verified, rendered as page text, en dash matches %E2%80%93, only occurrence on page. It is a figure-legend suggestion, not a graded recommendation; 'guideline-suggested' is fair. PPF criteria (FVC >=5% / DLCO >=10% within 1 y) verified. No newer ATS/ERS/JRS/ALAT update found that changes this.",
+     "Highlight link verified. source_quote verbatim.",
+     "Level/yield: monitoring interval is modestly low-yield recall, but acceptable."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-71",
+   "system": "Respirology",
+   "topic": "Pulmonary sarcoidosis refractory to MTX",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "49F w/ pulmonary sarcoidosis on prednisone 10 mg and methotrexate 15 mg weekly ×6 mo. Worsening dyspnea; FVC down 12% (now 58% predicted). CT: active perilymphatic nodularity, no infection.",
+   "lead": "Per ERS 2021, most appropriate addition?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Increase prednisone to 60 mg long-term",
+     "explanation": "High-dose long-term steroids cause major toxicity."
+    },
+    {
+     "label": "B",
+     "text": "Infliximab",
+     "explanation": "Correct: suggested for continued disease despite steroids and other immunosuppressants."
+    },
+    {
+     "label": "C",
+     "text": "Nintedanib",
+     "explanation": "For progressive fibrosis, not active granulomatous disease."
+    },
+    {
+     "label": "D",
+     "text": "Azithromycin",
+     "explanation": "No role in sarcoidosis."
+    },
+    {
+     "label": "E",
+     "text": "Hydroxychloroquine",
+     "explanation": "Not recommended for pulmonary disease by ERS 2021."
+    }
+   ],
+   "answer": "B",
+   "explanation": "ERS 2021 suggests adding infliximab for symptomatic pulmonary sarcoidosis at higher risk of mortality or permanent disability with continued disease despite glucocorticoids and/or other immunosuppressants (e.g. methotrexate) (conditional). First line is glucocorticoids, then methotrexate as steroid-sparing therapy. Screen for latent TB before anti-TNF therapy.",
+   "references": [
+    {
+     "title": "ERS clinical practice guidelines on treatment of sarcoidosis (Eur Respir J 2021)",
+     "url": "https://publications.ersnet.org/content/erj/early/2021/06/10/1399300304079-2020#:~:text=we%20suggest%20the%20addition%20of%20infliximab",
+     "supports": "Infliximab for continued pulmonary disease despite steroids/immunosuppressants"
+    }
+   ],
+   "source": {
+    "book": "ERS Sarcoidosis Treatment 2021"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Verified: 'we suggest the addition of infliximab' appears 3 times; first occurrence is Table 1, PICO 2 (pulmonary) — correct target. source_quote verbatim.",
+     "Accuracy: the ERS recommendation is limited to symptomatic pulmonary sarcoidosis 'believed at higher risk of future mortality or permanent disability' with continued disease after glucocorticoids and/or other immunosuppressives. Stem and explanation omit the risk qualifier. ERS gives no formal hydroxychloroquine recommendation, so option E explanation should not cite indications as guideline.",
+     "Overlap with bank im-261214-42 (MTX), whose explanation says infliximab is reserved for persistent disease despite GC and MTX; acceptable as the next-step pair."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-72",
+   "system": "Respirology",
+   "topic": "PAH: iron deficiency",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "39F w/ idiopathic PAH on ambrisentan plus tadalafil. Fatigue.\n\nHb 112 g/L\nFerritin 18 µg/L\nTransferrin saturation 12%",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Ignore; mild anemia is expected in PAH",
+     "explanation": "Iron deficiency worsens exercise capacity."
+    },
+    {
+     "label": "B",
+     "text": "Give IV iron",
+     "explanation": "Correct: correct iron status in PAH w/ iron-deficiency anemia."
+    },
+    {
+     "label": "C",
+     "text": "Transfuse to Hb >130 g/L",
+     "explanation": "Not indicated."
+    },
+    {
+     "label": "D",
+     "text": "Start erythropoietin",
+     "explanation": "Not first-line; iron is deficient."
+    },
+    {
+     "label": "E",
+     "text": "Stop tadalafil",
+     "explanation": "Not the cause; stopping worsens PAH."
+    }
+   ],
+   "answer": "B",
+   "explanation": "ESC/ERS 2022 recommends correcting iron status in PAH patients with iron deficiency anemia, and suggests considering it in iron deficiency without anemia; iron deficiency is common and linked to worse exercise capacity and outcomes. IV iron may be preferred as oral absorption can be poor. Also look for a cause (e.g. GI loss; ERAs lower Hb).",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=correction%20of%20iron%20status%20is%20recommended%20in%20patients%20with%20PAH",
+     "supports": "Correct iron status in PAH with iron deficiency"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Verified: 'correction of iron status is recommended in patients with PAH' verbatim; first occurrence in Box 2 ('In the presence of iron-deficiency anaemia, correction of iron status is recommended in patients with PAH'). source_quote verbatim.",
+     "Cueing: keyed option B is much longer than the others ('...and seek a cause'). Shorten.",
+     "Niche but reasonable for RC; no bank duplicate."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-73",
+   "system": "Respirology",
+   "topic": "Asthma worsening: medication review",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "66F w/ asthma, well controlled for years on low-dose ICS-formoterol. Over 3 wk, more wheeze and night waking. Technique and adherence good. Ophthalmology started new eye drops for glaucoma 1 mo ago.",
+   "lead": "Most likely precipitant?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Topical latanoprost",
+     "explanation": "Prostaglandin analogs rarely affect asthma."
+    },
+    {
+     "label": "B",
+     "text": "Age-related decline",
+     "explanation": "Doesn't explain abrupt worsening."
+    },
+    {
+     "label": "C",
+     "text": "Formoterol tolerance",
+     "explanation": "Unlikely with regular ICS."
+    },
+    {
+     "label": "D",
+     "text": "Topical timolol",
+     "explanation": "Correct: β-blockers, even topical, can trigger asthma."
+    },
+    {
+     "label": "E",
+     "text": "Undiagnosed GERD",
+     "explanation": "No reflux Sx; doesn't explain timing."
+    }
+   ],
+   "answer": "D",
+   "explanation": "GINA 2026: medicines such as β-blockers can cause asthma symptoms or exacerbations; review medications whenever control worsens. Nonselective topical β-blockers (timolol eye drops) are absorbed systemically and can provoke bronchospasm. Ask ophthalmology for an alternative (e.g. prostaglandin analog), then reassess control before stepping up.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=14",
+     "supports": "Check medications such as β-blockers when asthma is poorly controlled (printed p. 14)"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "source_quote 'beta-blockers' is only a placeholder. Printed p. 14 (Figure 2, uncontrolled asthma despite ICS-containing treatment) reads verbatim 'Check for risk factors such as smoking, beta-blockers, NSAIDs'. #page=14 correct. (p. 6 also: 'Some medicines (for example, beta-blockers) can cause asthma' in the diagnosis section.)",
+     "Cueing: option D says '(β-blocker)' and is longest; the parenthesis gives the answer away. Formoterol tolerance and 'ICS tachyphylaxis' are weak distractors.",
+     "Explanation 'medicines such as β-blockers can cause asthma symptoms or exacerbations' fine; no bank duplicate."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-74",
+   "system": "Respirology",
+   "topic": "COPD exacerbation: high-flow nasal O2",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "74F w/ COPD exacerbation. On 6 L nasal prongs then 40% Venturi mask; still SpO2 85%. Alert, cooperative.\n\nABG: pH 7.40, PaCO2 44 mmHg, PaO2 52 mmHg\nCXR: no pneumothorax",
+   "lead": "Most appropriate next step in respiratory support?",
+   "options": [
+    {
+     "label": "A",
+     "text": "IV aminophylline",
+     "explanation": "Not recommended; doesn't treat hypoxemia."
+    },
+    {
+     "label": "B",
+     "text": "High-flow nasal cannula O2",
+     "explanation": "Correct: for hypoxemia not responding to conventional O2."
+    },
+    {
+     "label": "C",
+     "text": "Accept SpO2 85%",
+     "explanation": "Below target; needs better oxygenation."
+    },
+    {
+     "label": "D",
+     "text": "100% non-rebreather indefinitely",
+     "explanation": "Uncontrolled FiO2; less comfortable."
+    },
+    {
+     "label": "E",
+     "text": "Immediate intubation",
+     "explanation": "Not needed: alert, no acidosis, not exhausted."
+    }
+   ],
+   "answer": "B",
+   "explanation": "GOLD 2027: high-flow nasal therapy can be used in exacerbation patients with hypoxemia who don't respond to conventional O2, and in some hypercapnic patients or those intolerant of NIV; in hospitalized hypoxemic patients it reduced treatment failure vs conventional O2. NIV remains first-line for acute hypercapnic acidosis. Titrate O2 with repeated ABGs.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report (Global Strategy for Prevention, Diagnosis and Management of COPD)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=127",
+     "supports": "HFNT for hypoxemia not responding to conventional oxygen (printed p. 116)"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "source_quote 'HFNT' is a placeholder. Printed p. 116 (index 127 correct) reads 'However, in patients with COPD who remain hypoxemic despite the use of conventional oxygen therapy' (HFNT section starts on p. 116; 'less treatment failure that required switching to NIV, or intubation' is on p. 117).",
+     "Unsupported detail: 'Target SpO2 88–92%' was not found in the GOLD 2027 exacerbation text (p. 113 says only 'controlled oxygen therapy'). Delete or source elsewhere.",
+     "Partial overlap with bank im-261214-79 (NIV over HFNT in hypercapnia); this item covers the normocapnic hypoxemic case, so complementary."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-75",
+   "system": "Respirology",
+   "topic": "COPD triple therapy: inhaler choice",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "69M w/ COPD (FEV1 45%), CAT 18. On LAMA/LABA; 2 exacerbations needing prednisone in past y. Eosinophils 0.3 ×10⁹/L. Plan: escalate to triple therapy.",
+   "lead": "Per CTS 2023, preferred way to deliver triple therapy?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Single-inhaler LAMA/LABA/ICS",
+     "explanation": "Correct: favoured over multiple inhalers."
+    },
+    {
+     "label": "B",
+     "text": "ICS/LABA plus PRN ipratropium",
+     "explanation": "Not triple maintenance therapy."
+    },
+    {
+     "label": "C",
+     "text": "LAMA/LABA plus oral prednisone",
+     "explanation": "Maintenance oral steroids aren't recommended."
+    },
+    {
+     "label": "D",
+     "text": "Separate LAMA and ICS/LABA inhalers",
+     "explanation": "Acceptable but more devices and technique errors."
+    },
+    {
+     "label": "E",
+     "text": "Nebulized LAMA/LABA plus ICS MDI",
+     "explanation": "Not preferred; more burden."
+    }
+   ],
+   "answer": "A",
+   "explanation": "CTS 2023: when LAMA/LABA/ICS triple therapy is indicated, a single inhaler is favored over multiple inhalers, given potential added benefit, better adherence and fewer handling errors. Device choice is shared with the patient (technique, preference, cost); recheck technique at each visit.",
+   "references": [
+    {
+     "title": "2023 Canadian Thoracic Society Guideline on Pharmacotherapy in Patients With Stable COPD",
+     "url": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=13",
+     "supports": "Single-inhaler triple therapy favoured over multiple inhalers (p. 13)"
+    }
+   ],
+   "source": {
+    "book": "CTS COPD Pharmacotherapy 2023"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy: CTS 2023 printed p.13 (PDF index 13, #page=13 correct): single-inhaler triple therapy (SITT) 'is favored over multiple inhalers' citing potential increased benefits, increased adherence and reduced chance of errors - verified; source_quote verbatim.",
+     "Explanation's 'consider dexterity and inspiratory flow' is not in CTS 2023 (it says device choice is shared decision considering technique, preference, cost - p.15). Reword.",
+     "Cueing: 'Arthritic hands; struggles w/ multiple devices' gives the answer away; CTS favours SITT regardless. Remove or neutralize."
+    ]
+   }
   }
  ],
- "version": "2026-12-15 06:59",
+ "version": "2026-12-15 07:17",
  "generator": {
   "type": "de-novo-rcpsc-im",
   "runs": [
@@ -8883,6 +9750,13 @@
    },
    {
     "at": "2026-12-15 06:59",
+    "questions": 15,
+    "systems": {
+     "Respirology": 15
+    }
+   },
+   {
+    "at": "2026-12-15 07:17",
     "questions": 15,
     "systems": {
      "Respirology": 15
