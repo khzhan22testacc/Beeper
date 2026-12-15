@@ -66,6 +66,57 @@ Last updated: December 2026
   - Full text (ERJ): https://publications.ersnet.org/content/erj/66/6/2501126
   - Newer than BTS 2019. Recommends NTM testing for all patients and individualized risk assessment.
 
+### Sarcoidosis
+
+- **2020 ATS Guideline: Diagnosis and Detection of Sarcoidosis** (American Thoracic Society)
+  - Full text (PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC7159433/
+  - Covers lymph node sampling and screening for extrapulmonary disease (calcium, renal, liver, cardiac, eye, PH).
+
+- **2021 ERS Clinical Practice Guidelines on Treatment of Sarcoidosis** (European Respiratory Society)
+  - Full text (ERJ): https://publications.ersnet.org/content/erj/58/6/2004079
+  - Covers who to treat, glucocorticoids, and steroid-sparing options for pulmonary, cardiac, neuro and skin disease.
+
+### Smoking cessation
+
+- **2020 ATS Guideline: Initiating Pharmacologic Treatment in Tobacco-Dependent Adults** (American Thoracic Society)
+  - Full text PDF: https://vapingecho.iu.edu/resources/downloads/2020_ATS%20Tobacco%20Treatment%20Guideline_rccm.pdf
+  - Varenicline over patch or bupropion; start it even if the patient isn't ready to quit; extended duration over 12 weeks.
+
+### Chronic cough
+
+- **2020 ERS Guidelines on the Diagnosis and Treatment of Chronic Cough in Adults and Children** (European Respiratory Society)
+  - Full text (ERJ): https://publications.ersnet.org/content/erj/55/1/1901136
+  - Free copy (PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC6942543/
+  - Frames chronic cough in adults as cough hypersensitivity.
+
+### Lung nodules
+
+- **Fleischner Society 2017 Guidelines for Management of Incidental Pulmonary Nodules Detected on CT**
+  - PubMed: https://pubmed.ncbi.nlm.nih.gov/28240562/
+  - For incidental nodules outside formal lung cancer screening.
+
+### Sleep apnea
+
+- **2011 CTS Guideline Update: Diagnosis and Treatment of Sleep Disordered Breathing** (Canadian Thoracic Society)
+  - Full text (PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/
+
+- **2019 AASM Guideline: Treatment of Adult OSA with Positive Airway Pressure** (American Academy of Sleep Medicine)
+  - Full text (PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC6374094/
+  - One-page summary: https://aasm.org/wp-content/uploads/2019/02/TreatmentOSAwithPAP-Guideline-at-a-Glance.pdf
+
+- **2014 CTS/CSS Position Paper: Obstructive Sleep Apnea and Driving**
+  - Full text (PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/
+
+### PFTs and preop assessment
+
+- **2022 ERS/ATS Technical Standard on Interpretive Strategies for Routine Lung Function Tests**
+  - ERJ: https://publications.ersnet.org/content/erj/60/1/2101499.abstract
+  - Uses LLN/z-scores rather than fixed cutoffs.
+
+- **2013 ACCP Guideline: Physiologic Evaluation of the Patient with Lung Cancer Being Considered for Resectional Surgery** (CHEST, Lung Cancer Guidelines 3rd ed.)
+  - Full text PDF: https://www.uthsc.edu/internal/residency/documents/consult-curriculum/lung-resectionaccp-20132013.pdf
+  - ppoFEV1 and ppoDLCO both >60%: no further testing needed.
+
 ---
 
 ## Template for new entries
