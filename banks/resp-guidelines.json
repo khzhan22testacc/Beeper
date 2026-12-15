@@ -7080,9 +7080,884 @@
      "The PMC6374094 URL form was blocked by WebFetch provenance; the article opened at https://pmc.ncbi.nlm.nih.gov/articles/6374094 (search result). Fragment should still work on PMC6374094 since same page, but consider switching URL to the search-result form if the app's link check fails."
     ]
    }
+  },
+  {
+   "id": "im-261215-31",
+   "system": "Respirology",
+   "topic": "Thoracentesis: image guidance",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "74M admitted w/ new moderate left pleural effusion on CXR. Diagnostic thoracentesis planned on the ward. INR 1.1, Plt 220.",
+   "lead": "Per BTS 2023, how should the thoracentesis be done?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Landmark-guided after percussion",
+     "explanation": "Higher risk of pneumothorax and organ puncture."
+    },
+    {
+     "label": "B",
+     "text": "CT-guided only",
+     "explanation": "Unnecessary for a free-flowing effusion; US is quicker and bedside."
+    },
+    {
+     "label": "C",
+     "text": "Landmark-guided after a lateral CXR",
+     "explanation": "CXR can't mark a safe site in real time."
+    },
+    {
+     "label": "D",
+     "text": "Only after FFP to lower INR",
+     "explanation": "INR is normal; correction isn't needed."
+    },
+    {
+     "label": "E",
+     "text": "Ultrasound-guided",
+     "explanation": "Correct: image guidance should always be used to reduce complications."
+    }
+   ],
+   "answer": "E",
+   "explanation": "BTS 2023: image-guided thoracentesis should always be used to reduce the risk of complications (pneumothorax, organ puncture, failed tap). Bedside thoracic ultrasound identifies the safest site and depth, and detects septations or a small effusion not worth tapping. Blind pleural biopsy is also not recommended.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for pleural disease (Thorax 2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=Image%2Dguided%20thoracentesis%20should%20always%20be%20used",
+     "supports": "Image-guided thoracentesis should always be used"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: 'Image-guided thoracentesis should always be used to reduce the risk of complications. (Strong – by consensus)'. Current (BTS 2023).",
+     "Highlight link OK: fragment verbatim, single occurrence on the page. source_quote verbatim.",
+     "Minor: last sentence of explanation (blind pleural biopsy) is off-topic; 'detects septations or a small effusion not worth tapping' is general knowledge, not on the summary page. Answer is easy (only one bedside image-guided option) but the point is high-yield."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-32",
+   "system": "Respirology",
+   "topic": "Parapneumonic effusion: low glucose",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "58M w/ CAP and enlarging right effusion. US-guided tap: cloudy, non-purulent fluid. Blood gas analyzer unavailable for pH.\n\nPleural glucose 2.1 mmol/L\nPleural LDH 1450 U/L\nGram stain negative",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Immediate VATS decortication",
+     "explanation": "Not first-line; tube drainage comes first."
+    },
+    {
+     "label": "B",
+     "text": "Wait for Gram stain to turn positive",
+     "explanation": "A negative Gram stain doesn't exclude pleural infection."
+    },
+    {
+     "label": "C",
+     "text": "Intrapleural tPA/DNase now",
+     "explanation": "Used if a residual collection persists after drainage."
+    },
+    {
+     "label": "D",
+     "text": "Continue Abx; repeat tap in 48 h",
+     "explanation": "High-risk fluid needs drainage now."
+    },
+    {
+     "label": "E",
+     "text": "Insert a small-bore chest drain",
+     "explanation": "Correct: pleural glucose <3.3 mmol/L indicates high risk of complicated effusion."
+    }
+   ],
+   "answer": "E",
+   "explanation": "BTS 2023: pH is the preferred test, but if immediate pleural fluid pH isn't available, a pleural glucose <3.3 mmol/L indicates a high probability of complicated parapneumonic effusion/pleural infection, which needs chest drain insertion. Frank pus also mandates drainage. Gram stain and culture are often negative in pleural infection.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for pleural disease (Thorax 2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=In%20the%20absence%20of%20readily%20available",
+     "supports": "If pH unavailable, glucose <3.3 mmol/L guides drainage"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: BTS 2023 says glucose <3.3 mmol/L 'may be used as an indicator of high probability of CPPE/pleural infection' when immediate pH isn't available; drainage follows. Current.",
+     "Highlight link OK: 'In the absence of readily available' is verbatim and occurs once.",
+     "source_quote NOT verbatim: page reads 'In the absence of readily available immediate pleural fluid pH measurement, an initial pleural fluid glucose <3.3 mmol/L may be used...' (draft omits 'immediate pleural fluid', adds parentheses around the threshold)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-33",
+   "system": "Respirology",
+   "topic": "Pleural fluid ADA in low TB prevalence",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "45F, born in Canada, no TB risk factors, w/ 2 mo of right pleuritic pain. US-guided tap: lymphocytic exudate, cytology negative.\n\nPleural ADA 10 U/L",
+   "lead": "Best interpretation of the ADA result?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Makes TB pleuritis unlikely",
+     "explanation": "Correct: in low-prevalence settings ADA works as an exclusion test."
+    },
+    {
+     "label": "B",
+     "text": "Unreliable in lymphocytic effusions",
+     "explanation": "ADA is most useful in lymphocytic exudates."
+    },
+    {
+     "label": "C",
+     "text": "Start empiric TB Tx",
+     "explanation": "Not supported by a low ADA and low pretest probability."
+    },
+    {
+     "label": "D",
+     "text": "Suggests malignancy",
+     "explanation": "ADA doesn't diagnose malignancy."
+    },
+    {
+     "label": "E",
+     "text": "Confirms TB pleuritis",
+     "explanation": "A low ADA argues against TB."
+    }
+   ],
+   "answer": "A",
+   "explanation": "BTS 2023: in low TB-prevalence populations, pleural fluid ADA can be considered as an exclusion test for TB pleuritis; in high-prevalence populations, a raised ADA and/or interferon-γ can support the diagnosis. Tissue for culture remains preferred when TB is suspected. Here, an undiagnosed lymphocytic exudate needs further workup (e.g. pleural biopsy for malignancy).",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for pleural disease (Thorax 2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=In%20low%20prevalence%20populations%2C%20pleural%20fluid",
+     "supports": "ADA as an exclusion test in low TB-prevalence populations"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK in substance: 'In low prevalence populations, pleural fluid adenosine deaminase (ADA) can be considered as an exclusion test for tuberculous pleural effusion. (Conditional)'. High-prevalence rec (ADA and/or interferon gamma) and 'Tissue sampling for culture and sensitivity should be the preferred option' also verified.",
+     "Highlight link OK: 'In low prevalence populations, pleural fluid' verbatim, one occurrence.",
+     "source_quote NOT verbatim: page says 'pleural fluid adenosine deaminase (ADA) can be considered as an exclusion test', not 'pleural fluid ADA can be used as an exclusion test'. Explanation repeats 'can be used'."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-34",
+   "system": "Respirology",
+   "topic": "Pleural infection: drain size",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "62F w/ pleural infection: pleural pH 7.05. Decision to insert a chest drain. No pneumothorax. Hemodynamically stable.",
+   "lead": "Per BTS 2023, most appropriate initial drain?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Indwelling pleural catheter",
+     "explanation": "Used for malignant effusion, not acute infection."
+    },
+    {
+     "label": "B",
+     "text": "12F Seldinger chest tube",
+     "explanation": "Correct: initial drainage w/ a small-bore tube (≤14F)."
+    },
+    {
+     "label": "C",
+     "text": "28F surgical tube",
+     "explanation": "Large-bore tubes aren't needed initially; more painful."
+    },
+    {
+     "label": "D",
+     "text": "Repeated therapeutic aspiration only",
+     "explanation": "pH ≤7.2 needs a drain."
+    },
+    {
+     "label": "E",
+     "text": "32F surgical tube",
+     "explanation": "No added benefit for initial drainage of infection."
+    }
+   ],
+   "answer": "B",
+   "explanation": "BTS 2023: for pleural infection, initial drainage should use a small-bore chest tube (14F or smaller), inserted under image guidance. Small-bore drains are as effective as large-bore tubes, less painful, and allow regular flushing and intrapleural tPA/DNase if needed. Pleural pH ≤7.2 indicates a need for drainage.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for pleural disease (Thorax 2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=small%20bore%20chest%20tube%20%2814F%20or%20smaller%29",
+     "supports": "Initial drainage with a small-bore chest tube (≤14F)"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: 'Initial drainage of pleural infection should be undertaken using a small bore chest tube (14F or smaller). (Conditional – by consensus)'. Current.",
+     "Highlight link OK: fragment verbatim, one occurrence. source_quote verbatim.",
+     "Minor: 'inserted under image guidance' and 'less painful' are not on the summary page (plausible from full guideline); fine."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-35",
+   "system": "Respirology",
+   "topic": "Pleural cytology volume",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "68F, ex-smoker, w/ weight loss and a new unilateral exudative effusion. Malignancy suspected. US-guided diagnostic tap planned.",
+   "lead": "Per BTS 2023, how much fluid to send for cytology?",
+   "options": [
+    {
+     "label": "A",
+     "text": "10 mL",
+     "explanation": "Below the recommended minimum of 25 mL."
+    },
+    {
+     "label": "B",
+     "text": "At least 1 L",
+     "explanation": "Unnecessary for cytology; raises complication risk."
+    },
+    {
+     "label": "C",
+     "text": "5 mL",
+     "explanation": "Too little; sensitivity falls with small volumes."
+    },
+    {
+     "label": "D",
+     "text": "At least 500 mL",
+     "explanation": "Large volumes don't add sensitivity."
+    },
+    {
+     "label": "E",
+     "text": "25–50 mL",
+     "explanation": "Correct: smaller volumes reduce diagnostic sensitivity."
+    }
+   ],
+   "answer": "E",
+   "explanation": "BTS 2023: submit 25–50 mL of pleural fluid for cytology in suspected malignant effusion, processed by direct smear and cell block. Smaller volumes reduce sensitivity; larger volumes don't add much. Cytology is the first test, but a negative result should prompt further investigation (e.g. pleural biopsy), since sensitivity varies by tumour type.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for pleural disease (Thorax 2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=of%20pleural%20fluid%20should%20be%20submitted%20for%20cytological%20analysis",
+     "supports": "25–50 mL of pleural fluid for cytology"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: '25–50 mL of pleural fluid should be submitted for cytological analysis in patients with suspected malignant pleural effusion (MPE)'; 'processed by direct smear and cell block preparation' also on page. Current.",
+     "Highlight link OK: 'of pleural fluid should be submitted for cytological analysis' occurs once (the other sentence 'At least 25 mL, and where possible 50 mL, of pleural fluid should be sent...' uses 'sent', so no earlier match). source_quote verbatim.",
+     "Level: a numeric fact rather than a decision, but commonly examined; acceptable. No duplicate with im-261214-30 (negative cytology next step)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-36",
+   "system": "Respirology",
+   "topic": "Bronchiectasis: airway clearance",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "50F w/ newly confirmed bronchiectasis on CT. Daily productive cough. 1 exacerbation in past y. Workup for cause negative. Currently on no Tx.",
+   "lead": "Most appropriate initial Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Long-term azithromycin",
+     "explanation": "For frequent exacerbations (BTS ≥3/y)."
+    },
+    {
+     "label": "B",
+     "text": "Nebulized dornase alfa",
+     "explanation": "Not recommended in non-CF bronchiectasis."
+    },
+    {
+     "label": "C",
+     "text": "Long-term inhaled colistin",
+     "explanation": "For chronic Pseudomonas with frequent exacerbations."
+    },
+    {
+     "label": "D",
+     "text": "Inhaled corticosteroid",
+     "explanation": "Not routinely offered without another indication."
+    },
+    {
+     "label": "E",
+     "text": "Physiotherapist-taught airway clearance",
+     "explanation": "Correct: all patients with bronchiectasis should be taught airway clearance."
+    }
+   ],
+   "answer": "E",
+   "explanation": "BTS 2019: teach every person with bronchiectasis airway clearance, ideally by a respiratory physiotherapist (e.g. active cycle of breathing, oscillating PEP), with the regimen tailored to the individual. ERS 2025 made this a strong recommendation for all patients. Long-term antibiotics are reserved for frequent exacerbations despite airway clearance.",
+   "references": [
+    {
+     "title": "British Thoracic Society guideline for bronchiectasis in adults: summary (BMJ Open Respir Res 2018)",
+     "url": "https://bmjopenrespres.bmj.com/content/5/1/e000348#:~:text=Teach%20individuals%20with%20bronchiectasis%20to%20perform%20airway%20clearance",
+     "supports": "Teach all patients airway clearance"
+    }
+   ],
+   "source": {
+    "book": "BTS Bronchiectasis 2019"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: 'Teach individuals with bronchiectasis to perform airway clearance (D)'; 'should be taught by a respiratory physiotherapist'. ERS 2025 strong recommendation confirmed (ELF summary). rhDNase recommended against (BTS and ERS 2025) so B's explanation is right.",
+     "Highlight link OK: verbatim, one occurrence; source_quote verbatim.",
+     "Cueing: stem line 'Never taught any chest physiotherapy' gives the answer away; option E is also the only option naming a non-drug therapy."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-37",
+   "system": "Respirology",
+   "topic": "Smoking cessation w/ psychiatric illness",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "41M w/ schizophrenia, stable on clozapine. Smokes 25 cigarettes/d; wants to quit. No seizure Hx.\n\neGFR 95 mL/min/1.73 m²",
+   "lead": "Most appropriate initial pharmacotherapy?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Bupropion",
+     "explanation": "Less effective than varenicline and lowers seizure threshold (clozapine)."
+    },
+    {
+     "label": "B",
+     "text": "Varenicline",
+     "explanation": "Correct: recommended over the nicotine patch, including in psychiatric illness."
+    },
+    {
+     "label": "C",
+     "text": "Electronic cigarettes",
+     "explanation": "Varenicline is suggested over e-cigarettes."
+    },
+    {
+     "label": "D",
+     "text": "Nicotine patch alone",
+     "explanation": "Less effective than varenicline."
+    },
+    {
+     "label": "E",
+     "text": "No Rx until psychiatry approves",
+     "explanation": "Delaying Tx isn't necessary; varenicline is safe here."
+    }
+   ],
+   "answer": "B",
+   "explanation": "ATS 2020 strongly recommends varenicline over the nicotine patch for tobacco-dependent adults with psychiatric illness (including schizophrenia, depression, bipolar, substance use). EAGLES showed better abstinence without excess serious neuropsychiatric events. Quitting removes CYP1A2 induction by smoke: clozapine levels can rise within days, so check levels and consider dose reduction.",
+   "references": [
+    {
+     "title": "Initiating Pharmacologic Treatment in Tobacco-Dependent Adults: An Official ATS Clinical Practice Guideline (2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361/#:~:text=For%20tobacco%2Ddependent%20adults%20with%20comorbid%20psychiatric%20conditions",
+     "supports": "Varenicline over nicotine patch in comorbid psychiatric conditions (strong)"
+    },
+    {
+     "title": "NSW Health: Clozapine and olanzapine – smoking cessation (Tool 8)",
+     "url": "https://www.health.nsw.gov.au:443/tobacco/Factsheets/tool-8-clozapine-olazapine.pdf",
+     "supports": "Smoking cessation raises clozapine levels (CYP1A2); monitor levels and reduce dose"
+    }
+   ],
+   "source": {
+    "book": "ATS Tobacco Treatment 2020"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: ATS 2020 Recommendation 6 says 'For tobacco-dependent adults with comorbid psychiatric conditions, including substance-use disorder, depression, anxiety, schizophrenia, and/or bipolar disorder, for whom treatment is being initiated, we recommend varenicline over a nicotine patch' (strong recommendation, moderate certainty). The rationale cites EAGLES and the removal of the boxed neuropsychiatric warning. Distractors match other ATS recs: varenicline over bupropion (Rec 2, strong) and over e-cigarettes (Rec 4, conditional, general population).",
+     "Highlight link verified: the decoded fragment 'For tobacco-dependent adults with comorbid psychiatric conditions' is verbatim, and its first occurrence is Summary of Recommendations item 6. The abstract ('a comorbid psychiatric condition') and the contents heading ('In Tobacco-Dependent Adults with Comorbid Psychiatric Conditions') do not match it. source_quote is verbatim.",
+     "The clozapine-monitoring sentence and Option A's seizure-threshold point are not in the ATS guideline. They are correct (smoking induces CYP1A2, so clozapine levels rise within days of quitting), but they need their own source. A second reference has been added."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-38",
+   "system": "Respirology",
+   "topic": "Bronchiectasis: ICS use",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "63M w/ idiopathic bronchiectasis. Started on fluticasone by a walk-in clinic for cough 6 mo ago; no change in Sx. No asthma or COPD on spirometry. Blood eosinophils 0.1 ×10⁹/L.",
+   "lead": "Most appropriate change?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Increase to high-dose ICS",
+     "explanation": "No benefit; more infection risk."
+    },
+    {
+     "label": "B",
+     "text": "Stop the ICS",
+     "explanation": "Correct: ICS isn't routinely offered without another indication."
+    },
+    {
+     "label": "C",
+     "text": "Switch to ICS/LABA",
+     "explanation": "No asthma or COPD to justify ICS/LABA."
+    },
+    {
+     "label": "D",
+     "text": "Add montelukast",
+     "explanation": "No role in bronchiectasis."
+    },
+    {
+     "label": "E",
+     "text": "Continue ICS indefinitely",
+     "explanation": "No indication and no benefit."
+    }
+   ],
+   "answer": "B",
+   "explanation": "BTS 2019: do not routinely offer inhaled corticosteroids to patients with bronchiectasis without another indication (asthma, COPD, ABPA, IBD). ICS haven't shown benefit for exacerbations or quality of life and may raise infection risk, including NTM. Focus on airway clearance and treating exacerbations.",
+   "references": [
+    {
+     "title": "British Thoracic Society guideline for bronchiectasis in adults: summary (BMJ Open Respir Res 2018)",
+     "url": "https://bmjopenrespres.bmj.com/content/5/1/e000348#:~:text=Do%20not%20routinely%20offer%20inhaled%20corticosteroids",
+     "supports": "No routine ICS without other indications"
+    }
+   ],
+   "source": {
+    "book": "BTS Bronchiectasis 2019"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: 'Do not routinely offer inhaled corticosteroids to patients with bronchiectasis without other indications (such as ABPA, chronic asthma, COPD and...'. ERS 2025 also advises against ICS unless asthma or COPD.",
+     "Highlight link OK; source_quote verbatim.",
+     "Minor: 'may raise infection risk, including NTM' is not on the summary page (plausible, full guideline)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-39",
+   "system": "Respirology",
+   "topic": "Bronchiectasis: before long-term macrolide",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "66F w/ bronchiectasis, 4 exacerbations in past y despite airway clearance. Sputum: H. influenzae. Long-term azithromycin planned.",
+   "lead": "Which test must be done first?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Sweat chloride test",
+     "explanation": "Used for suspected CF, not before macrolides."
+    },
+    {
+     "label": "B",
+     "text": "Serum total IgE",
+     "explanation": "Part of the initial cause workup, not a macrolide safety check."
+    },
+    {
+     "label": "C",
+     "text": "Repeat chest CT",
+     "explanation": "Not routinely needed before starting."
+    },
+    {
+     "label": "D",
+     "text": "Spirometry w/ bronchodilator",
+     "explanation": "Doesn't affect macrolide safety."
+    },
+    {
+     "label": "E",
+     "text": "Sputum culture for mycobacteria",
+     "explanation": "Correct: exclude active NTM infection before macrolide therapy."
+    }
+   ],
+   "answer": "E",
+   "explanation": "BTS 2019: before long-term macrolides, ensure no active NTM infection (at least one negative sputum NTM culture), because macrolide monotherapy can induce NTM resistance, and use caution with significant hearing loss or balance problems. A baseline ECG for QTc is also standard practice. Azithromycin 250 mg three times weekly is a pragmatic starting dose.",
+   "references": [
+    {
+     "title": "British Thoracic Society guideline for bronchiectasis in adults: summary (BMJ Open Respir Res 2018)",
+     "url": "https://bmjopenrespres.bmj.com/content/5/1/e000348#:~:text=Prior%20to%20starting%20long%2Dterm%20macrolides",
+     "supports": "Before long-term macrolides: ensure no active NTM (good practice point)"
+    }
+   ],
+   "source": {
+    "book": "BTS Bronchiectasis 2019"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy of key OK: 'Prior to starting long-term macrolides, for safety reasons, (1) ensure no active NTM infection with at least one negative...' and (2) caution with significant hearing loss or balance issues. '250 mg 3 times a week is a pragmatic starting dose' verified.",
+     "Highlight link OK; source_quote verbatim.",
+     "Explanation attributes ECG/QTc and liver tests to BTS 2019, but the BTS summary's macrolide safety point has only items (1) NTM and (2) hearing/balance. Reword so these aren't credited to BTS."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-40",
+   "system": "Respirology",
+   "topic": "Bronchiectasis: CT definition",
+   "kind": "diagnosis",
+   "tags": [
+    "diagnosis"
+   ],
+   "stem": "49F w/ chronic daily sputum and recurrent chest infections. Thin-section chest CT obtained.",
+   "lead": "Which CT finding defines bronchiectasis?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Bronchoarterial ratio >1",
+     "explanation": "Correct: airway lumen wider than the adjacent pulmonary artery."
+    },
+    {
+     "label": "B",
+     "text": "Centrilobular emphysema",
+     "explanation": "Parenchymal destruction, not airway dilatation."
+    },
+    {
+     "label": "C",
+     "text": "Subpleural honeycombing",
+     "explanation": "Indicates fibrotic ILD (UIP)."
+    },
+    {
+     "label": "D",
+     "text": "Mosaic attenuation",
+     "explanation": "An indirect sign (small-airway disease); doesn't define bronchiectasis."
+    },
+    {
+     "label": "E",
+     "text": "Tree-in-bud opacities",
+     "explanation": "Indicates small-airway infection or inflammation, not dilatation."
+    }
+   ],
+   "answer": "A",
+   "explanation": "BTS 2019: bronchiectasis is confirmed on thin-section CT by airway dilatation: bronchoarterial ratio >1 (internal airway lumen vs adjacent pulmonary artery), lack of bronchial tapering, or airways visible within 1 cm of the pleura. Bronchial wall thickening, mucus impaction and mosaic perfusion are indirect signs, not diagnostic.",
+   "references": [
+    {
+     "title": "British Thoracic Society guideline for bronchiectasis in adults: summary (BMJ Open Respir Res 2018)",
+     "url": "https://bmjopenrespres.bmj.com/content/5/1/e000348#:~:text=Bronchoarterial%20ratio",
+     "supports": "CT features: bronchoarterial ratio >1, lack of tapering, airways near pleura"
+    }
+   ],
+   "source": {
+    "book": "BTS Bronchiectasis 2019"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy of key OK: BTS CT features: bronchoarterial ratio >1, lack of tapering, airway visible within 1 cm of costal/mediastinal pleura; indirect signs: bronchial wall thickening, mucus impaction, mosaic perfusion/air trapping on expiratory CT.",
+     "Highlight link OK: 'Bronchoarterial ratio' occurs once. source_quote verbatim.",
+     "D's explanation is misleading: BTS lists mosaic perfusion/air trapping as an indirect sign of bronchiectasis. Explanation's 'Tree-in-bud and mucus plugging are associated' is not what BTS lists (tree-in-bud is not mentioned)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-41",
+   "system": "Respirology",
+   "topic": "Bronchiectasis: significant hemoptysis",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "55M w/ bronchiectasis p/w ~250 mL hemoptysis over 24 h, ongoing. Given IV Abx and tranexamic acid. Now SpO2 94% on 2 L, BP 118/70. CT angiogram: hypertrophied right bronchial artery.",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Continue Abx; observe",
+     "explanation": "Significant ongoing bleeding needs intervention."
+    },
+    {
+     "label": "B",
+     "text": "Start long-term azithromycin",
+     "explanation": "Prevention, not Tx of active bleeding."
+    },
+    {
+     "label": "C",
+     "text": "Emergency lobectomy",
+     "explanation": "Surgery is reserved for failure of embolization or localized disease."
+    },
+    {
+     "label": "D",
+     "text": "Bronchial artery embolization",
+     "explanation": "Correct: first-line for significant persistent hemoptysis."
+    },
+    {
+     "label": "E",
+     "text": "Systemic anticoagulation",
+     "explanation": "Would worsen bleeding."
+    }
+   ],
+   "answer": "D",
+   "explanation": "BTS 2019: manage major hemoptysis in bronchiectasis with a multidisciplinary team (respiratory, interventional radiology, thoracic surgery). Bronchial artery embolization is the recommended first-line treatment if significant hemoptysis persists. Treat with antibiotics (exacerbation) and consider tranexamic acid. Minor hemoptysis (≤10 mL/24 h) can be treated with oral antibiotics.",
+   "references": [
+    {
+     "title": "British Thoracic Society guideline for bronchiectasis in adults: summary (BMJ Open Respir Res 2018)",
+     "url": "https://bmjopenrespres.bmj.com/content/5/1/e000348#:~:text=Bronchial%20artery%20embolisation%20is%20the%20recommended%20first",
+     "supports": "BAE first-line if significant hemoptysis persists"
+    }
+   ],
+   "source": {
+    "book": "BTS Bronchiectasis 2019"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: 'Bronchial artery embolisation is the recommended first-line treatment if significant haemoptysis persists'; MDT with 'respiratory physicians, interventional radiology and thoracic surgeons'; 'consider adjunct treatment with tranexamic acid'; ≤10 mL/24 h → oral antibiotic.",
+     "Highlight link OK; source_quote verbatim.",
+     "Duplication: rcpsc-im-v2 im-261030-67 (massive hemoptysis positioning) mentions BAE in its explanation; different decision. No duplicate in resp-guidelines."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-42",
+   "system": "Respirology",
+   "topic": "Bronchiectasis due to antibody deficiency",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "34M w/ recurrent sinusitis and pneumonias; CT shows bronchiectasis.\n\nIgG 2.1 g/L (low)\nIgA and IgM low\nPoor response to pneumococcal vaccine",
+   "lead": "Most appropriate Tx for the underlying cause?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Immunoglobulin replacement",
+     "explanation": "Correct: CVID with bronchiectasis → IgG replacement."
+    },
+    {
+     "label": "B",
+     "text": "Prophylactic TMP-SMX",
+     "explanation": "Doesn't replace missing antibody; not first-line in CVID."
+    },
+    {
+     "label": "C",
+     "text": "Repeat pneumococcal vaccination",
+     "explanation": "He can't mount an antibody response."
+    },
+    {
+     "label": "D",
+     "text": "Long-term azithromycin alone",
+     "explanation": "Doesn't correct the antibody deficiency."
+    },
+    {
+     "label": "E",
+     "text": "Long-term inhaled colistin",
+     "explanation": "For chronic Pseudomonas, not antibody deficiency."
+    }
+   ],
+   "answer": "A",
+   "explanation": "BTS 2019: offer IgG replacement to all patients with common variable immunodeficiency (CVID) or X-linked agammaglobulinemia, ideally under an immunologist; it reduces infections and may slow bronchiectasis progression. Check serum immunoglobulins (IgG, IgA, IgM) in every patient with bronchiectasis, since antibody deficiency is a treatable cause.",
+   "references": [
+    {
+     "title": "British Thoracic Society guideline for bronchiectasis in adults: summary (BMJ Open Respir Res 2018)",
+     "url": "https://bmjopenrespres.bmj.com/content/5/1/e000348#:~:text=Offer%20IgG%20therapy%20to%20all%20patients%20with%20common%20variable%20immune",
+     "supports": "Offer IgG replacement in CVID"
+    }
+   ],
+   "source": {
+    "book": "BTS Bronchiectasis 2019"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: 'Offer IgG therapy to all patients with common variable immune deficiency (CVID) and x linked agammaglobulnemia (XLA) (B)'; 'Serum IgG, IgA and IgM should be performed in all patients with bronchiectasis (C)'. Link and source_quote verified.",
+     "Too easy/cueing: labs effectively state the diagnosis, and only one option addresses antibody deficiency; distractors B and E are implausible.",
+     "Duplication: rcpsc-im-v2 im-261101-87 (Suspected CVID) explanation already says 'Confirmed CVID is treated with immunoglobulin replacement; bronchiectasis is a common complication'. Bank im-261214-24 covers the Ig screening step. Overlap is moderate."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-43",
+   "system": "Respirology",
+   "topic": "Sarcoidosis: baseline eye exam",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "39F w/ newly diagnosed pulmonary sarcoidosis (biopsy-proven). No visual Sx, red eye or eye pain. Ca and Cr normal; ECG normal.",
+   "lead": "Per ATS 2020, which other baseline assessment is suggested?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Cardiac MRI",
+     "explanation": "Only if cardiac involvement is suspected."
+    },
+    {
+     "label": "B",
+     "text": "Whole-body FDG-PET",
+     "explanation": "Not routine; reserved for specific questions."
+    },
+    {
+     "label": "C",
+     "text": "Serum ACE level",
+     "explanation": "Not part of ATS baseline screening; poor accuracy."
+    },
+    {
+     "label": "D",
+     "text": "Brain MRI",
+     "explanation": "Only with neurological Sx."
+    },
+    {
+     "label": "E",
+     "text": "Ophthalmologic exam",
+     "explanation": "Correct: ocular sarcoidosis can be asymptomatic and threaten vision."
+    }
+   ],
+   "answer": "E",
+   "explanation": "ATS 2020: in patients with sarcoidosis without ocular symptoms, suggest a baseline eye examination to screen for ocular sarcoidosis, since uveitis can be asymptomatic yet sight-threatening. Other suggested baseline screens: serum calcium, creatinine, ALP, CBC and ECG. Routine TTE, Holter and advanced imaging are not suggested without symptoms.",
+   "references": [
+    {
+     "title": "Diagnosis and Detection of Sarcoidosis: An Official ATS Clinical Practice Guideline (2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7159433/#:~:text=we%20suggest%20a%20baseline%20eye%20examination",
+     "supports": "Baseline eye examination for patients without ocular symptoms"
+    }
+   ],
+   "source": {
+    "book": "ATS Sarcoidosis Diagnosis 2020"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accuracy OK: 'we suggest a baseline eye examination to screen for ocular sarcoidosis' (conditional) for patients without ocular symptoms; baseline Ca (recommend), Cr, ALP, CBC, ECG (suggest); routine TTE/Holter not suggested.",
+     "Highlight link OK: first occurrence is in the Summary of Recommendations; source_quote verbatim.",
+     "Option C explanation 'Not recommended for screening or follow-up decisions' is not stated by ATS 2020 (its summary makes no serum ACE recommendation)."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-44",
+   "system": "Respirology",
+   "topic": "Sarcoidosis: vitamin D testing",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "52M w/ pulmonary sarcoidosis. Low bone density; family doctor found low 25-OH vitamin D and plans high-dose vitamin D replacement.\n\nCa 2.48 mmol/L (normal)",
+   "lead": "Most appropriate step before vitamin D replacement?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Measure PTH only",
+     "explanation": "Doesn't capture granulomatous 1-α-hydroxylase activity."
+    },
+    {
+     "label": "B",
+     "text": "Measure serum ACE",
+     "explanation": "Doesn't assess vitamin D metabolism."
+    },
+    {
+     "label": "C",
+     "text": "Measure 1,25-OH vitamin D",
+     "explanation": "Correct: granulomas may make excess 1,25-OH vitamin D."
+    },
+    {
+     "label": "D",
+     "text": "Give calcitriol instead",
+     "explanation": "Increases hypercalcemia risk further."
+    },
+    {
+     "label": "E",
+     "text": "Start replacement; no further tests",
+     "explanation": "Risk of hypercalcemia if 1,25-OH vitamin D is already high."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ATS 2020: when assessing vitamin D metabolism in sarcoidosis, measure both 25- and 1,25-OH vitamin D before replacement. Granulomas convert 25-OH to active 1,25-OH vitamin D, so a low 25-OH level can coexist with high 1,25-OH; replacement then risks hypercalcemia and hypercalciuria.",
+   "references": [
+    {
+     "title": "Diagnosis and Detection of Sarcoidosis: An Official ATS Clinical Practice Guideline (2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7159433/#:~:text=measuring%20both%2025%2D%20and%201%2C25%2DOH%20vitamin%20D%20levels",
+     "supports": "Measure 25- and 1,25-OH vitamin D before replacement"
+    }
+   ],
+   "source": {
+    "book": "ATS Sarcoidosis Diagnosis 2020"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: ATS 2020 suggests 'measuring both 25- and 1,25-OH vitamin D levels before vitamin D replacement' (when vitamin D assessment is deemed necessary).",
+     "Highlight link OK: first occurrence in Summary of Recommendations (item 6); source_quote verbatim.",
+     "Single best answer clear; good teaching point on granulomatous 1-α-hydroxylase."
+    ]
+   }
+  },
+  {
+   "id": "im-261215-45",
+   "system": "Respirology",
+   "topic": "Neurosarcoidosis: Tx",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "44M w/ biopsy-proven pulmonary sarcoidosis p/w new right facial weakness and headache. MRI: leptomeningeal enhancement. LP: lymphocytic pleocytosis, cultures and cytology negative.",
+   "lead": "Most appropriate initial Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Hydroxychloroquine",
+     "explanation": "Used for skin disease, not neurosarcoidosis."
+    },
+    {
+     "label": "B",
+     "text": "IV acyclovir",
+     "explanation": "Cultures negative; presentation fits neurosarcoid."
+    },
+    {
+     "label": "C",
+     "text": "Infliximab alone",
+     "explanation": "Used after glucocorticoids and second-line agents."
+    },
+    {
+     "label": "D",
+     "text": "Prednisone",
+     "explanation": "Correct: glucocorticoids are recommended for clinically significant neurosarcoidosis."
+    },
+    {
+     "label": "E",
+     "text": "Observation",
+     "explanation": "Clinically significant neuro disease needs treatment."
+    }
+   ],
+   "answer": "D",
+   "explanation": "ERS 2021 recommends glucocorticoids for clinically significant neurosarcoidosis (strong recommendation). Methotrexate is suggested as a steroid-sparing add-on, and infliximab for continued disease despite these. Exclude infection and malignancy first (CSF cultures, cytology).",
+   "references": [
+    {
+     "title": "ERS clinical practice guidelines on treatment of sarcoidosis (Eur Respir J 2021)",
+     "url": "https://publications.ersnet.org/content/erj/early/2021/06/10/1399300304079-2020#:~:text=we%20recommend%20treatment%20with%20glucocorticoids",
+     "supports": "Neurosarcoidosis: glucocorticoids (strong); methotrexate, then infliximab"
+    }
+   ],
+   "source": {
+    "book": "ERS Sarcoidosis Treatment 2021"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accuracy OK: 'For patients with clinically significant neurosarcoidosis, we recommend treatment with glucocorticoids (Strong recommendation, very low quality of evidence)'; methotrexate suggested as add-on; infliximab suggested for continued disease despite glucocorticoids and a second-line agent.",
+     "Highlight link OK: string occurs once, in the neurosarcoidosis section. source_quote verbatim.",
+     "Note: the link is the 2021 early-online version; final version (Eur Respir J 2021;58:2004079) failed to load, so keep the early URL."
+    ]
+   }
   }
  ],
- "version": "2026-12-15 06:31",
+ "version": "2026-12-15 06:43",
  "generator": {
   "type": "de-novo-rcpsc-im",
   "runs": [
@@ -7137,6 +8012,13 @@
    },
    {
     "at": "2026-12-15 06:31",
+    "questions": 15,
+    "systems": {
+     "Respirology": 15
+    }
+   },
+   {
+    "at": "2026-12-15 06:43",
     "questions": 15,
     "systems": {
      "Respirology": 15
