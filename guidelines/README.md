@@ -79,7 +79,7 @@ Last updated: December 2026
 ### Smoking cessation
 
 - **2020 ATS Guideline: Initiating Pharmacologic Treatment in Tobacco-Dependent Adults** (American Thoracic Society)
-  - Full text PDF: https://vapingecho.iu.edu/resources/downloads/2020_ATS%20Tobacco%20Treatment%20Guideline_rccm.pdf
+  - Full text (PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361/
   - Varenicline over patch or bupropion; start it even if the patient isn't ready to quit; extended duration over 12 weeks.
 
 ### Chronic cough

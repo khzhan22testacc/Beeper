@@ -1,0 +1,908 @@
+{
+ "id": "resp-guidelines",
+ "title": "Respirology Guidelines",
+ "questions": [
+  {
+   "id": "im-261214-01",
+   "system": "Respirology",
+   "topic": "COPD on ICS monotherapy",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "71M w/ COPD (post-bronchodilator FEV1/FVC 0.62, FEV1 68% predicted). On fluticasone 250 mcg BID alone ×3y, started at a walk-in clinic.\n\nmMRC 2, CAT 14. No exacerbations in past 2y.",
+   "lead": "Most appropriate maintenance change?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add theophylline",
+     "explanation": "CTS recommends against theophylline: toxicity, interactions, little benefit."
+    },
+    {
+     "label": "B",
+     "text": "Stop ICS, start LAMA/LABA",
+     "explanation": "Correct: dyspneic, low exacerbation risk, so dual long-acting bronchodilators; ICS alone has no role."
+    },
+    {
+     "label": "C",
+     "text": "Continue fluticasone, add PRN salbutamol",
+     "explanation": "ICS monotherapy is not recommended in COPD at any severity."
+    },
+    {
+     "label": "D",
+     "text": "Add salmeterol to fluticasone",
+     "explanation": "ICS/LABA is inferior to LAMA/LABA without frequent exacerbations or asthma features."
+    },
+    {
+     "label": "E",
+     "text": "Increase fluticasone to 500 mcg BID",
+     "explanation": "Higher ICS dose adds pneumonia risk without addressing dyspnea."
+    }
+   ],
+   "answer": "B",
+   "explanation": "CTS 2023 recommends against ICS monotherapy in stable COPD. With mMRC ≥2 or CAT ≥10 and low exacerbation risk, start LAMA/LABA. ICS is added only for frequent exacerbations (as triple therapy) or asthma features.",
+   "references": [
+    {
+     "title": "2023 CTS Guideline on Pharmacotherapy in Patients with Stable COPD (Can J Respir Crit Care Sleep Med)",
+     "url": "https://informahealthcare.com/doi/full/10.1080/24745332.2023.2231451#:~:text=we%20recommend%20against%20treatment%20with%20ICS%20monotherapy",
+     "supports": "Recommendation P.1.F against ICS monotherapy; LAMA/LABA for moderate-severe dyspnea, low risk"
+    }
+   ],
+   "source": {
+    "book": "CTS COPD Pharmacotherapy 2023"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: CTS 2023 P.1.F (against ICS monotherapy, low exacerbation risk) and P.1.B (LAMA/LABA for moderate-severe dyspnea, FEV1 <80%) confirmed; CTS also recommends against theophylline.",
+     "Text fragment and source_quote confirmed verbatim.",
+     "Minor overlap with bank im-261031-38 (LAMA/LABA for symptomatic low-risk COPD); the ICS-monotherapy angle is distinct enough to keep."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-02",
+   "system": "Respirology",
+   "topic": "GOLD 2027 group A initial therapy",
+   "kind": "guideline",
+   "tags": [
+    "guideline"
+   ],
+   "stem": "58F, spirometry-confirmed COPD (FEV1 82% predicted). mMRC 1, CAT 7. No exacerbations in past y.",
+   "lead": "Most appropriate initial maintenance therapy?",
+   "options": [
+    {
+     "label": "A",
+     "text": "LAMA/LABA",
+     "explanation": "Dual therapy is initial Rx for group E or more symptomatic patients, not group A."
+    },
+    {
+     "label": "B",
+     "text": "Roflumilast",
+     "explanation": "For FEV1 <50%, chronic bronchitis and exacerbations despite inhaled therapy."
+    },
+    {
+     "label": "C",
+     "text": "PRN SABA alone",
+     "explanation": "Fallback only if a LAMA is unavailable or unaffordable; long-acting therapy preferred."
+    },
+    {
+     "label": "D",
+     "text": "ICS/LABA",
+     "explanation": "No role for ICS in group A without asthma features or exacerbations."
+    },
+    {
+     "label": "E",
+     "text": "LAMA",
+     "explanation": "Correct: GOLD 2027 now specifies a LAMA for all group A patients."
+    }
+   ],
+   "answer": "E",
+   "explanation": "Low symptoms and no exacerbations: start a long-acting bronchodilator, not PRN SABA alone. GOLD 2027 now prefers a LAMA for group A, with a short-acting bronchodilator only if a LAMA is unavailable or unaffordable. CTS 2023 allows LAMA or LABA monotherapy here.",
+   "references": [
+    {
+     "title": "GOLD 2027 Report: Global Strategy for the Diagnosis, Management, and Prevention of COPD (printed p.68)",
+     "url": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=79",
+     "supports": "Group A initial treatment is a LAMA; SABA if LAMA unavailable"
+    }
+   ],
+   "source": {
+    "book": "GOLD 2027"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: GOLD 2027 printed p.68 states 'All patients in group A should be offered initial treatment with a LAMA' (in GOLD 1-2), and a short-acting bronchodilator if LAMA is unavailable or unaffordable. PDF index 79 fits the front matter (unnumbered cover plus i-x), so printed p.1 = PDF p.12. Fragment and quote OK.",
+     "Low yield, and tests a recent change: 'per GOLD 2027' asks about a change published one month ago, and the LAMA-vs-LABA distinction differs from CTS 2023 (P.1.A: LAMA or LABA monotherapy, no difference), which is what Canadian examiners follow. The more durable teaching point is a long-acting bronchodilator rather than PRN SABA alone.",
+     "Option B explanation leaves out GOLD's third roflumilast criterion (prior severe exacerbation / hospitalization) alongside FEV1 <50% and chronic bronchitis."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-03",
+   "system": "Respirology",
+   "topic": "Asthma uncontrolled at step 4",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "34F w/ asthma on budesonide-formoterol 200/6 mcg 2 inh BID + PRN. Good technique; pharmacy confirms refills. Nonsmoker; rhinitis treated.\n\nStill night waking most weeks; 2 prednisone bursts in past y.",
+   "lead": "Most appropriate next step per GINA?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Add LAMA; refer for phenotyping",
+     "explanation": "Correct: step 5 after confirming adherence, technique and comorbidities."
+    },
+    {
+     "label": "B",
+     "text": "Switch reliever to PRN salbutamol",
+     "explanation": "Removing ICS-formoterol reliever increases severe exacerbation risk."
+    },
+    {
+     "label": "C",
+     "text": "Refer for bronchial thermoplasty",
+     "explanation": "Limited role, specialist centres only, after phenotyping and biologics considered."
+    },
+    {
+     "label": "D",
+     "text": "Add montelukast",
+     "explanation": "Low-efficacy, less-preferred add-on; carries neuropsychiatric adverse effect warnings."
+    },
+    {
+     "label": "E",
+     "text": "Add prednisone 5 mg daily",
+     "explanation": "Maintenance OCS is a last resort because of cumulative toxicity."
+    }
+   ],
+   "answer": "A",
+   "explanation": "Uncontrolled despite medium-dose MART with good adherence and technique means step 5 (difficult-to-treat asthma). GINA: consider add-on LAMA and refer for phenotype assessment (blood eosinophils, FeNO, IgE) to guide biologics (anti-IgE, anti-IL5/5R, anti-IL4Rα, anti-TSLP). Avoid maintenance OCS.",
+   "references": [
+    {
+     "title": "GINA 2026 Summary Guide for Asthma Management and Prevention, Figure 5 (printed p.23)",
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=23",
+     "supports": "Step 5: add-on LAMA, refer for phenotype assessment, biologics"
+    }
+   ],
+   "source": {
+    "book": "GINA 2026"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: GINA 2026 Summary Guide Figure 5, printed p.23, contains 'Consider add-on LAMA. Refer for assessment of phenotype.' (quote and step-5 content verified). Biologic classes in the explanation match GINA's list (anti-IgE, anti-IL5/5R, anti-IL4Ra, anti-TSLP).",
+     "The p.23 = PDF index 23 mapping looks right (printed p.3 = TOC after cover and imprint) but couldn't be fully confirmed from the text extraction.",
+     "Cueing: option D's 'reassess in 1y' is a straw man (its explanation even says 'a year is far too long'), and option A is the longest option and the only two-part one.",
+     "Complements bank im-261106-66 (check technique/adherence first) and im-261031-37 (MART step-up); not a duplicate."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-04",
+   "system": "Respirology",
+   "topic": "Outpatient CAP with positive viral test",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "29M, healthy, no comorbidities. 3d fever, dry cough, myalgia.\n\nT 38.3, HR 96, RR 18, SpO2 96% RA, BP 124/78.\nCXR: patchy RLL opacity.\nSARS-CoV-2 PCR positive.\nWBC 6.8 ×10⁹/L.",
+   "lead": "Most appropriate management?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Levofloxacin 750 mg daily",
+     "explanation": "No comorbidity or bacterial features to justify antibiotics; broad spectrum adds harm."
+    },
+    {
+     "label": "B",
+     "text": "Amoxicillin 1 g TID",
+     "explanation": "Antibacterials not suggested when a virus is identified in a low-risk outpatient."
+    },
+    {
+     "label": "C",
+     "text": "Supportive care, no antibiotics",
+     "explanation": "Correct: ATS 2025 suggests withholding empiric Abx in this group, with follow-up."
+    },
+    {
+     "label": "D",
+     "text": "Amoxicillin-clavulanate plus azithromycin",
+     "explanation": "Combination therapy is for outpatients with comorbidities, not this patient."
+    },
+    {
+     "label": "E",
+     "text": "Doxycycline 100 mg BID",
+     "explanation": "Same issue; no comorbidity or bacterial features to justify Abx."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ATS 2025: for outpatients without comorbidities with CAP and a positive respiratory virus test, suggest not prescribing empiric antibiotics (conditional, very low certainty). Comorbidities, severe disease, inpatient status or features of bacterial coinfection shift the balance toward antibiotics. Arrange safety-net follow-up. Procalcitonin does not reliably exclude bacterial coinfection.",
+   "references": [
+    {
+     "title": "Diagnosis and Management of Community-acquired Pneumonia: An Official ATS Clinical Practice Guideline (AJRCCM 2025)",
+     "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770#:~:text=we%20suggest%20not%20prescribing%20empiric%20antibiotics",
+     "supports": "Recommendation 2: no empiric Abx for outpatients without comorbidities with positive viral test"
+    }
+   ],
+   "source": {
+    "book": "ATS CAP 2025"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: ATS 2025 Recommendation 2 says not to prescribe empiric antibiotics for outpatients without comorbidities with CAP and a positive respiratory virus test (conditional, very low quality). Fragment and quote verified.",
+     "RSV is a poor example: the guideline's rationale centres on influenza and quotes 12-29% bacterial coinfection with RSV (vs 3.5% for SARS-CoV-2), so an examiner could defend amoxicillin (B).",
+     "'PCT low' works as a cue, and the guideline explicitly says procalcitonin (~75-80% sensitivity/specificity, worse in viral infection) cannot reliably exclude bacterial infection. Including it teaches the reasoning the guideline warns against.",
+     "Option E explanation 'Same issue' is not self-contained.",
+     "Testing a conditional, very-low-certainty recommendation as a single best answer is borderline but acceptable if the stem is clean."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-05",
+   "system": "Respirology",
+   "topic": "Severe CAP: corticosteroids",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "66M admitted w/ CAP.\n\nBP 112/64, RR 34, SpO2 88% on 15 L NRB; now on high-flow nasal O2 (FiO2 0.6). New confusion.\nUrea 9.1 mmol/L.\nInfluenza and SARS-CoV-2 PCR negative.\nPneumococcal urinary antigen positive.\n\nOn ceftriaxone and azithromycin.",
+   "lead": "Most appropriate additional Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Switch to meropenem",
+     "explanation": "No resistant gram-negative risk; escalation adds harm without benefit."
+    },
+    {
+     "label": "B",
+     "text": "IV immunoglobulin",
+     "explanation": "Not recommended for CAP."
+    },
+    {
+     "label": "C",
+     "text": "Add IV vancomycin",
+     "explanation": "No MRSA risk factors; pneumococcus already covered."
+    },
+    {
+     "label": "D",
+     "text": "Add oseltamivir",
+     "explanation": "Influenza PCR negative; antiviral not indicated."
+    },
+    {
+     "label": "E",
+     "text": "IV hydrocortisone",
+     "explanation": "Correct: ATS 2025 suggests systemic corticosteroids in severe CAP not caused by influenza."
+    }
+   ],
+   "answer": "E",
+   "explanation": "ATS 2025 suggests systemic corticosteroids for adult inpatients with severe CAP (conditional, low certainty): lower mortality and need for ventilation in trials. Severe CAP = a major criterion (ventilation or vasopressors) or ≥3 minor criteria (e.g. RR ≥30, confusion, high urea, multilobar infiltrates, low PaO2/FiO2). Influenza pneumonia is excluded.",
+   "references": [
+    {
+     "title": "Diagnosis and Management of Community-acquired Pneumonia: An Official ATS Clinical Practice Guideline (AJRCCM 2025)",
+     "url": "https://academic.oup.com/ajrccm/article/212/1/24/8435770#:~:text=For%20adult%20inpatients%20with%20severe%20CAP%2C%20we%20suggest%20systemic%20corticosteroids",
+     "supports": "Recommendation 4: systemic corticosteroids for severe CAP, excluding influenza"
+    }
+   ],
+   "source": {
+    "book": "ATS CAP 2025"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: ATS 2025 Rec 4 (systemic corticosteroids for severe CAP, conditional, low quality; excludes influenza) verified verbatim with its exclusion sentence; fragment OK.",
+     "Confounded: the patient is in septic shock on norepinephrine. Hydrocortisone is indicated for shock regardless of CAP, and the main positive CAP trial (Dequin/CAPE COD) excluded septic shock. The question therefore duplicates bank im-261031-29 (septic shock on vasopressors -> IV hydrocortisone) and doesn't isolate the CAP teaching point.",
+     "The guideline names no specific steroid or dose; 'IV hydrocortisone' is acceptable (the trial drug)."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-06",
+   "system": "Respirology",
+   "topic": "Progressive pulmonary fibrosis in non-IPF ILD",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "62F w/ RA-associated ILD (fibrotic NSIP pattern) on mycophenolate ×18 mo, adherent.\n\nPast y: worse exertional dyspnea.\nFVC 78% → 70% predicted.\nHRCT: more reticulation and traction bronchiectasis.",
+   "lead": "Most appropriate next step?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Prednisone 1 mg/kg daily",
+     "explanation": "High-dose steroids don't slow fibrotic progression and add toxicity."
+    },
+    {
+     "label": "B",
+     "text": "Add nintedanib",
+     "explanation": "Correct: meets PPF criteria despite standard Tx; nintedanib suggested."
+    },
+    {
+     "label": "C",
+     "text": "Add N-acetylcysteine",
+     "explanation": "No proven benefit in fibrotic ILD."
+    },
+    {
+     "label": "D",
+     "text": "Stop mycophenolate, observe",
+     "explanation": "Progression warrants added antifibrotic, not withdrawal of treatment."
+    },
+    {
+     "label": "E",
+     "text": "Add pirfenidone",
+     "explanation": "Evidence for PPF insufficient; guideline called for further research rather than recommending it."
+    }
+   ],
+   "answer": "B",
+   "explanation": "PPF = in non-IPF fibrotic ILD, ≥2 of 3 within a year without alternative explanation: worse symptoms; absolute FVC decline ≥5% predicted (or DLCO ≥10%); radiological progression. She has all three. ATS/ERS/JRS/ALAT 2022 suggests nintedanib for PPF after failure of standard management. Nerandomilast is a newer approved option.",
+   "references": [
+    {
+     "title": "Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis in Adults: ATS/ERS/JRS/ALAT Guideline (2022)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=We%20suggest%20nintedanib%20for%20the%20treatment%20of%20PPF",
+     "supports": "PPF definition (2 of 3 criteria) and nintedanib recommendation"
+    }
+   ],
+   "source": {
+    "book": "ATS/ERS/JRS/ALAT IPF/PPF 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: PPF definition (>=2 of 3 within 1 y: symptoms; absolute FVC decline >=5% predicted or DLCO >=10%; radiological progression) and the conditional nintedanib recommendation verified; pirfenidone got a research recommendation only. Fragment and quote verified.",
+     "Still current: no updated ATS/ERS guideline found. Nerandomilast is now approved for PPF (US Dec 2025, EU/UK Jul 2026) per a 2026 industry brief and the 2026 ERJ state-of-the-art review, but it isn't an option, so the key stands.",
+     "URL lacks the 'PMC' prefix (/articles/9851481). It resolved in fetch, but the canonical form is safer.",
+     "Different teaching point from bank im-261030-94 (IPF antifibrotic)."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-07",
+   "system": "Respirology",
+   "topic": "IPF and antacid therapy",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "74M, new IPF (UIP pattern on HRCT, confirmed at multidisciplinary discussion). Starting nintedanib.\n\nNo heartburn, regurgitation or dysphagia. Asks whether he should take acid-suppressing medication for his lungs.",
+   "lead": "Most appropriate advice?",
+   "options": [
+    {
+     "label": "A",
+     "text": "24-h pH study before deciding",
+     "explanation": "Testing doesn't change the recommendation in an asymptomatic patient."
+    },
+    {
+     "label": "B",
+     "text": "Start PPI to slow FVC decline",
+     "explanation": "Guideline suggests against antacids for respiratory outcomes; no proven benefit."
+    },
+    {
+     "label": "C",
+     "text": "Start H2 blocker at bedtime",
+     "explanation": "H2 blockers are also antacid therapy; no respiratory benefit."
+    },
+    {
+     "label": "D",
+     "text": "Refer for antireflux surgery",
+     "explanation": "Also suggested against for IPF respiratory outcomes."
+    },
+    {
+     "label": "E",
+     "text": "No antacid therapy for his lungs",
+     "explanation": "Correct: treat reflux only for GI symptoms, not to improve IPF."
+    }
+   ],
+   "answer": "E",
+   "explanation": "ATS/ERS/JRS/ALAT 2022 suggests not treating IPF with antacid medication, and not doing antireflux surgery, to improve respiratory outcomes. Older guidance suggested antacids; newer evidence showed no benefit. Patients with GERD symptoms should still be treated for those symptoms.",
+   "references": [
+    {
+     "title": "Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis in Adults: ATS/ERS/JRS/ALAT Guideline (2022)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=We%20suggest%20not%20treating%20patients%20with%20IPF%20with%20antacid%20medication",
+     "supports": "Recommendation against antacid medication for IPF respiratory outcomes"
+    }
+   ],
+   "source": {
+    "book": "ATS/ERS/JRS/ALAT IPF/PPF 2022"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: conditional recommendations against antacid medication and against antireflux surgery for IPF respiratory outcomes verified; fragment and quote verified.",
+     "Moderate yield: specialist-level, but a common misconception (2015 guidance suggested antacids), so it's acceptable for PGY1-2.",
+     "Option C explanation ('an antacid is still an antacid') is flippant. Same URL prefix issue as Q06."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-08",
+   "system": "Respirology",
+   "topic": "Symptomatic primary spontaneous pneumothorax",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "24M, tall, nonsmoker. 6h L pleuritic pain and dyspnea. First episode.\n\nHR 104, RR 24, SpO2 95% RA, BP 128/76.\nCXR: large L pneumothorax, no mediastinal shift.\n\nNo ambulatory device available.",
+   "lead": "Most appropriate initial management?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Chest tube with talc pleurodesis",
+     "explanation": "Recurrence prevention isn't routine after a first PSP; reserved for recurrence or high-risk occupations."
+    },
+    {
+     "label": "B",
+     "text": "VATS bullectomy",
+     "explanation": "Surgery is for recurrence, persistent air leak or high-risk occupations."
+    },
+    {
+     "label": "C",
+     "text": "28F surgical chest tube",
+     "explanation": "Large-bore drains aren't needed for PSP; small-bore or aspiration first."
+    },
+    {
+     "label": "D",
+     "text": "Needle aspiration",
+     "explanation": "Correct: BTS 2023 suggests aspiration or drain for symptomatic PSP needing intervention."
+    },
+    {
+     "label": "E",
+     "text": "O2 and observe, repeat CXR",
+     "explanation": "Conservative care is for minimally symptomatic patients; he is breathless and tachycardic."
+    }
+   ],
+   "answer": "D",
+   "explanation": "BTS 2023: in symptomatic PSP not suitable for conservative or ambulatory management, needle aspiration or tube drainage should be considered for initial treatment. Size alone no longer dictates intervention; symptoms and patient preference do. Minimally symptomatic patients can be managed conservatively.",
+   "references": [
+    {
+     "title": "British Thoracic Society Guideline for Pleural Disease: summary of recommendations (Thorax 2023)",
+     "url": "https://thorax.bmj.com/content/78/11/1143#:~:text=needle%20aspiration%20or%20tube%20drainage%20should%20be%20considered",
+     "supports": "Symptomatic PSP not suited to conservative/ambulatory care: needle aspiration or tube drainage"
+    }
+   ],
+   "source": {
+    "book": "BTS Pleural Disease 2023"
+   },
+   "review": {
+    "verdict": "keep",
+    "issues": [
+     "Accurate: BTS 2023 says needle aspiration or tube drainage for symptomatic PSP not suitable for conservative or ambulatory management. Exact fragment and source_quote verified.",
+     "Option A explanation ('Pleurodesis isn't offered after a first PSP') isn't stated in the source. BTS says surgery may be considered at first presentation when recurrence prevention matters, and after a second ipsilateral episode.",
+     "Complementary pair with bank im-261031-12 (minimally symptomatic PSP -> conservative); same explanation sentence about size. Acceptable, but consider placing them apart."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-09",
+   "system": "Respirology",
+   "topic": "PH hemodynamic classification on RHC",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "RHC for exertional dyspnea:\nmPAP 28 mmHg\nPAWP 12 mmHg\nCardiac output 4.0 L/min (PVR 4 WU)",
+   "lead": "Hemodynamic classification per ESC/ERS 2022?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Isolated post-capillary PH",
+     "explanation": "Requires PAWP >15 mmHg; here PAWP is 12."
+    },
+    {
+     "label": "B",
+     "text": "Precapillary PH",
+     "explanation": "Correct: mPAP >20, PAWP ≤15 and PVR >2 WU."
+    },
+    {
+     "label": "C",
+     "text": "Combined post- and precapillary PH",
+     "explanation": "Requires PAWP >15 with PVR >2 WU."
+    },
+    {
+     "label": "D",
+     "text": "No PH",
+     "explanation": "mPAP 28 exceeds the >20 mmHg threshold (would also meet the old ≥25 cutoff)."
+    },
+    {
+     "label": "E",
+     "text": "Exercise PH",
+     "explanation": "Defined by an abnormal mPAP/CO slope on exercise with normal resting values."
+    }
+   ],
+   "answer": "B",
+   "explanation": "ESC/ERS 2022 defines PH as resting mPAP >20 mmHg (previously ≥25). Precapillary PH adds PAWP ≤15 mmHg and PVR >2 WU (previously >3). PAWP >15 means post-capillary PH, and combined if PVR is also >2 WU. PVR = (mPAP − PAWP)/CO = 16/4 = 4 WU.",
+   "references": [
+    {
+     "title": "2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension (Eur Respir J 2023)",
+     "url": "https://publications.ersnet.org/content/erj/61/1/2200879#:~:text=Pulmonary%20hypertension%20is%20defined%20by%20a%20mean%20pulmonary%20arterial%20pressure",
+     "supports": "Section 3.1 and Table 5 hemodynamic definitions"
+    }
+   ],
+   "source": {
+    "book": "ESC/ERS PH 2022"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: ESC/ERS 2022 Section 3.1/Table 5 verified (PH mPAP >20; precapillary PAWP <=15, PVR >2 WU; IpcPH; CpcPH). Fragment verified.",
+     "Pure number recall with no vignette (10-word stem); option E ('not a recognized definition') is a throwaway.",
+     "Option A uses '>25' and '>3' but the explanation says the old cutoffs were '>=25' and '>=3'. The pre-2022 definition was mPAP >=25 and PVR >3 WU. Option text uses 'at most' instead of the standard '<='.",
+     "Teaching point already appears in bank im-261030-193's explanation (mPAP >20, PVR >2 WU)."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-10",
+   "system": "Respirology",
+   "topic": "Bronchiectasis: new Pseudomonas isolate",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "55F w/ idiopathic bronchiectasis; prior sputum grew H. influenzae only.\n\n4 wk of more sputum volume and purulence, worse dyspnea.\nSputum: P. aeruginosa (first isolation), ciprofloxacin-susceptible.",
+   "lead": "Most appropriate Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Antipseudomonal eradication (e.g. ciprofloxacin)",
+     "explanation": "Correct: new P. aeruginosa with clinical deterioration warrants eradication."
+    },
+    {
+     "label": "B",
+     "text": "Long-term azithromycin",
+     "explanation": "Prophylaxis for frequent exacerbations; doesn't eradicate a new isolate."
+    },
+    {
+     "label": "C",
+     "text": "Start inhaled corticosteroid",
+     "explanation": "Not indicated in bronchiectasis without asthma or ABPA."
+    },
+    {
+     "label": "D",
+     "text": "Amoxicillin-clavulanate ×14 d",
+     "explanation": "No antipseudomonal activity."
+    },
+    {
+     "label": "E",
+     "text": "Repeat culture in 3 mo, no Tx",
+     "explanation": "Delaying eradication lets chronic colonization become established."
+    }
+   ],
+   "answer": "A",
+   "explanation": "New P. aeruginosa isolation: offer eradication. BTS 2019 first line is ciprofloxacin 500–750 mg BID ×2 wk; second line IV antipseudomonal therapy ×2 wk then 3 mo of nebulized colistin, gentamicin or tobramycin. ERS 2025 favours systemic therapy followed by an inhaled antibiotic. Chronic Pseudomonas predicts more exacerbations and mortality.",
+   "references": [
+    {
+     "title": "British Thoracic Society guideline for bronchiectasis in adults: summary of recommendations (BMJ Open Resp Res 2018)",
+     "url": "https://bmjopenrespres.bmj.com/content/5/1/e000348#:~:text=Offer%20patients%20with%20bronchiectasis%20associated%20with%20clinical%20deterioration%20and%20a%20new%20growth%20of%20P.%20aeruginosa",
+     "supports": "Eradication recommendation and regimens"
+    }
+   ],
+   "source": {
+    "book": "BTS Bronchiectasis 2019"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "BTS 2019 content verified (summary approved 2018): eradication for clinical deterioration plus new P. aeruginosa; first line ciprofloxacin 500-750 mg BID x2 wk; second line IV beta-lactam +/- aminoglycoside x2 wk then 3 mo nebulized. Fragment and quote verified.",
+     "Outdated as the sole source: the ERS 2025 bronchiectasis guideline (already the basis of bank im-261106-07) makes a conditional recommendation for eradication. Per its lay summary, it describes a course of oral or IV antipseudomonal antibiotics followed by a nebulized antibiotic, so ciprofloxacin alone x2 wk no longer matches the newer regimen.",
+     "The ERS 2025 full text (publications.ersnet.org) failed to load twice; checked via the European Lung Foundation summary only.",
+     "Reference title says 2018 while the explanation says 'BTS 2019'; make them consistent."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-11",
+   "system": "Respirology",
+   "topic": "Sarcoidosis: baseline screening",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "38F, new pulmonary sarcoidosis: bilateral hilar lymphadenopathy, EBUS shows nonnecrotizing granulomas, cultures negative.\n\nNo other Sx; normal exam.",
+   "lead": "Most appropriate baseline screening test?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Serum calcium",
+     "explanation": "Correct: the only strong recommendation, to detect abnormal calcium metabolism."
+    },
+    {
+     "label": "B",
+     "text": "Cardiac MRI",
+     "explanation": "Reserved for abnormal ECG or cardiac Sx; baseline ECG is the screen."
+    },
+    {
+     "label": "C",
+     "text": "24-h urine calcium",
+     "explanation": "Second-line if serum calcium is abnormal or stones occur."
+    },
+    {
+     "label": "D",
+     "text": "FDG-PET",
+     "explanation": "Not a routine screening test; used for suspected cardiac or occult disease."
+    },
+    {
+     "label": "E",
+     "text": "Serum ACE",
+     "explanation": "Poor sensitivity and specificity; not used to diagnose or screen for organ involvement."
+    }
+   ],
+   "answer": "A",
+   "explanation": "ATS 2020 recommends baseline serum calcium in all patients with sarcoidosis to detect abnormal calcium metabolism. It also suggests baseline creatinine, ALP, ECG and an eye exam for all. Cardiac MRI or PET is for abnormal ECG or cardiac Sx; serum ACE is not recommended.",
+   "references": [
+    {
+     "title": "Diagnosis and Detection of Sarcoidosis: An Official ATS Clinical Practice Guideline (AJRCCM 2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7159433/#:~:text=we%20recommend%20baseline%20serum%20calcium%20testing",
+     "supports": "Strong recommendation for baseline serum calcium; suggested ECG and creatinine screening"
+    }
+   ],
+   "source": {
+    "book": "ATS Sarcoidosis Diagnosis 2020"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: ATS 2020 strong recommendation for baseline serum calcium (the only strong recommendation), with conditional ECG, creatinine, ALP and eye exam. Fragment and quote verified.",
+     "Lead tests GRADE strength trivia ('most strongly recommend'), not a clinical decision.",
+     "Option E explanation ('ACE not recommended for diagnosis or screening') isn't supported by the cited ATS 2020 guideline, which makes no ACE recommendation. Option B: cardiac MRI is for suspected cardiac involvement - fine.",
+     "Overlaps bank im-261101-07 explanation (screen with eye exam, ECG, Ca, Cr, ALP)."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-12",
+   "system": "Respirology",
+   "topic": "Symptomatic pulmonary sarcoidosis: first-line Tx",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "47M, biopsy-proven pulmonary sarcoidosis, untreated.\n\n6 mo of worsening dyspnea.\nFVC 82% → 66% predicted; DLCO 58%.\nHRCT: perilymphatic nodules, early upper-lobe fibrosis.",
+   "lead": "First-line Tx?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Methotrexate alone",
+     "explanation": "Added if disease persists despite glucocorticoids or side effects are unacceptable."
+    },
+    {
+     "label": "B",
+     "text": "Infliximab",
+     "explanation": "Third line after steroids and methotrexate fail."
+    },
+    {
+     "label": "C",
+     "text": "Observe, repeat PFTs in 6 mo",
+     "explanation": "Falling FVC and early fibrosis put him at risk of permanent damage."
+    },
+    {
+     "label": "D",
+     "text": "Prednisone",
+     "explanation": "Correct: glucocorticoids are first line for major pulmonary involvement at risk."
+    },
+    {
+     "label": "E",
+     "text": "Nintedanib",
+     "explanation": "Antifibrotic for progressive fibrosis despite treatment, not first-line sarcoidosis Tx."
+    }
+   ],
+   "answer": "D",
+   "explanation": "ERS 2021 recommends glucocorticoids for untreated patients with major pulmonary sarcoidosis at higher risk of mortality or permanent disability. Treatment aims to prevent irreversible fibrosis. Methotrexate is added if disease persists or steroid side effects are unacceptable; infliximab follows.",
+   "references": [
+    {
+     "title": "ERS clinical practice guidelines on treatment of sarcoidosis (Eur Respir J 2021)",
+     "url": "https://publications.ersnet.org/content/erj/58/6/2004079#:~:text=untreated%20patients%20with%20major%20involvement%20from%20pulmonary%20sarcoidosis",
+     "supports": "Recommendation 1: glucocorticoids for major pulmonary involvement at risk"
+    },
+    {
+     "title": "ERS clinical practice guidelines on treatment of sarcoidosis (early online version)",
+     "url": "https://publications.ersnet.org/content/erj/early/2021/06/10/1399300304079-2020#:~:text=untreated%20patients%20with%20major%20involvement%20from%20pulmonary%20sarcoidosis",
+     "supports": "Backup link: same recommendation"
+    }
+   ],
+   "source": {
+    "book": "ERS Sarcoidosis Treatment 2021"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: ERS 2021 PICO 1 is a strong recommendation for glucocorticoids in untreated major pulmonary sarcoidosis at higher risk; methotrexate (conditional) if persistent disease or steroid toxicity; infliximab (conditional) if persistent despite steroids/immunosuppressants; antifibrotics research only.",
+     "The canonical URL publications.ersnet.org/content/erj/58/6/2004079 failed to load (client/server error on 3 attempts, incl. index.php variant). The fragment phrase was confirmed verbatim on the ERS early-online version of the same article.",
+     "source_quote isn't verbatim: it ends 'introduction o[f glucocorticoids]'. The actual text is '...we recommend the introduction of glucocorticoid treatment to improve and/or preserve FVC and QoL'.",
+     "Option B explanation 'Third line after steroids and methotrexate fail': ERS says after glucocorticoids or other immunosuppressants. Close enough, but tighten."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-13",
+   "system": "Respirology",
+   "topic": "Smoker not ready to quit",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "52M, 1 pack/d ×30y, newly Dx COPD. Wants to cut down but not ready to set a quit date.\n\nNo psychiatric Hx. eGFR 85.",
+   "lead": "Most appropriate approach?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Revisit once he sets a quit date",
+     "explanation": "Waiting loses the chance to start effective therapy now."
+    },
+    {
+     "label": "B",
+     "text": "Recommend e-cigarettes",
+     "explanation": "Varenicline is preferred over e-cigarettes for initial therapy."
+    },
+    {
+     "label": "C",
+     "text": "Start varenicline now",
+     "explanation": "Correct: ATS 2020 strongly recommends starting varenicline before readiness."
+    },
+    {
+     "label": "D",
+     "text": "Nicotine patch after quit date set",
+     "explanation": "Varenicline beats the patch, and waiting is not recommended."
+    },
+    {
+     "label": "E",
+     "text": "Bupropion now",
+     "explanation": "Varenicline is preferred over bupropion."
+    }
+   ],
+   "answer": "C",
+   "explanation": "ATS 2020: in tobacco-dependent adults not ready to quit, start varenicline now rather than waiting (strong recommendation). Varenicline is preferred over the patch or bupropion (strong) and over e-cigarettes (conditional), and courses longer than 12 wk are recommended.",
+   "references": [
+    {
+     "title": "Initiating Pharmacologic Treatment in Tobacco-Dependent Adults: An Official ATS Clinical Practice Guideline (2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361#:~:text=we%20recommend%20that%20clinicians%20begin%20treatment%20with%20varenicline%20rather%20than%20waiting",
+     "supports": "Question 5: start varenicline in those not ready to quit"
+    }
+   ],
+   "source": {
+    "book": "ATS Tobacco Treatment 2020"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: ATS 2020 Rec 5 (start varenicline in adults not ready to quit; strong, moderate certainty). Varenicline is preferred over patch and bupropion (strong) and over e-cigarettes (conditional, very low); >12 wk duration recommended (strong).",
+     "Highlight link points to the Question 5 heading (contents/section title), not the recommendation, and source_quote is that question heading, which doesn't support the answer. The phrase does exist verbatim.",
+     "Different teaching point from bank im-261030-168 (varenicline safety in psychiatric illness)."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-14",
+   "system": "Respirology",
+   "topic": "Chronic cough: role of chest CT",
+   "kind": "investigation",
+   "tags": [
+    "investigation"
+   ],
+   "stem": "45F, 12 wk dry cough. Never-smoker, no ACEi.\n\nNormal exam, CXR and spirometry. No hemoptysis or weight loss.",
+   "lead": "Most appropriate imaging now?",
+   "options": [
+    {
+     "label": "A",
+     "text": "CTPA",
+     "explanation": "No features of PE; not part of a chronic cough workup."
+    },
+    {
+     "label": "B",
+     "text": "No further imaging",
+     "explanation": "Correct: ERS suggests against routine chest CT with normal CXR and exam."
+    },
+    {
+     "label": "C",
+     "text": "HRCT chest",
+     "explanation": "Low yield with normal CXR and exam; findings rarely explain the cough."
+    },
+    {
+     "label": "D",
+     "text": "Low-dose CT chest",
+     "explanation": "Never-smoker; doesn't meet lung cancer screening criteria."
+    },
+    {
+     "label": "E",
+     "text": "CT sinuses",
+     "explanation": "Upper airway assessment is clinical; sinus imaging isn't routine."
+    }
+   ],
+   "answer": "B",
+   "explanation": "ERS 2020 suggests against routinely performing chest CT in chronic cough (>8 wk in adults) when the CXR and exam are normal: findings rarely explain the cough and add radiation. Instead assess treatable traits (asthma/eosinophilic airway disease, GERD, rhinitis).",
+   "references": [
+    {
+     "title": "ERS guidelines on the diagnosis and treatment of chronic cough in adults and children (Eur Respir J 2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942543/#:~:text=We%20suggest%20that%20clinicians%20do%20not%20routinely%20perform%20a%20chest%20CT%20scan",
+     "supports": "Recommendation 1 against routine CT; chronic cough >8 wk"
+    }
+   ],
+   "source": {
+    "book": "ERS Chronic Cough 2020"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Accurate: ERS 2020 suggests not routinely performing chest CT in chronic cough with normal CXR and exam (conditional, very low). Fragment and quote verified; chronic cough >8 wk.",
+     "Options aren't homogeneous: B is a long, hedged non-test answer while the others are specific scans, which cues it.",
+     "The lead 'Per ERS 2020, role of chest CT now?' is awkward.",
+     "'CT is for red flags or abnormal findings' isn't stated in ERS 2020; it's reasonable clinical practice but shouldn't be attributed to the guideline."
+    ]
+   }
+  },
+  {
+   "id": "im-261214-15",
+   "system": "Respirology",
+   "topic": "OSA and fitness to drive",
+   "kind": "management",
+   "tags": [
+    "management"
+   ],
+   "stem": "50M, private (noncommercial) driver. New OSA on PSG, AHI 22/h. Epworth 9.\n\nDenies drowsiness while driving; no crashes or near misses. CPAP being arranged.",
+   "lead": "Most appropriate advice about driving?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Stop driving until CPAP adherence shown",
+     "explanation": "Not required: mild-moderate OSA without sleepiness at the wheel or a sleep-related crash."
+    },
+    {
+     "label": "B",
+     "text": "Report as unfit because of OSA diagnosis",
+     "explanation": "An OSA diagnosis alone isn't disqualifying for a noncommercial driver."
+    },
+    {
+     "label": "C",
+     "text": "May drive; don't drive if drowsy",
+     "explanation": "Correct: no sleepiness while driving, no crash, AHI <30; counsel and treat."
+    },
+    {
+     "label": "D",
+     "text": "Daytime driving only",
+     "explanation": "Not an evidence-based restriction."
+    },
+    {
+     "label": "E",
+     "text": "Repeat PSG before deciding",
+     "explanation": "Repeat testing doesn't change fitness to drive here."
+    }
+   ],
+   "answer": "C",
+   "explanation": "CTS/CSS: OSA severity alone doesn't reliably predict crash risk. A noncommercial driver with AHI <30, no sleepiness while driving and no sleep-related crash may keep driving while treatment starts; counsel against driving when drowsy. The national (CCMTA) standard is stricter for untreated AHI ≥30 and for commercial drivers.",
+   "references": [
+    {
+     "title": "Obstructive sleep apnea and driving: A Canadian Thoracic Society and Canadian Sleep Society position paper (Can Respir J 2014)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=Severity%20of%20OSA%20alone%20is%20not%20a%20reliable%20predictor",
+     "supports": "Key message 1: severity alone not a predictor; noncommercial drivers may continue if no sleepiness/crash"
+    },
+    {
+     "title": "CCMTA Medical Standards: Sleep disorders (RoadSafetyBC)",
+     "url": "https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/roadsafetybc/medical-fitness/medical-prof/med-standards/18-sleep-disorders",
+     "supports": "Untreated OSA with AHI ≥30 restriction; noncommercial standards"
+    }
+   ],
+   "source": {
+    "book": "CTS/CSS OSA and Driving 2014"
+   },
+   "review": {
+    "verdict": "revise",
+    "issues": [
+     "Keyed answer conflicts with the current Canadian licensing standard. The CCMTA National Medical Standard (BC RoadSafetyBC page, updated 2021) disqualifies 'Drivers with severe obstructive sleep apnea (AHI >= 30)' unless successfully treated or a sleep specialist judges crash risk low. Untreated AHI 48 would therefore make B (stop driving until treated) defensible and E's explanation ('severity alone isn't a reason to disqualify') wrong.",
+     "Source is a 2014 CTS/CSS position paper with no update found; it says to review on a 5-year cycle. Its fragment and quote are verbatim, but the paper does not explicitly say 'don't drive if drowsy', so option C's wording goes beyond it.",
+     "Reporting rules vary by province (Ontario mandatory, others not), so a single best answer is hard to defend for a national exam."
+    ]
+   }
+  }
+ ],
+ "version": "2026-12-14 21:44",
+ "generator": {
+  "type": "de-novo-rcpsc-im",
+  "runs": [
+   {
+    "at": "2026-12-14 21:44",
+    "questions": 15,
+    "systems": {
+     "Respirology": 15
+    }
+   }
+  ]
+ }
+}
