@@ -296,3 +296,15 @@ tr:last-child td { border-bottom: 0; }
 
 .note-count { text-align: right; margin-top: 4px; }
 .note-count.at-limit { color: var(--bad); font-weight: 700; }
+
+/* Per-bank progress on home */
+.bank-prog + .bank-prog { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.bank-prog.off { opacity: .5; }
+.bp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.bp-bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--line); }
+.bp-bar .r { background: var(--good); }
+.bp-bar .w { background: var(--bad); }
+.bp-legend { display: flex; gap: 14px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.bp-legend .r { color: var(--good); }
+.bp-legend .w { color: var(--bad); }
+.bp-legend .u { color: var(--muted); }

@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.4.1';
+const APP_VERSION = '4.5.0';
 const NOTE_MAX_WORDS = 200;
 
 // Shared banks: the app checks this list on launch and pulls any bank that changed.
@@ -191,7 +191,40 @@ const usingSample = () => !state.banks.length;
 const sourceBanks = () => (usingSample() ? [SAMPLE_BANK] : state.banks.filter(b => b.enabled !== false));
 function rebuildIndex() {
   state.byKey = new Map();
-  for (const b of [SAMPLE_BANK, ...state.banks]) for (const q of b.questions || []) state.byKey.set(keyOf(b.id, q.id), { bank: b, q, key: keyOf(b.id, q.id) });
+  for (const b of [SAMPLE_BANK, ...state.banks]) for (const q of b.questions || []) state.byKey.set(keyOf(b.id, q.id), { bank: b, q, key: keyOf(b.id, q.id), hash: qHash(q) });
+}
+// Fingerprint of what the reader answers: stem, lead, options and answer.
+// Explanation or link fixes don't change it, so they don't reset progress.
+function qHash(q) {
+  const opts = (q.options || []).map(o => [o.label, o.text]);
+  const str = JSON.stringify([q.stem || '', q.lead || '', opts, q.answer || '']);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(36);
+}
+// Progress that still applies. If the question was changed since it was answered, it counts as unanswered.
+function liveProgress(key) {
+  const p = state.progress.get(key);
+  if (!p) return null;
+  const item = state.byKey.get(key);
+  if (item && p.qhash && p.qhash !== item.hash) return null;
+  return p;
+}
+// Records saved before fingerprints existed are assumed to match the question as it is now.
+function backfillHashes() {
+  for (const p of state.progress.values()) {
+    const item = state.byKey.get(p.key);
+    if (!p.qhash && item) { p.qhash = item.hash; idb.put('progress', p); }
+  }
+}
+function bankBreakdown(b) {
+  let right = 0, wrong = 0;
+  const qs = b.questions || [];
+  for (const q of qs) {
+    const p = liveProgress(keyOf(b.id, q.id));
+    if (p && p.attempts) { if (lastOk(p)) right++; else wrong++; }
+  }
+  return { total: qs.length, right, wrong, unanswered: qs.length - right - wrong };
 }
 function sourceItems() {
   const out = [];
@@ -202,7 +235,7 @@ const sysOf = item => item.q.system || 'Other';
 function lastOk(p) { return p && p.history && p.history.length ? p.history[p.history.length - 1].ok : null; }
 
 function inPool(item, pool) {
-  const p = state.progress.get(item.key);
+  const p = liveProgress(item.key);
   switch (pool) {
     case 'unused': return !p || !p.attempts;
     case 'incorrect': return !!p && p.attempts > 0 && lastOk(p) === false;
@@ -221,7 +254,7 @@ function overallStats() {
   let used = 0, latestCorrect = 0, missed = 0;
   const items = sourceItems();
   for (const x of items) {
-    const p = state.progress.get(x.key);
+    const p = liveProgress(x.key);
     if (p && p.attempts) { used++; if (lastOk(p)) latestCorrect++; else missed++; }
   }
   return { total: items.length, used, latestCorrect, missed };
@@ -238,26 +271,27 @@ function pickQuestion() {
   if (!pool.length) pool = p.filter(x => x.key !== run.recent[run.recent.length - 1]);
   if (!pool.length) pool = p;
   const rand = arr => arr[Math.floor(Math.random() * arr.length)];
-  const unseen = pool.filter(x => !state.progress.has(x.key));
+  const unseen = pool.filter(x => !liveProgress(x.key));
   if (!state.settings.sr) return unseen.length ? rand(unseen) : rand(pool);
 
   const now = Date.now();
-  const ready = pool.filter(x => { const r = state.progress.get(x.key); return r && r.attempts && r.due <= now; });
+  const ready = pool.filter(x => { const r = liveProgress(x.key); return r && r.attempts && r.due <= now; });
   if (ready.length && (Math.random() < 0.35 || !unseen.length)) {
-    ready.sort((a, b) => (state.progress.get(a.key).box || 0) - (state.progress.get(b.key).box || 0));
+    ready.sort((a, b) => (liveProgress(a.key).box || 0) - (liveProgress(b.key).box || 0));
     return rand(ready.slice(0, Math.max(3, Math.ceil(ready.length / 3))));
   }
   if (unseen.length) return rand(unseen);
-  const seen = pool.slice().sort((a, b) => ((state.progress.get(a.key) || {}).due || 0) - ((state.progress.get(b.key) || {}).due || 0));
+  const seen = pool.slice().sort((a, b) => ((liveProgress(a.key) || {}).due || 0) - ((liveProgress(b.key) || {}).due || 0));
   return rand(seen.slice(0, Math.min(10, seen.length)));
 }
 
 function recordAnswer(key, choice, ok) {
   const item = state.byKey.get(key);
   const now = Date.now();
-  const r = state.progress.get(key) || {
+  const r = liveProgress(key) || { // a changed question starts over
     key, bankId: item.bank.id, questionId: item.q.id, attempts: 0, correct: 0, history: [], box: 0, due: 0,
   };
+  r.qhash = item.hash;
   r.attempts += 1;
   if (ok) r.correct += 1;
   r.history.push({ t: now, c: choice, ok });
@@ -379,6 +413,19 @@ function viewHome() {
     </div>
   </section>
 
+  <section class="card">
+    <h2>By bank</h2>
+    ${(usingSample() ? [SAMPLE_BANK] : state.banks).map(b => {
+      const d = bankBreakdown(b);
+      const w = n => (d.total ? (100 * n) / d.total : 0).toFixed(2);
+      return `<div class="bank-prog ${b.enabled === false ? 'off' : ''}">
+        <div class="bp-head"><b>${esc(b.title || b.id)}</b><span class="small muted">${d.total} question${d.total === 1 ? "" : "s"}</span></div>
+        <div class="bp-bar" role="img" aria-label="${d.right} right, ${d.wrong} wrong, ${d.unanswered} unanswered"><span class="r" style="width:${w(d.right)}%"></span><span class="w" style="width:${w(d.wrong)}%"></span></div>
+        <div class="bp-legend small"><span class="r">${d.right} right</span><span class="w">${d.wrong} wrong</span><span class="u">${d.unanswered} unanswered</span></div>
+      </div>`;
+    }).join('')}
+  </section>
+
   ${usingSample() ? '<section class="card"><p class="small muted">You\u2019re seeing the built-in sample questions. Add your own bank files in Settings and the samples will be hidden.</p></section>' : ''}
   ${!isStandalone() && !state.hints.installDismissed ? `
   <section class="card hint"><span class="small">Add Beeper to your home screen. It runs offline there and your progress is less likely to be cleared.</span><button class="link-btn" data-action="dismissHint">Got it</button></section>` : ''}
@@ -494,7 +541,7 @@ function viewStats() {
   const rows = systemsList().map(sys => {
     const qs = items.filter(x => sysOf(x) === sys);
     let used = 0, ok = 0;
-    for (const x of qs) { const p = state.progress.get(x.key); if (p && p.attempts) { used++; if (lastOk(p)) ok++; } }
+    for (const x of qs) { const p = liveProgress(x.key); if (p && p.attempts) { used++; if (lastOk(p)) ok++; } }
     return { sys, total: qs.length, used, ok };
   });
   rows.sort((a, b) => {
@@ -883,6 +930,7 @@ async function importProgress(data) {
       history: Array.isArray(raw.history) ? raw.history.slice(-20) : [],
       box: typeof raw.box === 'number' ? raw.box : 0, due: typeof raw.due === 'number' ? raw.due : 0, lastSeen: raw.lastSeen || 0,
     };
+    if (typeof raw.qhash === 'string') rec.qhash = raw.qhash;
     const cur = state.progress.get(key);
     if (!cur || rec.attempts >= cur.attempts) { state.progress.set(key, rec); await idb.put('progress', rec); n++; }
   }
@@ -1057,6 +1105,7 @@ async function boot() {
     toast('Storage is unavailable, so progress won\u2019t be saved.');
   }
   rebuildIndex();
+  backfillHashes();
   try { history.replaceState({ beeper: -1 }, ''); } catch (e) { /* ignore */ }
   go('home');
   flushOutbox();
