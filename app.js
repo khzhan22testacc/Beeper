@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.3.0';
+const APP_VERSION = '4.4.0';
 const NOTE_MAX_WORDS = 200;
 
 // Shared banks: the app checks this list on launch and pulls any bank that changed.
@@ -412,7 +412,8 @@ function viewQuiz() {
       <h3>No more questions with these filters</h3>
       <p class="small muted">Pick a different set on the home screen to keep going.</p>
       <button class="btn primary block" data-action="home">Back to home</button>
-    </section>`;
+    </section>
+    ${quizBar(false)}`;
   }
   const { q, bank } = state.byKey.get(run.key);
   const chosen = run.chosen;
@@ -467,7 +468,7 @@ function viewQuiz() {
   <section class="pager" aria-label="Question">
     <div class="pager-top"><span class="brand">Beeper</span><span id="led" class="led on ${run.fresh ? 'flash' : ''}" aria-hidden="true"></span></div>
     <div class="lcd screen">
-      <div class="lcd-head"><span>PG ${pad(run.answered + (reveal ? 0 : 1), 2)}</span><span>${reveal ? esc((q.system || '').toUpperCase()) : ''}</span></div>
+      <div class="lcd-head"><span>PG ${pad(run.pos + 1, 2)}</span><span>${reveal ? esc((q.system || '').toUpperCase()) : ''}</span></div>
       <div class="lcd-text">
         ${rich(q.stem)}
         ${q.lead ? `<p class="lead">${esc(q.lead)}</p>` : ''}
@@ -477,7 +478,14 @@ function viewQuiz() {
 
   <div class="opts">${opts}</div>
   ${after}
-  ${reveal ? '<nav class="bar"><button class="btn primary" data-action="next">Next question</button></nav>' : ''}`;
+  ${quizBar(reveal)}`;
+}
+
+// Bottom bar on the quiz: "Back" once there is an earlier card, "Next" once this one is answered.
+function quizBar(reveal) {
+  const back = state.run.pos > 0 ? '<button class="btn" data-action="prev">‹ Back</button>' : '';
+  const next = reveal ? '<button class="btn primary" data-action="next">Next question</button>' : '';
+  return back || next ? `<nav class="bar">${back}${next}</nav>` : '';
 }
 
 function viewStats() {
@@ -495,7 +503,7 @@ function viewStats() {
   });
   return `
   <header class="top">
-    <button class="link-btn" data-action="go" data-view="home">‹ Home</button>
+    <button class="link-btn" data-action="home">‹ Home</button>
     <span class="center">Performance</span><span style="width:64px"></span>
   </header>
   <section class="card">
@@ -521,7 +529,7 @@ function viewSettings() {
   const notesOnly = fbAll.filter(f => !f.types.length && f.note).length;
   return `
   <header class="top">
-    <button class="link-btn" data-action="go" data-view="home">‹ Home</button>
+    <button class="link-btn" data-action="home">‹ Home</button>
     <span class="center">Settings</span><span style="width:64px"></span>
   </header>
 
@@ -597,30 +605,51 @@ function go(view) {
 }
 
 // ---------- Questions ----------
-function start() {
-  state.run = { answered: 0, correct: 0, recent: [], key: null, chosen: null, fresh: false };
-  nextQuestion();
+// A run keeps every card shown, so you can step back to one you already passed.
+// run.key / run.chosen always mirror the card at run.pos.
+function showCard(pos, fresh = false) {
+  const run = state.run;
+  run.pos = pos;
+  const card = run.cards[pos];
+  run.key = card.key;
+  run.chosen = card.chosen;
+  run.fresh = fresh;
+  go('quiz');
+  run.fresh = false;
 }
-function nextQuestion() {
+function start() {
+  state.run = { answered: 0, correct: 0, recent: [], cards: [], pos: -1, key: null, chosen: null, fresh: false };
+  navPush();
+  nextQuestion(true);
+}
+function nextQuestion(first = false) {
   flushOutbox();
   const run = state.run;
+  if (!run) return;
+  if (!first) navPush();
+  if (run.pos < run.cards.length - 1) return showCard(run.pos + 1); // forward to a card already seen
+  if (run.pos >= 0 && !run.cards[run.pos].key) return; // already at "no more questions"
   const item = pickQuestion();
-  run.key = item ? item.key : null;
-  run.chosen = null;
-  run.fresh = true;
+  run.cards.push({ key: item ? item.key : null, chosen: null });
   if (item) {
     run.recent.push(item.key);
     const cap = Math.min(15, Math.max(1, Math.floor(candidates().length / 2)));
     if (run.recent.length > cap) run.recent = run.recent.slice(-cap);
   }
-  go('quiz');
-  run.fresh = false;
+  showCard(run.cards.length - 1, true);
+}
+function prevCard() {
+  const run = state.run;
+  if (!run || run.pos <= 0) return false;
+  showCard(run.pos - 1);
+  return true;
 }
 function choose(label) {
   const run = state.run;
   if (!run || !run.key || run.chosen) return;
   const ok = label === state.byKey.get(run.key).q.answer;
   run.chosen = label;
+  run.cards[run.pos].chosen = label;
   run.answered += 1;
   if (ok) run.correct += 1;
   recordAnswer(run.key, label, ok);
@@ -866,10 +895,47 @@ async function importProgress(data) {
   toast(`Imported progress for ${n} questions`);
 }
 
+// ---------- Phone back button ----------
+// Each step forward in the app (opening Stats/Settings, starting, each new card) adds a browser
+// history entry, always from a tap. The phone's back button (Android) or the browser/swipe back
+// (iPhone) then pops one entry, and we undo one step: previous card, or out to home.
+let navDepth = 0;
+function navPush() {
+  navDepth += 1;
+  try { history.pushState({ beeper: navDepth }, ''); } catch (e) { /* ignore */ }
+}
+function stepBack() {
+  if (state.view === 'quiz' && prevCard()) return;
+  leaveToHome();
+}
+function leaveToHome() {
+  flushOutbox();
+  state.run = null;
+  go('home');
+  if (syncPending) { syncPending = false; syncSharedBanks(); }
+}
+// In-app back/home buttons go through history so the phone's back button stays in step.
+function navBack(steps = 1) {
+  steps = Math.min(steps, navDepth);
+  if (steps > 0) history.go(-steps);
+  else leaveToHome();
+}
+window.addEventListener('popstate', e => {
+  const target = (e.state && e.state.beeper) || 0;
+  if (target >= navDepth) { // browser "forward": not supported, undo it
+    const extra = target - navDepth;
+    if (extra > 0) history.go(-extra);
+    return;
+  }
+  if (target === 0) { navDepth = 0; leaveToHome(); return; }
+  while (navDepth > target) { navDepth -= 1; stepBack(); }
+});
+
 // ---------- Actions ----------
 const actions = {
-  go: el => go(el.dataset.view),
-  home: () => { flushOutbox(); state.run = null; go('home'); if (syncPending) { syncPending = false; syncSharedBanks(); } },
+  go: el => { if (el.dataset.view !== 'home') navPush(); go(el.dataset.view); },
+  home: () => navBack(navDepth),
+  prev: () => navBack(1),
   syncNow: () => syncSharedBanks({ manual: true }),
   dismissHint: () => { state.hints.installDismissed = true; setMeta('hints', state.hints); render(); },
   pool: el => { state.home.pool = el.dataset.v; saveHome(); render(); },
@@ -894,7 +960,7 @@ const actions = {
     render();
   },
   start,
-  next: nextQuestion,
+  next: () => nextQuestion(),
   choose: el => choose(el.dataset.label),
   feedback: el => pickFeedback(el),
   removeBank: async el => {
@@ -950,6 +1016,7 @@ document.addEventListener('keydown', e => {
   const label = map[e.key] || (/^[a-e]$/i.test(e.key) ? e.key.toUpperCase() : null);
   if (label && !state.run.chosen) choose(label);
   else if ((e.key === 'Enter' || e.key === 'ArrowRight') && state.run.chosen && e.target.tagName !== 'BUTTON') nextQuestion();
+  else if (e.key === 'ArrowLeft' && state.run.pos > 0) navBack(1);
 });
 
 // ---------- Boot ----------
@@ -975,6 +1042,7 @@ async function boot() {
     toast('Storage is unavailable, so progress won\u2019t be saved.');
   }
   rebuildIndex();
+  try { history.replaceState({ beeper: 0 }, ''); } catch (e) { /* ignore */ }
   go('home');
   flushOutbox();
   syncSharedBanks();
