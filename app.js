@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.5.0';
+const APP_VERSION = '4.5.1';
 const NOTE_MAX_WORDS = 200;
 
 // Shared banks: the app checks this list on launch and pulls any bank that changed.
@@ -193,28 +193,38 @@ function rebuildIndex() {
   state.byKey = new Map();
   for (const b of [SAMPLE_BANK, ...state.banks]) for (const q of b.questions || []) state.byKey.set(keyOf(b.id, q.id), { bank: b, q, key: keyOf(b.id, q.id), hash: qHash(q) });
 }
-// Fingerprint of what the reader answers: stem, lead, options and answer.
-// Explanation or link fixes don't change it, so they don't reset progress.
+// Fingerprint of the whole question: stem, options, answer, explanations, links, everything.
+// Any change at all puts the question back to unanswered. Key order doesn't matter.
+const HASH_V = 'h2:';
+function stableJson(v) {
+  if (Array.isArray(v)) return '[' + v.map(stableJson).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stableJson(v[k])).join(',') + '}';
+  return JSON.stringify(v ?? null);
+}
 function qHash(q) {
-  const opts = (q.options || []).map(o => [o.label, o.text]);
-  const str = JSON.stringify([q.stem || '', q.lead || '', opts, q.answer || '']);
-  let h = 0x811c9dc5;
-  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
-  return (h >>> 0).toString(36);
+  const str = stableJson(q);
+  let h1 = 0x811c9dc5, h2 = 0x9747b28c;
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193);
+    h2 = Math.imul(h2 ^ c, 0x5bd1e995);
+  }
+  return HASH_V + (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36);
 }
 // Progress that still applies. If the question was changed since it was answered, it counts as unanswered.
 function liveProgress(key) {
   const p = state.progress.get(key);
   if (!p) return null;
   const item = state.byKey.get(key);
-  if (item && p.qhash && p.qhash !== item.hash) return null;
+  if (item && p.qhash && p.qhash.startsWith(HASH_V) && p.qhash !== item.hash) return null;
   return p;
 }
-// Records saved before fingerprints existed are assumed to match the question as it is now.
+// Records saved before this fingerprint existed (none, or the older stem-only one from 4.5.0)
+// are assumed to match the question as it is now, so nobody loses progress on updating.
 function backfillHashes() {
   for (const p of state.progress.values()) {
     const item = state.byKey.get(p.key);
-    if (!p.qhash && item) { p.qhash = item.hash; idb.put('progress', p); }
+    if (item && !(p.qhash || '').startsWith(HASH_V)) { p.qhash = item.hash; idb.put('progress', p); }
   }
 }
 function bankBreakdown(b) {
