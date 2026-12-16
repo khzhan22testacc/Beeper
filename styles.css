@@ -308,3 +308,6 @@ tr:last-child td { border-bottom: 0; }
 .bp-legend .r { color: var(--good); }
 .bp-legend .w { color: var(--bad); }
 .bp-legend .u { color: var(--muted); }
+.bank-prog { cursor: pointer; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
+.bank-prog:active { background: var(--line); }
+.bank-prog:focus-visible { outline: 2px solid var(--btn); outline-offset: 4px; }

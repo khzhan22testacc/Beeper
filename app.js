@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.5.1';
+const APP_VERSION = '4.6.0';
 const NOTE_MAX_WORDS = 200;
 
 // Shared banks: the app checks this list on launch and pulls any bank that changed.
@@ -252,7 +252,16 @@ function inPool(item, pool) {
     default: return true;
   }
 }
+function bankItems(b) {
+  return (b.questions || []).map(q => state.byKey.get(keyOf(b.id, q.id))).filter(Boolean);
+}
+function findBank(id) { return id === SAMPLE_BANK.id && usingSample() ? SAMPLE_BANK : state.banks.find(b => b.id === id); }
 function candidates() {
+  const run = state.run;
+  if (run && run.bankId) { // started from a bank's progress bar: that bank only, every system
+    const b = findBank(run.bankId);
+    return b ? bankItems(b).filter(x => inPool(x, run.pool)) : [];
+  }
   const sys = state.home.systems;
   return sourceItems().filter(x => inPool(x, state.home.pool) && (!sys.length || sys.includes(sysOf(x))));
 }
@@ -424,11 +433,11 @@ function viewHome() {
   </section>
 
   <section class="card">
-    <h2>By bank</h2>
+    <h2>By bank <span class="small muted" style="font-weight:400">· tap one to practise it</span></h2>
     ${(usingSample() ? [SAMPLE_BANK] : state.banks).map(b => {
       const d = bankBreakdown(b);
       const w = n => (d.total ? (100 * n) / d.total : 0).toFixed(2);
-      return `<div class="bank-prog ${b.enabled === false ? 'off' : ''}">
+      return `<div class="bank-prog ${b.enabled === false ? 'off' : ''}" data-action="startBank" data-v="${esc(b.id)}" role="button" tabindex="0" aria-label="Practice ${esc(b.title || b.id)}, all systems">
         <div class="bp-head"><b>${esc(b.title || b.id)}</b><span class="small muted">${d.total} question${d.total === 1 ? "" : "s"}</span></div>
         <div class="bp-bar" role="img" aria-label="${d.right} right, ${d.wrong} wrong, ${d.unanswered} unanswered"><span class="r" style="width:${w(d.right)}%"></span><span class="w" style="width:${w(d.wrong)}%"></span></div>
         <div class="bp-legend small"><span class="r">${d.right} right</span><span class="w">${d.wrong} wrong</span><span class="u">${d.unanswered} unanswered</span></div>
@@ -460,7 +469,7 @@ function viewQuiz() {
   const top = `
   <header class="top">
     <button class="link-btn" data-action="home">‹ Home</button>
-    <span class="center small muted">${run.answered ? `${run.correct}/${run.answered} correct` : ''}</span>
+    <span class="center small muted">${run.bankId ? esc((findBank(run.bankId) || {}).title || run.bankId) + (run.answered ? ' · ' : '') : ''}${run.answered ? `${run.correct}/${run.answered} correct` : ''}</span>
     <span style="width:64px"></span>
   </header>`;
   if (!run.key) {
@@ -674,8 +683,8 @@ function showCard(pos, fresh = false) {
   go('quiz');
   run.fresh = false;
 }
-function start() {
-  state.run = { answered: 0, correct: 0, recent: [], cards: [], pos: -1, key: null, chosen: null, fresh: false };
+function start(opts = {}) {
+  state.run = { answered: 0, correct: 0, recent: [], cards: [], pos: -1, key: null, chosen: null, fresh: false, bankId: opts.bankId || null, pool: opts.pool || state.home.pool };
   navPush();
   nextQuestion(true);
 }
@@ -694,6 +703,21 @@ function nextQuestion(first = false) {
     if (run.recent.length > cap) run.recent = run.recent.slice(-cap);
   }
   showCard(run.cards.length - 1, true);
+}
+// Tap a bank's progress bar: practise that bank across every system, using the Questions choice
+// (Unused / All / Incorrect). If that leaves nothing, fall back to All. Home filters are left as they were.
+function startBank(bankId) {
+  const b = findBank(bankId);
+  if (!b || !(b.questions || []).length) return;
+  const label = b.title || b.id;
+  const pools = POOLS.map(([k, l]) => [k, l.toLowerCase()]);
+  let pool = state.home.pool;
+  if (!bankItems(b).some(x => inPool(x, pool))) {
+    const poolLabel = (pools.find(([k]) => k === pool) || [, pool])[1];
+    toast(`No ${poolLabel} questions left in ${label}, so showing all of them`);
+    pool = 'all';
+  }
+  start({ bankId, pool });
 }
 function prevCard() {
   const run = state.run;
@@ -1032,7 +1056,8 @@ const actions = {
     for (const b of state.banks) await idb.put('banks', b);
     render();
   },
-  start,
+  start: () => start(),
+  startBank: el => startBank(el.dataset.v),
   next: () => nextQuestion(),
   choose: el => choose(el.dataset.label),
   feedback: el => pickFeedback(el),
@@ -1084,6 +1109,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('focusout', e => { if (e.target.id === 'note') noteDone(e.target); });
 document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.action === 'startBank') { e.preventDefault(); startBank(e.target.dataset.v); return; }
   if (state.view !== 'quiz' || !state.run || /TEXTAREA|INPUT/.test(e.target.tagName)) return;
   const map = { 1: 'A', 2: 'B', 3: 'C', 4: 'D', 5: 'E' };
   const label = map[e.key] || (/^[a-e]$/i.test(e.key) ? e.key.toUpperCase() : null);
