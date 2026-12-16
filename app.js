@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.4.0';
+const APP_VERSION = '4.4.1';
 const NOTE_MAX_WORDS = 200;
 
 // Shared banks: the app checks this list on launch and pulls any bank that changed.
@@ -899,7 +899,16 @@ async function importProgress(data) {
 // Each step forward in the app (opening Stats/Settings, starting, each new card) adds a browser
 // history entry, always from a tap. The phone's back button (Android) or the browser/swipe back
 // (iPhone) then pops one entry, and we undo one step: previous card, or out to home.
-let navDepth = 0;
+// Home sits one entry above a "guard" entry (depth -1). Back on home lands on the guard instead of
+// leaving the app, and we put home back on top. Chrome only honours entries added after a tap, so
+// the guard is also re-armed on the next tap if it was used up.
+let navDepth = -1;
+function armGuard() {
+  if (navDepth !== -1) return;
+  navDepth = 0;
+  try { history.pushState({ beeper: 0 }, ''); } catch (e) { /* ignore */ }
+}
+['pointerup', 'touchend', 'keydown'].forEach(t => document.addEventListener(t, armGuard, true));
 function navPush() {
   navDepth += 1;
   try { history.pushState({ beeper: navDepth }, ''); } catch (e) { /* ignore */ }
@@ -916,15 +925,21 @@ function leaveToHome() {
 }
 // In-app back/home buttons go through history so the phone's back button stays in step.
 function navBack(steps = 1) {
-  steps = Math.min(steps, navDepth);
+  steps = Math.min(steps, Math.max(0, navDepth));
   if (steps > 0) history.go(-steps);
   else leaveToHome();
 }
 window.addEventListener('popstate', e => {
-  const target = (e.state && e.state.beeper) || 0;
+  const target = e.state && typeof e.state.beeper === 'number' ? e.state.beeper : -1;
   if (target >= navDepth) { // browser "forward": not supported, undo it
     const extra = target - navDepth;
     if (extra > 0) history.go(-extra);
+    return;
+  }
+  if (target === -1) { // back pressed on home: stay in the app
+    navDepth = -1;
+    if (state.view !== 'home') leaveToHome();
+    armGuard();
     return;
   }
   if (target === 0) { navDepth = 0; leaveToHome(); return; }
@@ -1042,7 +1057,7 @@ async function boot() {
     toast('Storage is unavailable, so progress won\u2019t be saved.');
   }
   rebuildIndex();
-  try { history.replaceState({ beeper: 0 }, ''); } catch (e) { /* ignore */ }
+  try { history.replaceState({ beeper: -1 }, ''); } catch (e) { /* ignore */ }
   go('home');
   flushOutbox();
   syncSharedBanks();
