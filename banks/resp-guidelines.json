@@ -3359,7 +3359,7 @@
    "references": [
     {
      "title": "Treatment of Adult Obstructive Sleep Apnea with Positive Airway Pressure: AASM Clinical Practice Guideline (J Clin Sleep Med 2019)",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6374094/#:~:text=We%20suggest%20that%20clinicians%20use%20positive%20airway%20pressure,with%20comorbid%20hypertension",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6374094/#:~:text=to%20treat%20OSA%20in%20adults%20with%20comorbid%20hypertension",
      "supports": "PAP for OSA with comorbid hypertension (conditional)"
     }
    ],
@@ -6211,8 +6211,8 @@
     },
     {
      "title": "Physiologic Evaluation of the Patient With Lung Cancer Being Considered for Resectional Surgery: ACCP Guidelines (2013)",
-     "url": "https://www.uthsc.edu/internal/residency/documents/consult-curriculum/lung-resectionaccp-20132013.pdf#page=5",
-     "supports": "ThRCRI >1.5 → cardiology referral (p. e170S)"
+     "url": "https://www.uthsc.edu/internal/residency/documents/consult-curriculum/lung-resectionaccp-20132013.pdf#page=6",
+     "supports": "ThRCRI >1.5 → cardiology referral (p. e171S, Figure 1)"
     }
    ],
    "source": {
@@ -9144,8 +9144,8 @@
    "references": [
     {
      "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
-     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=26",
-     "supports": "Reliever (ICS-formoterol) can be taken before exercise (printed p. 26)"
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=24",
+     "supports": "Reliever (ICS-formoterol) can be taken before exercise (printed p. 24)"
     }
    ],
    "source": {
@@ -10012,8 +10012,8 @@
    "references": [
     {
      "title": "GINA 2026 Summary Guide: Asthma Management and Prevention for Adults and Adolescents",
-     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=37",
-     "supports": "If ipratropium is available, give 4 puffs each time salbutamol is given (printed p. 37)"
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=36",
+     "supports": "If ipratropium is available, give 4 puffs each time salbutamol is given (printed p. 36, Figure 9)"
     }
    ],
    "source": {
@@ -10837,8 +10837,8 @@
    "references": [
     {
      "title": "GINA 2026 Summary Guide",
-     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=35",
-     "supports": "Anaphylaxis and asthma: give epinephrine first"
+     "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=36",
+     "supports": "Anaphylaxis and asthma: give epinephrine first (printed p. 36, Figure 9)"
     }
    ],
    "source": {
@@ -12367,7 +12367,7 @@
    }
   }
  ],
- "version": "2026-12-15 13:30",
+ "version": "2026-12-15 20:05",
  "generator": {
   "type": "de-novo-rcpsc-im",
   "runs": [
