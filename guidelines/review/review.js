@@ -166,9 +166,10 @@ function renderList() {
         <div class="row" data-id="${esc(r.rec_id)}">
           <div class="meta">${esc(r.rec_id)} · ${esc(r.guideline)} · ${esc(r.section)}</div>
           <div>${esc(r.summary)}</div>
-          <div class="wb">${wantBadges(r)}</div>
+          <div class="wb">${strengthBadge(r)}${wantBadges(r)}</div>
         </div>
       </div>`).join('');
+    document.querySelectorAll('.pickrow .row').forEach(wirePeek);
     document.querySelectorAll('.pickrow .pick').forEach(b => b.onclick = e => {
       e.stopPropagation();
       const card = b.closest('.pickrow'), id = card.dataset.id, r = rowsById()[id];
@@ -176,7 +177,7 @@ function renderList() {
       marks.w[id] = { want: now, at: stamp() };
       saveMarks();
       b.classList.toggle('on', now === 'yes'); b.setAttribute('aria-pressed', now === 'yes');
-      card.querySelector('.wb').innerHTML = wantBadges(r);
+      card.querySelector('.wb').innerHTML = strengthBadge(r) + wantBadges(r);
       const n = data.rows.filter(x => wState(x) === 'yes').length;
       const sc = document.getElementById('selcount'); if (sc) sc.textContent = `${n} selected`;
       const d = data.rows.filter(x => wState(x)).length;
@@ -204,6 +205,53 @@ function recHTML(r) {
     ${r.quote ? `<blockquote>${esc(r.quote)}</blockquote>` : `<p>${esc(r.summary)} <span class="meta">(paraphrase)</span></p>`}
     ${r.currency && r.currency !== 'current' ? `<p class="meta">${esc(r.currency)}</p>` : ''}</div>`;
 }
+
+function strengthBadge(r) {
+  const t = (r.strength || '').trim();
+  return t && t !== '—' ? badge(t, 'b-str') : badge('no grade listed', 'b-nostr');
+}
+
+// ---------- hold or hover 2 s to see the full statement ----------
+const PEEK_MS = 2000;
+let peekTimer = null, peekShown = false;
+function hidePeek() {
+  clearTimeout(peekTimer); peekTimer = null;
+  const p = document.getElementById('peek'); if (p) p.remove();
+  document.querySelectorAll('.row.peeking').forEach(e => e.classList.remove('peeking'));
+}
+function showPeek(el) {
+  hidePeek();
+  const r = rowsById()[el.dataset.id]; if (!r) return;
+  const p = document.createElement('div');
+  p.id = 'peek';
+  const full = (r.quote || '').trim();
+  p.innerHTML = `<div class="meta">${esc(r.rec_id)} · ${esc(r.guideline)}${r.guideline_no ? ' · ' + esc(r.guideline_no) : ''}${r.strength ? ' · ' + esc(r.strength) : ''}</div>` +
+    (full ? `<div class="peektext">${esc(full)}</div>`
+          : `<div class="peektext">${esc(r.summary)}</div><div class="meta">Exact guideline wording not added yet, so this is the summary.</div>`);
+  document.body.appendChild(p);
+  const box = el.getBoundingClientRect(), h = p.offsetHeight;
+  const below = box.bottom + 8 + h < window.innerHeight - 60;
+  p.style.top = Math.max(8, below ? box.bottom + 8 : box.top - h - 8) + 'px';
+  el.classList.add('peeking');
+  peekShown = true;
+}
+function wirePeek(el) {
+  const start = () => { clearTimeout(peekTimer); peekShown = false; el.classList.add('pressing'); peekTimer = setTimeout(() => { el.classList.remove('pressing'); showPeek(el); }, PEEK_MS); };
+  const cancel = () => { clearTimeout(peekTimer); peekTimer = null; el.classList.remove('pressing'); };
+  // mouse: hover 2 s shows it, leaving hides it
+  el.addEventListener('mouseenter', e => { if (e.pointerType === 'touch' || el._touched) return; start(); });
+  el.addEventListener('mouseleave', () => { if (el._touched) return; cancel(); hidePeek(); });
+  // touch: press and hold 2 s; moving the finger (scrolling) cancels
+  el.addEventListener('touchstart', () => { el._touched = true; start(); }, { passive: true });
+  el.addEventListener('touchmove', cancel, { passive: true });
+  el.addEventListener('touchend', cancel);
+  el.addEventListener('touchcancel', cancel);
+  el.addEventListener('contextmenu', e => e.preventDefault());
+  // a hold that opened the peek should not also open the recommendation
+  el.addEventListener('click', e => { if (peekShown) { e.stopImmediatePropagation(); e.preventDefault(); peekShown = false; } }, true);
+}
+document.addEventListener('touchstart', e => { if (document.getElementById('peek') && !e.target.closest('.row.peeking')) hidePeek(); }, { passive: true });
+window.addEventListener('scroll', () => { if (document.getElementById('peek')) hidePeek(); }, { passive: true });
 
 function wantBadges(r) {
   const n = qids(r).length, w = wState(r);

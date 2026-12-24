@@ -60,6 +60,13 @@
     .pickrow .row { flex: 1; cursor: pointer; }
     .pick { flex: none; width: 44px; height: 44px; border-radius: 10px; background: transparent; color: transparent; border: 2px solid var(--line); font-size: 22px; font-weight: 700; padding: 0; }
     .pick.on { background: var(--good); border-color: var(--good); color: #fff; }
+    .b-str { background: var(--surface); border-color: var(--ink); font-weight: 600; }
+    .b-nostr { color: var(--muted); border-style: dashed; }
+    .pickrow .row { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    .row.pressing { opacity: .75; transition: opacity 2s; }
+    .row.peeking { outline: 2px solid var(--good); outline-offset: 4px; border-radius: 6px; }
+    #peek { position: fixed; left: 50%; transform: translateX(-50%); width: min(92vw, 640px); max-height: 60vh; overflow: auto; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: 0 8px 28px rgba(0,0,0,.18); }
+    #peek .peektext { margin: 6px 0; line-height: 1.45; }
     details.mini { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; margin: 6px 0; }
     details.mini summary { cursor: pointer; }
     .empty { color: var(--muted); text-align: center; padding: 30px 0; }
@@ -88,6 +95,6 @@
       <button id="export">Download marks</button>
     </span>
   </footer>
-  <script src="review.js?v=7"></script>
+  <script src="review.js?v=8"></script>
 </body>
 </html>
