@@ -6,6 +6,7 @@ const ASSETS = [
   'fonts/atkinson-hyperlegible-latin-400-normal.woff2',
   'fonts/atkinson-hyperlegible-latin-700-normal.woff2',
   'fonts/vt323-latin-400-normal.woff2',
+  'lab/core.js', 'lab/game.js', 'lab/lab.css',
 ];
 
 self.addEventListener('install', e => {
@@ -23,7 +24,7 @@ self.addEventListener('activate', e => {
 // App code (the page, app.js, styles.css, manifest) is network-first: when online, every launch gets
 // the newest version, so updates show up without closing the app twice. If the network is slow
 // (>3 s) or offline, the saved copy is used. Fonts and icons rarely change, so they stay cache-first.
-const NETWORK_FIRST = /\/(index\.html|app\.js|styles\.css|manifest\.webmanifest)?$/;
+const NETWORK_FIRST = /\/(index\.html|app\.js|styles\.css|manifest\.webmanifest|lab\/[\w-]+\.(js|css))?$/;
 const TIMEOUT_MS = 3000;
 
 function networkFirst(req) {

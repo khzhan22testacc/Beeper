@@ -419,6 +419,7 @@ function viewHome() {
   <header class="top">
     <h1 class="logo">Beeper</h1>
     <div class="top-right">
+      ${window.BeeperLab ? `<button class="link-btn" data-action="go" data-view="lab">${esc(BeeperLab.label)}</button>` : ''}
       <button class="link-btn" data-action="go" data-view="stats">Stats</button>
       <button class="link-btn" data-action="go" data-view="settings">Settings</button>
     </div>
@@ -431,6 +432,7 @@ function viewHome() {
       <div><div class="num">${st.missed}</div><div class="lab">Incorrect</div></div>
     </div>
   </section>
+  ${window.BeeperLab ? BeeperLab.homeCard() : ''}
 
   <section class="card">
     <h2>By bank <span class="small muted" style="font-weight:400">· tap one to practise it</span></h2>
@@ -652,9 +654,11 @@ function viewSettings() {
 function render() {
   const app = document.getElementById('app');
   const views = { home: viewHome, quiz: viewQuiz, stats: viewStats, settings: viewSettings };
+  if (window.BeeperLab) views.lab = () => BeeperLab.view(); // Lab prototype (see lab/)
   if (state.view === 'quiz' && !state.run) state.view = 'home';
   app.innerHTML = (views[state.view] || viewHome)();
   if (state.view === 'settings') fillPersist();
+  if (window.BeeperLab && BeeperLab.afterRender) BeeperLab.afterRender(state.view);
 }
 async function fillPersist() {
   const el = document.getElementById('persist');
@@ -738,6 +742,7 @@ function choose(label) {
   render();
   if (ok) confetti(document.querySelector('.opt.correct'));
   flashLed(ok ? 'flash' : 'miss');
+  if (window.BeeperLab) { try { BeeperLab.onAnswer({ item: state.byKey.get(run.key), ok }); } catch (e) { /* the Lab never blocks questions */ } }
 }
 
 // ---------- Feedback ----------
@@ -1086,7 +1091,7 @@ const actions = {
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-action]');
   if (!el || el.disabled) return;
-  const fn = actions[el.dataset.action];
+  const fn = actions[el.dataset.action] || (window.BeeperLab && BeeperLab.actions[el.dataset.action]);
   if (fn) fn(el);
 });
 document.addEventListener('change', async e => {
@@ -1142,6 +1147,7 @@ async function boot() {
   }
   rebuildIndex();
   backfillHashes();
+  if (window.BeeperLab) { try { await BeeperLab.load(); } catch (e) { /* start the Lab empty */ } }
   try { history.replaceState({ beeper: -1 }, ''); } catch (e) { /* ignore */ }
   go('home');
   flushOutbox();

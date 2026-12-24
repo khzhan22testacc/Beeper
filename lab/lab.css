@@ -1,0 +1,57 @@
+/* Beeper Lab (prototype). Shared styles; each prototype adds its own at the bottom. */
+.mic { display: block; width: 100%; height: auto; overflow: visible; }
+.rar { display: inline-block; font-size: .78rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; letter-spacing: .02em; }
+.rar.r1 { background: #E1E8D6; color: #4A5A3C; }
+.rar.r2 { background: #D6E8F7; color: #24598A; }
+.rar.r3 { background: #EBDDF8; color: #6A3C96; }
+.rar.r4 { background: #FBEBC0; color: #85601A; }
+@media (prefers-color-scheme: dark) {
+  .rar.r1 { background: #2C3626; color: #C3D3AE; }
+  .rar.r2 { background: #1D3346; color: #9CCBF3; }
+  .rar.r3 { background: #33243F; color: #D9B9F5; }
+  .rar.r4 { background: #3E321A; color: #F5D689; }
+}
+.lab-top-num { font-family: var(--lcdfont); font-size: 1.6rem; line-height: 1; }
+.lab-home { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+.lab-home .plate { width: 64px; height: 64px; flex: none; }
+.lab-home .lh-text { flex: 1; min-width: 0; }
+.lab-home .lh-go { font-weight: 700; color: var(--focus); white-space: nowrap; }
+.lab-dot { display: inline-block; min-width: 22px; padding: 0 6px; border-radius: 999px; background: var(--bad); color: #fff; font-size: .8rem; text-align: center; margin-left: 4px; }
+
+/* Collection grid */
+.dex { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.dex-cell { position: relative; border: 1.5px solid var(--line); border-radius: 12px; padding: 6px 4px 4px; background: var(--bg); text-align: center; font-size: .78rem; line-height: 1.2; }
+.dex-cell .mic { width: 70px; margin: 0 auto; }
+.dex-cell.locked .mic { filter: brightness(0) opacity(.18); }
+.dex-cell.locked .dex-nick { color: var(--muted); }
+.dex-cell.r2 { border-color: #9CC4E8; } .dex-cell.r3 { border-color: #C9A6EA; } .dex-cell.r4 { border-color: #E6C36A; box-shadow: 0 0 0 2px rgba(242,193,78,.25); }
+.dex-cell.locked { border-color: var(--line); box-shadow: none; }
+.dex-nick { font-weight: 700; margin-top: 2px; }
+.dex-count { position: absolute; top: 4px; right: 6px; font-size: .72rem; color: var(--muted); font-weight: 700; }
+.dex-new { position: absolute; top: 4px; left: 4px; background: var(--bad); color: #fff; font-size: .62rem; font-weight: 700; padding: 0 5px; border-radius: 6px; }
+
+/* Full-screen reveal layer */
+.lab-modal { position: fixed; inset: 0; z-index: 40; background: rgba(12, 17, 16, .82); display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; animation: lab-fade .2s ease-out; }
+.lab-modal-in { width: 100%; max-width: 420px; text-align: center; color: #F2F5EF; }
+.lab-modal .btn { background: #F2F5EF; color: #1E2A27; border-color: #F2F5EF; }
+.lab-modal .btn.ghost { background: transparent; color: #F2F5EF; border-color: rgba(242,245,239,.5); }
+.lab-modal .small { color: rgba(242,245,239,.75); }
+@keyframes lab-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.mic-detail { background: var(--surface); color: var(--ink); border-radius: 18px; padding: 18px 18px 16px; border: 3px solid var(--line); }
+.mic-detail.r2 { border-color: #5DA9E9; } .mic-detail.r3 { border-color: #C792EA; } .mic-detail.r4 { border-color: #F2C14E; box-shadow: 0 0 30px rgba(242,193,78,.45); }
+.mic-big { width: 170px; margin: 0 auto 6px; }
+.mic-nick { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+.mic-name { color: var(--muted); margin: 2px 0 8px; }
+.mic-fact { text-align: left; margin: 12px 0 0; font-size: .95rem; }
+.pop-in { animation: lab-pop .55s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes lab-pop { 0% { transform: scale(.2) rotate(-12deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+.wiggle { animation: lab-wiggle .5s ease-in-out infinite; }
+@keyframes lab-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.bob .mic { animation: lab-bob 2.4s ease-in-out infinite; }
+@keyframes lab-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.lab-tools { border-style: dashed; }
+.lab-tools .btn-row { flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { .pop-in, .wiggle, .bob .mic, .lab-modal { animation: none !important; } }
+
+/* ---- Prototype styles below ---- */
