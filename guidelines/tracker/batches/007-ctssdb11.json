@@ -1,0 +1,138 @@
+{
+ "batch": "007-ctssdb11",
+ "guidelines": [
+  "CTSSDB11"
+ ],
+ "at": "2026-12-24",
+ "note": "Wording copied from the PMC page text. No new questions.",
+ "rows": [
+  {
+   "rec_id": "CTSSDB11-I-1",
+   "quote": "Patients with suspected severe OSAS, and patients working in safety-critical occupations should be investigated within four weeks of the referral to a diagnostic sleep facility. (Grade of recommendation: 1C)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=Patients%20with%20suspected%20severe%20OSAS%2C%20and%20patients%20working",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-I-2",
+   "quote": "Patients with the following comorbidities or conditions should be investigated within four weeks: unstable ischemic heart disease, recent cerebrovascular disease, congestive heart failure, refractory systemic hypertension, obstructive/restrictive lung disease, pulmonary hypertension, hypercapnic respiratory failure or pregnancy. All patients within six months of the referral to the diagnostic sleep facility. (Grade of recommendation: 2C)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=Patients%20with%20the%20following%20comorbidities%20or%20conditions%20should",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-II-1",
+   "quote": "Level I (complete laboratory technologist-attended PSG remains the accepted standard for evaluation of sleep disordered breathing and is the test of choice when readily available. (Grade of recommendation: 1B)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=Level%20I%20%28complete%20laboratory%20technologist%2Dattended%20PSG",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-II-2",
+   "quote": "Level II, III and IV (including oximetry) portable monitoring studies can be used to confirm the diagnosis of OSAS and institute appropriate treatment in patients with a moderate to high pretest probability of this disorder when integrated into a package of care that includes the appropriate level of physician and allied health professional expertise, and the back-up availability of PSG (Grade of recommendation: 1B)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=Level%20II%2C%20III%20and%20IV%20%28including%20oximetry%29%20portable",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-II-3",
+   "quote": "These devices should be used only with caution in patients with comorbid diseases and for the diagnosis of other forms of sleep disordered breathing. (Grade of recommendation: 2C)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=These%20devices%20should%20be%20used%20only%20with%20caution",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-II-4",
+   "quote": "The limitations of overnight oximetry in distinguishing between the different types of sleep disordered breathing must be fully appreciated before they are used to make diagnostic and therapeutic decisions. (Grade of recommendation: 1B)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=The%20limitations%20of%20overnight%20oximetry%20in%20distinguishing%20between",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-III-1",
+   "quote": "Treatment should be considered in asymptomatic patients with significant cardiovascular disease (including hypertension), especially if the AHI is 19/h or greater. (Grade of recommendation: 2C)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=Treatment%20should%20be%20considered%20in%20asymptomatic%20patients%20with",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-IV-1",
+   "quote": "Conventional CPAP at a fixed pressure is the primary treatment for patients with OSAS. (Grade of recommendation: 1B)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=Conventional%20CPAP%20at%20a%20fixed%20pressure%20is%20the",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-IV-2",
+   "quote": "APAP is an alternative effective treatment to fixed CPAP for OSAS in the absence of comorbid diseases and conditions. (Grade of recommendation: 1B)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=APAP%20is%20an%20alternative%20effective%20treatment%20to%20fixed",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-V-1",
+   "quote": "Bariatric (weight loss) surgery should be considered in the management of OSAS in morbidly obese patients (BMI of greater than 40 kg/m2), and in those with a BMI of greater than 35 kg/m2 who also have serious comorbid disease, after failure to lose weight or to maintain weight loss with dietary and lifestyle approaches (Grade of recommendation: 1C)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=Bariatric%20%28weight%20loss%29%20surgery%20should%20be%20considered%20in",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-V-2",
+   "quote": "A diagnostic sleep study should be undertaken in asymptomatic patients after achievement of maximum weight loss (usually one-year postbariatric surgery), to re-evaluate OSAS severity, before abandoning CPAP or other treatment for OSAS. (Grade of recommendation: 2C)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=A%20diagnostic%20sleep%20study%20should%20be%20undertaken%20in",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-VI-1",
+   "quote": "Optimization of medical HF therapy should be the first step in the management of CSAS in patients with HF. (Grade of recommendation: 1C)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=Optimization%20of%20medical%20HF%20therapy%20should%20be%20the",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-VI-2",
+   "quote": "If CSAS persists after optimal medical HF treatment has been established, patients should be considered for a three-month trial of CPAP. If the AHI has decreased to below 15 on a repeat sleep study, CPAP can be continued. However, if the AHI remains at 15 or greater, CPAP should be discontinued. (Grade of recommendation: 2C)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=If%20CSAS%20persists%20after%20optimal%20medical%20HF%20treatment",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-VII-1",
+   "quote": "CompSA should be recognized as a distinct clinical entity. (Grade of recommendation: 2C)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=CompSA%20should%20be%20recognized%20as%20a",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-VII-2",
+   "quote": "CompSA is defined as a form of central sleep apnea specifically identified by the emergence of central apneas or hypopneas on exposure to CPAP or spontaneous mode BPAP when obstructive events have disappeared, with a central apnea-hypopnea index of 5/h or greater after CPAP has been titrated to eliminate OSAS. (Grade of recommendation: 2C)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=CompSA%20is%20defined%20as%20a%20form%20of%20central",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-VIII-1",
+   "quote": "Variable expiratory pressure does not appear to have clear advantages over fixed CPAP with respect to adherence or clinical outcomes; however, it is recommended that it be considered an option in CPAP-intolerant patients. (Grade of recommendation: 2C)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=Variable%20expiratory%20pressure%20does%20not%20appear%20to%20have",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-VIII-2",
+   "quote": "BPAP should be reserved for patients with ventilatory failure. (Grade of recommendation: 2B)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=BPAP%20should%20be%20reserved%20for%20patients",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "CTSSDB11-VIII-3",
+   "quote": "ASV should be considered in patients with CSR syndrome or CompSA; however, the long-term benefits over CPAP or BPAP related to adherence or quality of life are unknown. (Grade of recommendation: 2C)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/#:~:text=ASV%20should%20be%20considered%20in%20patients%20with%20CSR",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  }
+ ],
+ "new_rows": [],
+ "draft_questions": []
+}

@@ -1,0 +1,145 @@
+{
+ "batch": "008-osadrv14",
+ "guidelines": [
+  "OSADRV14"
+ ],
+ "at": "2026-12-24",
+ "note": "Wording copied from the PMC page text. Rows 1-8 are the paper's Key Messages; rows 9-19 are statements from Table 2 (Canadian column) and the narrative, since the paper numbers only 8. No new questions.",
+ "rows": [
+  {
+   "rec_id": "OSADRV14-1",
+   "quote": "Key Message 1: Severity of OSA alone is not a reliable predictor of collision risk and should not be used in isolation to assess fitness to drive.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=Severity%20of%20OSA%20alone%20is%20not%20a%20reliable%20predictor%20of%20collision%20risk%20and%20should%20not",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "OSADRV14-2",
+   "quote": "Key Message 2: The severity of OSA should be considered in the context of other factors (eg, comorbidities, medications, sleep/wake schedule, sleep deprivation, degree of subjective/objective sleepiness, history of collisions) to assess fitness to drive.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=The%20severity%20of%20OSA%20should%20be%20considered%20in%20the%20context%20of%20other%20factors%20%28eg",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "OSADRV14-3",
+   "quote": "Key Message 3: A qualified sleep medicine physician with experience and knowledge in assessing risk associated with sleepiness is the best person to advise driving authorities on fitness to drive related to OSA. The decision to restrict driving is ultimately one made by the motor vehicle licencing authority; however, they should take into account the information and recommendations provided by the sleep medicine physician and should follow provincial guidelines.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=A%20qualified%20sleep%20medicine%20physician%20with%20experience%20and%20knowledge%20in%20assessing%20risk%20associated%20with%20sleepiness%20is%20the%20best%20person",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "OSADRV14-4",
+   "quote": "Key Message 4: For patients prescribed CPAP, objective CPAP compliance of at least 4 h for >70% of nights should be documented (over at least 30 days). Efficacy should be documented in terms of reversing the symptoms and improvement in sleep apnea monitoring (eg, AHI ≤20 events/h). This could include verification of adequate treatment according to the downloaded CPAP data, oximetry, level 3 sleep study or PSG.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=For%20patients%20prescribed%20CPAP%2C%20objective%20CPAP%20compliance",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "OSADRV14-5",
+   "quote": "Key Message 5: For patients treated with surgery or an oral appliance, verification of adequate sleep apnea treatment should be obtained by PSG or level 3 sleep study (eg, AHI ≤20 events/h). Reported compliance of at least 4 h per night for >70% of nights should be documented (oral appliance). We recognize the limitations of subjective reporting for oral appliances, and suggest using devices with objective compliance monitoring once available.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=verification%20of%20adequate%20sleep%20apnea%20treatment%20should%20be%20obtained%20by%20PSG",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "OSADRV14-6",
+   "quote": "Key Message 6: A driver diagnosed with OSA may be recertified as fit to drive based on assessment of symptoms and demonstrating compliance with treatment. (Frequency of assessment should be closely aligned with the provincial driver’s license renewal period) Minimally acceptable compliance with positive airway pressure treatment consists of at least 4 h per day of use on 70% of days (over at least 30 days, and within the previous 90 days). With oral appliances, reported use should be at least 70% of nights. For noncommercial drivers, recertification of fitness to drive can be performed by either a sleep physician or the patient’s family physician.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=Frequency%20of%20assessment%20should%20be%20closely%20aligned",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "OSADRV14-7",
+   "quote": "Key Message 7: Assessment of fitness to drive should be more stringent for patients driving commercial vehicles.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=Assessment%20of%20fitness%20to%20drive%20should%20be%20more%20stringent%20for%20patients%20driving%20commercial",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "OSADRV14-8",
+   "quote": "Key Message 8: The MEP recommendations to the FMCSA were adapted for Canadian practitioners and are detailed in Table 2.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=The%20MEP%20recommendations%20to%20the%20FMCSA%20were%20adapted%20for%20Canadian%20practitioners%20and%20are%20detailed",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "OSADRV14-9",
+   "quote": "Table 2, OSA screening (Canadian recommendations): All commercial drivers should be screened for OSA based on symptoms, questionnaires, and body mass index. Drivers at high risk for OSA should be sent for confirmatory testing.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=All%20commercial%20drivers%20should%20be%20screened%20for%20OSA%20based%20on%20symptoms",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands; not a numbered key message (from Table 2 or the text)"
+  },
+  {
+   "rec_id": "OSADRV14-10",
+   "quote": "Table 2, General recommendations (Canadian recommendations): OSA diagnosis precludes unconditional certification. However, a driver with an OSA diagnosis may be certified if the following conditions are met: The driver has untreated OSA with an AHI ≤20 events/h (ie, mild-to-moderate OSA); and The driver does not admit to experiencing excess sleepiness during the major wake period; or The driver’s OSA is being effectively treated.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=However%2C%20a%20driver%20with%20an%20OSA%20diagnosis%20may%20be%20certified",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands; not a numbered key message (from Table 2 or the text)"
+  },
+  {
+   "rec_id": "OSADRV14-11",
+   "quote": "Table 2, Immediate disqualification (Canadian recommendations): Drivers should be disqualified immediately or denied certification if any of the following conditions are met: The driver admits to experiencing excessive sleepiness during the major wake period while driving, or The driver experienced a crash associated with falling asleep in the past five years if effective therapy has not been instituted in the interim; or The driver has been found to be noncompliant with treatment.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=The%20driver%20experienced%20a%20crash%20associated%20with%20falling%20asleep%20in%20the%20past%20five%20years",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands; not a numbered key message (from Table 2 or the text)"
+  },
+  {
+   "rec_id": "OSADRV14-12",
+   "quote": "Table 2, Conditional certification (Canadian recommendations): Drivers may be granted conditional certification if any of the following conditions are met: The driver has an AHI >20 events/h until compliant with PAP, or The driver has undergone surgery and is pending follow-up monitoring of sleep and symptoms, or The driver has a body mass index ≥35 kg/m2 pending a sleep study.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=The%20driver%20has%20undergone%20surgery%20and%20is%20pending%20follow",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands; not a numbered key message (from Table 2 or the text)"
+  },
+  {
+   "rec_id": "OSADRV14-13",
+   "quote": "Table 2, Recertification (Canadian recommendations): A driver with an OSA diagnosis should be recertified annually, based on demonstrating compliance with treatment. Minimally acceptable compliance with PAP treatment consists of at least 4 h/day of use on 70% of days (over at least a 30-day period of time peformed within the previous 90 days).",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=A%20driver%20with%20an%20OSA%20diagnosis%20should%20be%20recertified%20annually",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands; not a numbered key message (from Table 2 or the text)"
+  },
+  {
+   "rec_id": "OSADRV14-14",
+   "quote": "Table 2, OSA screening (Canadian recommendations): Although a qualified sleep medicine physician is not required to see every driver, a qualified sleep medicine physician should oversee the screening, testing, and treatment program acting as a resource for the driver’s assessing physician. (Text: Of note, commercial drivers would be considered as members of a safety-critical occupation and should ideally be seen within four weeks of referral to a sleep centre as per the 2011 CTS sleep apnea guidelines.)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=Although%20a%20qualified%20sleep%20medicine%20physician%20is%20not%20required%20to%20see%20every%20driver",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands; not a numbered key message (from Table 2 or the text)"
+  },
+  {
+   "rec_id": "OSADRV14-15",
+   "quote": "The role of the physician is to assess medical fitness to drive, while the role of the licensing authority is to determine eligibility to drive and issuing/restricting driving licenses.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=The%20role%20of%20the%20physician%20is%20to%20assess%20medical%20fitness%20to%20drive",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands; not a numbered key message (from Table 2 or the text)"
+  },
+  {
+   "rec_id": "OSADRV14-16",
+   "quote": "Ideally, before initiating any therapy, the individual should be seen by a qualified sleep medicine physician. However, the working group was cognizant of the resource implications of this given the lack of access to sleep medicine physicians, especially in more rural areas. Therefore, a physician who has experience with the management and monitoring of patients with OSA would be a reasonable alternative.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=Ideally%2C%20before%20initiating%20any%20therapy%2C%20the%20individual%20should%20be%20seen",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands; not a numbered key message (from Table 2 or the text)"
+  },
+  {
+   "rec_id": "OSADRV14-17",
+   "quote": "In the discussion, a distinction was made between the requirement to report and recommendation to restrict driving. For example, in Ontario, a physician may have a duty to report a patient with OSA, but can also recommend that the patient’s license not be restricted if he/she is not believed to be at high risk for experiencing an MVC.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=In%20the%20discussion%2C%20a%20distinction%20was%20made%20between%20the%20requirement%20to%20report",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands; not a numbered key message (from Table 2 or the text)"
+  },
+  {
+   "rec_id": "OSADRV14-18",
+   "quote": "It was also believed that the encounter between the patient and the physician would be an excellent opportunity to provide education about the links between sleep disorders and the risk for MVCs, and how this risk may be modified by other factors such as medications, sleep schedules and circadian effects. In addition, this encounter would provide an opportunity to provide counselling about good sleep habits.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=It%20was%20also%20believed%20that%20the%20encounter%20between%20the%20patient%20and%20the%20physician",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands; not a numbered key message (from Table 2 or the text)"
+  },
+  {
+   "rec_id": "OSADRV14-19",
+   "quote": "Patients should, however, undergo a periodic (eg, at least every five years) review of their OSA treatments, including assessments of symptoms and compliance by their primary care physician or sleep specialist.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/#:~:text=Patients%20should%2C%20however%2C%20undergo%20a%20periodic",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands; not a numbered key message (from Table 2 or the text)"
+  }
+ ],
+ "new_rows": [],
+ "draft_questions": []
+}
