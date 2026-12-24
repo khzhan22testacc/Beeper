@@ -55,3 +55,22 @@
 @media (prefers-reduced-motion: reduce) { .pop-in, .wiggle, .bob .mic, .lab-modal { animation: none !important; } }
 
 /* ---- Prototype styles below ---- */
+/* Prototype 2: incubator */
+.inc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.inc-slot { text-align: center; border: 1.5px dashed var(--line); border-radius: 14px; padding: 10px 8px; background: var(--bg); }
+.inc-slot.done { border-style: solid; border-color: var(--good); background: var(--good-bg); }
+.inc-plate { display: block; width: 100%; max-width: 130px; margin: 0 auto; padding: 0; border: 0; background: none; }
+.inc-plate:disabled { cursor: default; opacity: 1; }
+.inc-plate .plate { width: 100%; height: auto; }
+.inc-plate .plate.ghost { opacity: .35; }
+.inc-name { font-weight: 700; font-size: .9rem; margin-top: 4px; }
+.inc-ready { font-weight: 700; color: var(--good); font-size: .9rem; }
+.inc-bar { height: 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; margin: 6px 10px 2px; }
+.inc-bar span { display: block; height: 100%; background: #E8826B; }
+.inc-big { width: 280px; max-width: 80vw; margin: 10px auto; }
+.inc-big .plate { width: 100%; height: auto; }
+.inc-col { cursor: pointer; animation: inc-pulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.inc-col.taken { opacity: .3; animation: none; cursor: default; }
+@keyframes inc-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.inc-tag { font-weight: 700; color: var(--good); margin: 8px 0 0; }
+@media (prefers-reduced-motion: reduce) { .inc-col { animation: none; } }
