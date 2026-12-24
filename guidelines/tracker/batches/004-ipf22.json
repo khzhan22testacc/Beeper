@@ -1,0 +1,93 @@
+{
+ "batch": "004-ipf22",
+ "guidelines": [
+  "IPF22"
+ ],
+ "at": "2026-12-24",
+ "note": "Wording copied from the PMC page text (browser snapshot); consensus statements quoted from the narrative or figure legend. No new questions.",
+ "rows": [
+  {
+   "rec_id": "IPF22-C-1",
+   "quote": "Four HRCT categories were defined in the 2018 guidelines for diagnosis of IPF: UIP pattern, probable UIP pattern, indeterminate for UIP pattern, and alternative diagnosis ... the guideline committee decided to retain the four categories with minor modifications for the purpose of clarity",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=Four%20HRCT%20categories%20were%20defined%20in%20the%202018%20guidelines",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "IPF22-C-2",
+   "quote": "in the appropriate clinical context, histopathological confirmation of the UIP pattern is not required to ascertain the diagnosis of IPF in patients with either the probable UIP pattern or the UIP pattern",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=histopathological%20confirmation%20of%20the%20UIP%20pattern%20is%20not%20required",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "IPF22-1",
+   "quote": "We suggest that TBLC be regarded as an acceptable alternative to SLB for making a histopathological diagnosis in patients with ILD of undetermined type in medical centers with experience performing and interpreting TBLC (conditional recommendation, very low quality evidence).",
+   "strength": "Conditional; very low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=We%20suggest%20that%20TBLC%20be%20regarded%20as%20an%20acceptable%20alternative",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "IPF22-2",
+   "quote": "We make no recommendation for or against the addition of genomic classifier testing for the purpose of diagnosing UIP in patients with ILD of undetermined type who are undergoing transbronchial forceps biopsy, because of insufficient agreement among the committee members.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=We%20make%20no%20recommendation%20for%20or%20against%20the%20addition%20of%20genomic%20classifier%20testing",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "IPF22-3",
+   "quote": "We suggest not treating patients with IPF with antacid medication for the purpose of improving respiratory outcomes (conditional recommendation, very low quality evidence).",
+   "strength": "Conditional; very low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=We%20suggest%20not%20treating%20patients%20with%20IPF%20with%20antacid%20medication",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "IPF22-4",
+   "quote": "We suggest not referring patients with IPF for antireflux surgery for the purpose of improving respiratory outcomes (conditional recommendation, very low quality evidence).",
+   "strength": "Conditional; very low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=We%20suggest%20not%20referring%20patients%20with%20IPF%20for%20antireflux%20surgery",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "IPF22-C-3",
+   "quote": "Treatment considerations should include both pharmacological (nintedanib and pirfenidone) and nonpharmacological (oxygen supplementation and/or pulmonary rehabilitation) therapies.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=Treatment%20considerations%20should%20include%20both%20pharmacological",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "IPF22-C-4",
+   "quote": "Patients should be evaluated every 3–6 months or more often for disease progression.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=Patients%20should%20be%20evaluated%20every%203",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "IPF22-C-5",
+   "quote": "In a patient with ILD of known or unknown etiology other than IPF who has radiological evidence of pulmonary fibrosis, PPF is defined as at least two of the following three criteria occurring within the past year with no alternative explanation",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=In%20a%20patient%20with%20ILD%20of%20known%20or%20unknown%20etiology%20other%20than%20IPF",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "IPF22-5",
+   "quote": "We suggest nintedanib for the treatment of PPF in patients who have failed standard management for fibrotic ILD, other than IPF (conditional recommendation, low-quality evidence).",
+   "strength": "Conditional; low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=We%20suggest%20nintedanib%20for%20the%20treatment%20of%20PPF",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  },
+  {
+   "rec_id": "IPF22-6",
+   "quote": "We recommend further research into the efficacy, effectiveness, and safety of pirfenidone in both 1) non-IPF ILD manifesting PPF in general and 2) specific types of non-IPF ILD manifesting PPF.",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/#:~:text=We%20recommend%20further%20research%20into%20the%20efficacy%2C%20effectiveness%2C%20and%20safety%20of%20pirfenidone",
+   "link_status": "unchecked",
+   "link_note": "2026-12-24 agent: start text copied from the page; tap to confirm it lands"
+  }
+ ],
+ "new_rows": [],
+ "draft_questions": []
+}
