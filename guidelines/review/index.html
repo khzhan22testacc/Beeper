@@ -67,6 +67,10 @@
     .row.peeking { outline: 2px solid var(--good); outline-offset: 4px; border-radius: 6px; }
     #peek { position: fixed; left: 50%; transform: translateX(-50%); width: min(92vw, 640px); max-height: 60vh; overflow: auto; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: 0 8px 28px rgba(0,0,0,.18); }
     #peek .peektext { margin: 6px 0; line-height: 1.45; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+    .links .meta { flex-basis: 100%; margin: 0; }
+    .links .open { flex: 1 1 200px; margin: 0; }
+    a.open.ghostlink { background: transparent; color: var(--ink); border: 1px solid var(--line); }
     details.mini { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; margin: 6px 0; }
     details.mini summary { cursor: pointer; }
     .empty { color: var(--muted); text-align: center; padding: 30px 0; }
@@ -95,6 +99,6 @@
       <button id="export">Download marks</button>
     </span>
   </footer>
-  <script src="review.js?v=8"></script>
+  <script src="review.js?v=9"></script>
 </body>
 </html>

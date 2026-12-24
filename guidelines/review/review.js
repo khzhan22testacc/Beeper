@@ -206,6 +206,18 @@ function recHTML(r) {
     ${r.currency && r.currency !== 'current' ? `<p class="meta">${esc(r.currency)}</p>` : ''}</div>`;
 }
 
+const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
+function guideLinks(r) {
+  const g = (data.guidelines || []).find(x => x.guideline === r.guideline) || {};
+  const jump = safeUrl(r.link), home = safeUrl(g.url);
+  const out = [];
+  if (jump) out.push(`<a class="open" href="${esc(jump)}" target="_blank" rel="noopener">Open at this recommendation ↗</a>`);
+  if (home && home !== jump) out.push(`<a class="open ${jump ? 'ghostlink' : ''}" href="${esc(home)}" target="_blank" rel="noopener">Open the full guideline ↗</a>`);
+  if (!out.length) return '<p class="meta">No link for this guideline yet.</p>';
+  if (!jump) out.push('<p class="meta">No jump link to this exact recommendation yet, so this opens the guideline itself.</p>');
+  return `<div class="links">${out.join('')}</div>`;
+}
+
 function strengthBadge(r) {
   const t = (r.strength || '').trim();
   return t && t !== '—' ? badge(t, 'b-str') : badge('no grade listed', 'b-nostr');
@@ -283,7 +295,7 @@ function openW(id) {
     <div class="card">
       ${recHTML(r)}
       <div>${wantBadges(r)}</div>
-      ${r.link ? `<a class="open" href="${esc(r.link)}" target="_blank" rel="noopener">Open in the guideline ↗</a>` : ''}
+      ${guideLinks(r)}
       <h3>In Beeper now</h3>
       ${ids.length ? ids.map(i => { const q = data.questions[i]; if (!q) return ''; const a = (q.options || []).find(o => o.label === q.answer);
         return `<details class="mini"><summary><b>${esc(q.topic)}</b> · ${esc(q.lead)} → ${esc(a ? a.text : '')}</summary>${questionHTML(q)}</details>`; }).join('')
@@ -341,7 +353,7 @@ function openR(id) {
     <div class="bar"><button class="ghost" id="back">‹ List</button><span class="meta">${esc(r.rec_id)}</span></div>
     <div class="card">
       ${recHTML(r)}
-      ${r.link ? `<a class="open" href="${esc(r.link)}" target="_blank" rel="noopener">Open in the guideline ↗</a>` : '<p class="meta">No link for this row yet.</p>'}
+      ${guideLinks(r)}
       ${ids.length ? ids.map(i => data.questions[i] ? `<div class="q"><div class="meta">${esc(i)} ${data.questions[i]._bank === 'draft' ? badge('draft', 'b-warn') : ''}</div>${questionHTML(data.questions[i])}</div>` : `<p>${esc(i)}: not found</p>`).join('') : '<p class="meta">No question tests this recommendation.</p>'}
     </div>
     <div class="card checks">
