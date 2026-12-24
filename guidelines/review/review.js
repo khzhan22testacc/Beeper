@@ -77,7 +77,7 @@ function seg(name, value, opts) {
 const SHOW = {
   q: [['todo', 'To check'], ['flagged', 'Flagged'], ['done', 'Checked'], ['all', 'All']],
   r: [['todo', 'To check'], ['flagged', 'Flagged'], ['done', 'Checked'], ['gap', 'Gaps (no question)'], ['all', 'All']],
-  w: [['all', 'All'], ['yes', 'Selected'], ['todo', 'Not decided'], ['no', 'Skipped'], ['wantgap', 'Selected, no question yet']],
+  w: [['all', 'All'], ['cyes', "Claude's picks to confirm"], ['cno', "Claude's skips to check"], ['yes', 'Selected'], ['todo', 'Not decided'], ['no', 'Skipped'], ['wantgap', 'Selected, no question yet']],
 };
 function fillShow() {
   const sel = $('#show'), prev = sel.value, opts = SHOW[mode()];
@@ -123,6 +123,8 @@ function filtered() {
       if (show === 'yes' && w !== 'yes') return false;
       if (show === 'no' && w !== 'no') return false;
       if (show === 'wantgap' && !(w === 'yes' && !qids(r).length)) return false;
+      if (show === 'cyes' && !(r.claude_pick === 'yes' && !w)) return false;
+      if (show === 'cno' && !(r.claude_pick === 'no' && !w)) return false;
       if (term && !(r.rec_id + ' ' + r.summary + ' ' + r.quote + ' ' + r.section + ' ' + r.question_ids).toLowerCase().includes(term)) return false;
       return true;
     });
@@ -160,9 +162,10 @@ function renderList() {
   } else if (mode() === 'w') {
     const sel = data.rows.filter(r => wState(r) === 'yes').length;
     $('#list').innerHTML = head.replace('</p>', ` · <b id="selcount">${sel} selected</b></p>`) +
-      '<p class="meta">Tick the recommendations you want a question on. Tap the text to open one.</p>' + items.map(r => `
+      '<p class="meta">Tick ✓ for a question, ✗ to skip. "Claude: pick" or "Claude: skip" is my first pass and counts for nothing until you tick. Tap the text to open one.</p>' +
+      acceptBar(items) + items.map(r => `
       <div class="card pickrow" data-id="${esc(r.rec_id)}">
-        <button type="button" class="pick ${wState(r) === 'yes' ? 'on' : ''}" aria-label="Want a question" aria-pressed="${wState(r) === 'yes'}">✓</button>
+        <div class="pickbtns"><button type="button" class="pick ${wState(r) === 'yes' ? 'on' : ''}" aria-label="Want a question" aria-pressed="${wState(r) === 'yes'}">✓</button><button type="button" class="pick nope ${wState(r) === 'no' ? 'on' : ''}" aria-label="Skip" aria-pressed="${wState(r) === 'no'}">✗</button></div>
         <div class="row" data-id="${esc(r.rec_id)}">
           <div class="meta">${esc(r.rec_id)} · ${esc(r.guideline)} · ${esc(r.section)}</div>
           <div>${esc(r.summary)}</div>
@@ -170,13 +173,21 @@ function renderList() {
         </div>
       </div>`).join('');
     document.querySelectorAll('.pickrow .row').forEach(wirePeek);
+    const acc = document.getElementById('acceptclaude');
+    if (acc) acc.onclick = () => {
+      const todo = items.filter(r => r.claude_pick && !wState(r));
+      if (!confirm(`Mark ${todo.length} shown recommendations the way Claude picked them (${todo.filter(r => r.claude_pick === 'yes').length} want, ${todo.filter(r => r.claude_pick === 'no').length} skip)? You can still change any of them.`)) return;
+      for (const r of todo) marks.w[r.rec_id] = { want: r.claude_pick, at: stamp(), via: 'accepted-claude' };
+      saveMarks(); renderList();
+    };
     document.querySelectorAll('.pickrow .pick').forEach(b => b.onclick = e => {
       e.stopPropagation();
       const card = b.closest('.pickrow'), id = card.dataset.id, r = rowsById()[id];
-      const now = wState(r) === 'yes' ? '' : 'yes';
+      const v = b.classList.contains('nope') ? 'no' : 'yes';
+      const now = wState(r) === v ? '' : v;
       marks.w[id] = { want: now, at: stamp() };
       saveMarks();
-      b.classList.toggle('on', now === 'yes'); b.setAttribute('aria-pressed', now === 'yes');
+      card.querySelectorAll('.pick').forEach(x => { const on = (x.classList.contains('nope') ? 'no' : 'yes') === now; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
       card.querySelector('.wb').innerHTML = strengthBadge(r) + wantBadges(r);
       const n = data.rows.filter(x => wState(x) === 'yes').length;
       const sc = document.getElementById('selcount'); if (sc) sc.textContent = `${n} selected`;
@@ -239,7 +250,8 @@ function showPeek(el) {
   const full = (r.quote || '').trim();
   p.innerHTML = `<div class="meta">${esc(r.rec_id)} · ${esc(r.guideline)}${r.guideline_no ? ' · ' + esc(r.guideline_no) : ''}${r.strength ? ' · ' + esc(r.strength) : ''}</div>` +
     (full ? `<div class="peektext">${esc(full)}</div>`
-          : `<div class="peektext">${esc(r.summary)}</div><div class="meta">Exact guideline wording not added yet, so this is the summary.</div>`);
+          : `<div class="peektext">${esc(r.summary)}</div><div class="meta">Exact guideline wording not added yet, so this is the summary.</div>`) +
+    (r.claude_pick ? `<div class="meta">Claude ${r.claude_pick === 'yes' ? 'picked' : 'skipped'} this: ${esc(r.claude_reason)}</div>` : '');
   document.body.appendChild(p);
   const box = el.getBoundingClientRect(), h = p.offsetHeight;
   const below = box.bottom + 8 + h < window.innerHeight - 60;
@@ -274,7 +286,16 @@ function wantBadges(r) {
     (r.yield === 'Low-yield' ? badge('marked low-yield') : '') +
     (r.currency && r.currency !== 'current' ? badge('superseded', 'b-warn') : '') +
     (r.type && !['Recommendation'].includes(r.type) ? badge(r.type) : '') +
-    (w === 'yes' ? badge('want ✓', 'b-good') : w === 'no' ? badge('skip', 'b-bad') : '');
+    (w === 'yes' ? badge('want ✓', 'b-good') : w === 'no' ? badge('skip', 'b-bad') : '') +
+    claudeBadge(r);
+}
+function claudeBadge(r) {
+  if (!r.claude_pick) return '';
+  return badge(r.claude_pick === 'yes' ? 'Claude: pick' : 'Claude: skip', r.claude_pick === 'yes' ? 'b-claude' : 'b-claude-no');
+}
+function acceptBar(items) {
+  const n = items.filter(r => r.claude_pick && !wState(r)).length;
+  return n ? `<p class="acceptbar"><button type="button" class="ghost" id="acceptclaude">Accept Claude's choices for these ${n}</button></p>` : '';
 }
 
 function open(id, back) {
@@ -298,6 +319,7 @@ function openW(id) {
     <div class="card">
       ${recHTML(r)}
       <div>${wantBadges(r)}</div>
+      ${r.claude_pick ? `<p class="meta">Claude ${r.claude_pick === 'yes' ? 'picked' : 'skipped'} this: ${esc(r.claude_reason)}</p>` : ''}
       ${guideLinks(r)}
       <h3>In Beeper now</h3>
       ${ids.length ? ids.map(i => { const q = data.questions[i]; if (!q) return ''; const a = (q.options || []).find(o => o.label === q.answer);

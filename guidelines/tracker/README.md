@@ -13,6 +13,7 @@ One row per guideline recommendation, with the guideline's own wording, a link t
 | `batches/` | One file per pipeline batch: what the agent filled in, the questions it wrote, and its checks. Audit trail. |
 | `reviews/` | Your review marks, exported from the review page. |
 | `selected.csv` | The recommendations you ticked (want_question = yes), rebuilt by `build`: the starting list for a new bank. |
+| `claude_picks.csv` | Claude's first-pass "want a question?" picks (yes/no + one-line reason) for rows you have not decided. Shown on the review page as "Claude: pick" / "Claude: skip"; they never change `want_question` until you tick or accept them. |
 | `question_reviews.csv` | Your marks per question (link lands right, question correct), tied to the question's current text. |
 | `extracts/` | What `tools/guideline_fetch.py` found in each guideline: its recommendation statements and the link checks. |
 | `extract_ignore.csv` | Statements in a guideline that aren't recommendations, so the completeness check skips them. |

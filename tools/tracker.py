@@ -497,6 +497,21 @@ def apply_link_checks(code=None):
 
 # ---------- views ----------
 
+CLAUDE_PICKS_PATH = os.path.join(T, 'claude_picks.csv')
+
+
+def load_claude_picks():
+    """Claude's first-pass want-a-question picks: rec_id, claude_pick (yes|no), claude_reason, at."""
+    if not os.path.exists(CLAUDE_PICKS_PATH):
+        return {}
+    with open(CLAUDE_PICKS_PATH, newline='', encoding='utf-8') as f:
+        d = {r['rec_id']: r for r in csv.DictReader(f)}
+    bad = [k for k, v in d.items() if v['claude_pick'] not in ('yes', 'no')]
+    if bad:
+        sys.exit(f'claude_picks.csv: claude_pick must be yes or no: {bad[:5]}')
+    return d
+
+
 def build():
     rows = load_rows()
     save_rows(rows)  # refresh coverage
@@ -517,10 +532,13 @@ def build():
             questions[i] = {k: v for k, v in q.items() if k != 'review'} | {
                 '_bank': bank_name, '_fp': fp, '_recs': recs_of.get(i, []),
                 '_review': {k: rv[k] for k in ('link_ok', 'question_ok', 'note', 'reviewed_at')} if rv and rv.get('fingerprint') == fp else None}
-    out = {'built': now(), 'guidelines': guides, 'rows': rows, 'questions': questions}
+    # Claude's first-pass picks (claude_picks.csv) ride along for the review page; Kevin's want_question stays his own.
+    cp = load_claude_picks()
+    jrows = [r | ({'claude_pick': cp[r['rec_id']]['claude_pick'], 'claude_reason': cp[r['rec_id']]['claude_reason']} if r['rec_id'] in cp else {}) for r in rows]
+    out = {'built': now(), 'guidelines': guides, 'rows': jrows, 'questions': questions}
     with open(JSON_PATH, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
-    build_xlsx(rows, guides, live, draft)
+    build_xlsx(jrows, guides, live, draft)
     # The recommendations Kevin selected for a question (want_question = yes): the brief for a new bank.
     sel_cols = ['rec_id', 'topic', 'guideline', 'section', 'guideline_no', 'summary', 'quote', 'strength', 'link', 'question_ids']
     with open(os.path.join(T, 'selected.csv'), 'w', newline='', encoding='utf-8') as f:
@@ -583,7 +601,7 @@ def build_xlsx(rows, guides, live, draft):
 
     ws = wb.create_sheet('Recommendations')
     cols = ['rec_id', 'topic', 'guideline', 'section', 'guideline_no', 'summary', 'quote', 'strength', 'type',
-            'currency', 'link', 'link_status', 'question_ids', 'question_status', 'coverage', 'want_question', 'review_status',
+            'currency', 'link', 'link_status', 'question_ids', 'question_status', 'coverage', 'want_question', 'claude_pick', 'claude_reason', 'review_status',
             'review_note', 'yield', 'link_note', 'question_note', 'batch']
     ws.append(cols)
     for c in ws[1]:

@@ -60,6 +60,13 @@
     .pickrow .row { flex: 1; cursor: pointer; }
     .pick { flex: none; width: 44px; height: 44px; border-radius: 10px; background: transparent; color: transparent; border: 2px solid var(--line); font-size: 22px; font-weight: 700; padding: 0; }
     .pick.on { background: var(--good); border-color: var(--good); color: #fff; }
+    .pickbtns { flex: none; display: flex; flex-direction: column; gap: 6px; }
+    .pick.nope { height: 32px; font-size: 16px; }
+    .pick.nope.on { background: var(--bad, #b3261e); border-color: var(--bad, #b3261e); color: #fff; }
+    .b-claude { background: #e8e0f7; border-color: transparent; color: #3b2a66; }
+    .b-claude-no { border-style: dashed; color: #5c5c66; }
+    .acceptbar { margin: 4px 0 10px; }
+    @media (prefers-color-scheme: dark) { .b-claude { background: #3A2F55; color: #E6DCFF; } .b-claude-no { color: #B8B8C4; } }
     .b-str { background: var(--surface); border-color: var(--ink); font-weight: 600; }
     .b-nostr { color: var(--muted); border-style: dashed; }
     .pickrow .row { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -99,6 +106,6 @@
       <button id="export">Download marks</button>
     </span>
   </footer>
-  <script src="review.js?v=11"></script>
+  <script src="review.js?v=12"></script>
 </body>
 </html>
