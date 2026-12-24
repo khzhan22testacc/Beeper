@@ -1,0 +1,547 @@
+{
+ "batch": "011-gold-gina-pages",
+ "guidelines": [
+  "GOLD27",
+  "GINA26"
+ ],
+ "at": "2026-12-24",
+ "note": "PDF page links only; GOLD and GINA text is copyrighted, so no quotes.",
+ "rows": [
+  {
+   "rec_id": "GOLD27-Dx-1",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=43",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 43 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Dx-2",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=43",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 43 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Dx-3",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=33",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 33 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Dx-4",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=56",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 56 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Dx-5",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=65",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 65 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Dx-6",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=62",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 62 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Dx-7",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=55",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 55 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Dx-8",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=145",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 145 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Prev-1",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=69",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 69 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Prev-2",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=75",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 75; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Prev-3",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=74",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 74 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Prev-4",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=75",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 75; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Tx-1",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=79",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 79 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Tx-2",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=79",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 79 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Tx-3",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=79",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 79 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Tx-4",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=79",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 79 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Tx-5",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=79",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 79 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Fu-1",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=80",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 80 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Fu-2",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=81",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 81; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Fu-3",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=81",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 81; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Fu-4",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=81",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 81; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Fu-5",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=84",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 84; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Fu-6",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=81",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 81; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Fu-7",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=181",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 181; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Np-1",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=91",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 91 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Np-2",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=89",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 89 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Np-3",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=98",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 98; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Np-4",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=98",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 98; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Np-5",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=100",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 100; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Np-6",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=108",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 108 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Np-7",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=103",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 103; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Ex-1",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=118",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 118 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Ex-2",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=125",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 125; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Ex-3",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=125",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 125; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Ex-4",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=126",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 126; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Ex-5",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=127",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 127; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Ex-6",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=126",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 126; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Ex-7",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=127",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 127; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Ex-8",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=129",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 129; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Ex-9",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=127",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 127 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Ex-10",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=127",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 127; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Ex-11",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=131",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 131; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Ex-12",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=131",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 131; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Co-1",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=140",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 140; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Co-2",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=148",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 148; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Co-3",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=148",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 148; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Co-4",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=137",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 137 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GOLD27-Co-5",
+   "link": "https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf#page=153",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 153 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Dx-1",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=29",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 29 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Dx-2",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=33",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 33; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Dx-3",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=29",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 29 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Dx-4",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=37",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 37 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-As-1",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=43",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 43 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-As-2",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=46",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 46 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-As-3",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=46",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 46 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-As-4",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=151",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 151 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-As-5",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=52",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 52 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Tx-1",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=81",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 81 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Tx-2",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=85",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 85 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Tx-3",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=85",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 85 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Tx-4",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=82",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 82 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Tx-5",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=93",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 93 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Tx-6",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=99",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 99 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Tx-7",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=163",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 163 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Tx-8",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=98",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 98 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Tx-9",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=115",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 115 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Tx-10",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=111",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 111 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Tx-11",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=127",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 127; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Sm-1",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=124",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 124 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Sm-2",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=174",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 174 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Sm-3",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=174",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 174 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Np-1",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=64",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 64 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Sp-1",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=127",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 127; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Sp-2",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=133",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 133 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Sp-3",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=133",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 133 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Sp-4",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=133",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 133 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Sp-5",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=128",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 128; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Sp-6",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=142",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 142 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Sp-7",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=133",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 133 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Sp-8",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=128",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: statement is on PDF page 128; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Ac-1",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=179",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 179 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Ac-2",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=185",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 185 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Ac-3",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=185",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 185 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Ac-4",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=185",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 185 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Ac-5",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=185",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 185 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Ac-6",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=185",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 185 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Ac-7",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=190",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 190 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Ac-8",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=190",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 190 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  },
+  {
+   "rec_id": "GINA26-Ac-9",
+   "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=190",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: PDF page 190 is where this topic's section starts; the statement is on this or the next few pages; PDFs open at the page, no highlight. No guideline text copied (copyright)."
+  }
+ ],
+ "new_rows": [],
+ "draft_questions": []
+}
