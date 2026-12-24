@@ -63,7 +63,7 @@
     .b-str { background: var(--surface); border-color: var(--ink); font-weight: 600; }
     .b-nostr { color: var(--muted); border-style: dashed; }
     .pickrow .row { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-    .row.pressing { opacity: .75; transition: opacity 2s; }
+    .row.pressing { opacity: .75; transition: opacity 1s; }
     .row.peeking { outline: 2px solid var(--good); outline-offset: 4px; border-radius: 6px; }
     #peek { position: fixed; left: 50%; transform: translateX(-50%); width: min(92vw, 640px); max-height: 60vh; overflow: auto; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; box-shadow: 0 8px 28px rgba(0,0,0,.18); }
     #peek .peektext { margin: 6px 0; line-height: 1.45; }
@@ -99,6 +99,6 @@
       <button id="export">Download marks</button>
     </span>
   </footer>
-  <script src="review.js?v=10"></script>
+  <script src="review.js?v=11"></script>
 </body>
 </html>

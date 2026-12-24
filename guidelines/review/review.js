@@ -223,8 +223,8 @@ function strengthBadge(r) {
   return t && t !== '—' ? badge(t, 'b-str') : badge('no grade listed', 'b-nostr');
 }
 
-// ---------- hold or hover 2 s to see the full statement ----------
-const PEEK_MS = 2000;
+// ---------- hold or hover 1 s to see the full statement ----------
+const PEEK_MS = 1000;
 let peekTimer = null, peekShown = false, peekTouch = false;
 function hidePeek() {
   clearTimeout(peekTimer); peekTimer = null;
