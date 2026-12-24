@@ -8,7 +8,7 @@ const KEY = 'beeper-guideline-review-v2';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const stamp = () => new Date().toISOString().slice(0, 16).replace('T', ' ');
-let data = null, marks = { q: {}, r: {}, w: {} }, current = null;
+let data = null, marks = { q: {}, r: {}, w: {} }, current = null, hist = [];
 
 function loadMarks() {
   try { marks = Object.assign({ q: {}, r: {}, w: {} }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { marks = { q: {}, r: {}, w: {} }; }
@@ -140,7 +140,7 @@ function filtered() {
 
 // ---------- list ----------
 function renderList() {
-  current = null;
+  current = null; hist = [];
   $('#detail').classList.add('hidden'); $('#list').classList.remove('hidden');
   fillShow();
   fillGroups();
@@ -148,7 +148,7 @@ function renderList() {
   const total = mode() === 'q' ? Object.values(data.questions).filter(q => q._bank === 'live').length : data.rows.length;
   const done = mode() === 'q' ? Object.values(data.questions).filter(q => q._bank === 'live' && doneQ(q)).length
     : mode() === 'w' ? data.rows.filter(r => wState(r)).length : data.rows.filter(doneR).length;
-  const head = `<div class="progress"><div style="width:${(100 * done / total).toFixed(1)}%"></div></div><p class="meta">${done} of ${total} checked · ${items.length} shown</p>`;
+  const head = `<div class="progress"><div style="width:${(100 * done / total).toFixed(1)}%"></div></div><p class="meta">${done} of ${total} ${mode() === 'w' ? 'decided' : 'checked'} · ${items.length} shown</p>`;
   if (!items.length) { $('#list').innerHTML = head + '<p class="empty">Nothing here.</p>'; return; }
   if (mode() === 'q') {
     $('#list').innerHTML = head + items.map(q => `
@@ -195,7 +195,14 @@ function wantBadges(r) {
     (w === 'yes' ? badge('want ✓', 'b-good') : w === 'no' ? badge('skip', 'b-bad') : '');
 }
 
-function open(id) { mode() === 'q' ? openQ(id) : mode() === 'w' ? openW(id) : openR(id); }
+function open(id, back) {
+  if (!back && current && current !== id) hist.push(current);
+  mode() === 'q' ? openQ(id) : mode() === 'w' ? openW(id) : openR(id);
+  const b = document.createElement('button');
+  b.className = 'ghost'; b.textContent = '‹ Previous'; b.disabled = !hist.length;
+  b.onclick = () => { const p = hist.pop(); if (p) open(p, true); };
+  document.querySelector('#detail .bar').appendChild(b);
+}
 
 function openW(id) {
   const r = rowsById()[id]; if (!r) return;
