@@ -45,6 +45,17 @@
     textarea { width: 100%; min-height: 60px; margin-top: 8px; }
     footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--line); padding: 8px 14px; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
     .hidden { display: none; }
+    h2 { font-size: 17px; margin: 0 0 6px; } h3 { font-size: 15px; margin: 14px 0 4px; }
+    .rec { margin: 6px 0; }
+    .progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 4px 0; }
+    .progress div { height: 100%; background: var(--good); }
+    .checks .lbl { margin: 10px 0 4px; font-weight: 700; }
+    .seg { display: flex; gap: 6px; }
+    .seg button { flex: 1; background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 12px 8px; font-weight: 700; }
+    .seg button.on.good { background: var(--good); color: #fff; border-color: transparent; }
+    .seg button.on.bad { background: var(--bad); color: #fff; border-color: transparent; }
+    .seg button.on.warn { background: var(--warn-bg); border-color: transparent; }
+    .actions { justify-content: space-between; }
     .empty { color: var(--muted); text-align: center; padding: 30px 0; }
   </style>
 </head>
@@ -52,13 +63,17 @@
   <header>
     <h1>Guideline review</h1>
     <div class="bar">
-      <select id="guide" aria-label="Guideline"></select>
+      <select id="mode" aria-label="Review by">
+        <option value="q">By question</option>
+        <option value="r">By recommendation</option>
+      </select>
+      <select id="group" aria-label="Source"></select>
       <select id="show" aria-label="Show">
-        <option value="todo">To review</option>
-        <option value="all">All rows</option>
+        <option value="todo">To check</option>
         <option value="flagged">Flagged</option>
-        <option value="verified">Verified</option>
-        <option value="gap">Gaps (no question)</option>
+        <option value="done">Checked</option>
+        <option value="all">All</option>
+        <option value="gap" id="gapopt">Gaps (no question)</option>
       </select>
       <input type="search" id="q" placeholder="Search">
     </div>

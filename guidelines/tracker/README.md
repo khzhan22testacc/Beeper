@@ -12,6 +12,9 @@ One row per guideline recommendation, with the guideline's own wording, a link t
 | `../resp-guideline-recommendations.xlsx` | Readable spreadsheet view, rebuilt from the CSV. Don't edit; changes are overwritten. |
 | `batches/` | One file per pipeline batch: what the agent filled in, the questions it wrote, and its checks. Audit trail. |
 | `reviews/` | Your review marks, exported from the review page. |
+| `question_reviews.csv` | Your marks per question (link lands right, question correct), tied to the question's current text. |
+| `extracts/` | What `tools/guideline_fetch.py` found in each guideline: its recommendation statements and the link checks. |
+| `extract_ignore.csv` | Statements in a guideline that aren't recommendations, so the completeness check skips them. |
 | `../staging/resp-guidelines-draft.json` | New questions waiting for your OK. **Not in `banks/index.json`, so no phone sees them.** |
 | `../review/` | The review page. |
 | `PIPELINE.md` | Step-by-step instructions an agent follows for each batch. |
@@ -28,23 +31,37 @@ Why a CSV rather than the .xlsx: an agent can change one row at a time without r
 - **yield**: `Low-yield` for administrative points not worth a question.
 - **currency**: `current`, or `superseded: <by what>` when a newer guideline replaced it.
 - **link**: opens the guideline at the recommendation. HTML guidelines use a highlight link (`#:~:text=`); PDFs use `#page=N`, which opens the right page but can't highlight.
-- **link_status**: `pass` (agent opened it and saw the recommendation highlighted on screen), `page-only` (PDF: right page), `fail`, `inaccessible` (paywall), `unchecked`.
+- **link_status**: `pass` (the link's text is on the page and its first match is this recommendation; checked against the page text, since the agent's browser can't show the highlight), `page-only` (PDF: right page), `fail`, `inaccessible` (paywall), `unchecked`.
 - **question_ids**: Beeper questions that test this recommendation, live or draft.
 - **question_status**: `agent-checked` (a second agent confirmed the question tests this recommendation correctly), `needs-fix`, `unchecked`.
 - **coverage** (worked out automatically): `Covered` (live question), `Draft` (only a draft question), `Gap`, `Gap (low-yield)`, `No rec made`, `Superseded`.
-- **review_status, reviewed_by, reviewed_at, review_note**: your check. `verified` or `flagged`. Only the review page sets these; batches can't.
+- **review_link** (`ok`/`wrong`), **review_question** (`ok`/`wrong`/`missing`), **review_note, reviewed_by, reviewed_at**: your check. Only the review page sets these; batches can't. **review_status** is worked out from them: `verified`, `flagged` or `unreviewed`.
 - **batch**: the batch file that last changed the row.
 
-If a later batch changes a row's quote, link or questions, a `verified` mark resets to `unreviewed`, so you never have a verified mark on something you didn't see.
+If a later batch changes a row's quote or link, your link mark resets; if it changes the row's questions, your question mark resets.
 
-## Checking rows yourself
+## Checking it yourself
 
-1. Open https://khzhan22testacc.github.io/Beeper/guidelines/review/ (works on your phone).
-2. "To review" lists rows the pipeline has filled in. Tap one, tap **Open in the guideline** and check the highlighted text matches the quote, then read the question underneath.
-3. Tap **✓ Verified**, or **⚑ Flag** with a short note. It moves to the next row. Marks are saved on that device.
-4. When you're done, tap **Download marks** (or **Copy marks** and paste it to Claude). Upload the file to `guidelines/tracker/reviews/` on GitHub (Add file → Upload files). The next batch run merges it with `python3 tools/tracker.py apply-reviews <file>`.
+Open https://khzhan22testacc.github.io/Beeper/guidelines/review/ (works on your phone). Two ways in:
 
-A mark only counts for the link and questions you looked at. If the row changed since, the merge skips it and says so.
+- **By question** (start here): each live question in the bank, with its link(s) and the recommendation(s) it tests. Two taps: *Link lands on the supporting text?* ✓/✗, and *Question correct and current?* ✓/✗. When both are ✓ it moves to the next one by itself; a ✗ stays put so you can add a note.
+- **By recommendation**: each tracker row. *Link lands on this recommendation?* ✓/✗, and *Question for it?* Right / Wrong / None yet. Use it to find recommendations with no question, and to check the row links once a batch has filled them.
+
+Marks save on that device as you go. When you're done, tap **Download marks** (or **Copy marks** and paste it to Claude). Upload the file to `guidelines/tracker/reviews/` on GitHub (Add file → Upload files); the next run merges it with `python3 tools/tracker.py apply-reviews <file>`. Question marks go to `question_reviews.csv`, row marks to the review columns of `recommendations.csv`.
+
+A mark only counts for what you saw: if the question is edited (any change to its text, options, explanation or links) or the row's link changes, the old mark stops counting and the item comes back for review.
+
+## Proving every recommendation was captured
+
+`guidelines.csv` holds, for each guideline, how its recommendations are counted:
+
+- `count_method`: `grade` (each recommendation carries its strength in brackets: ATS, ERS, IDSA, CTS, AASM), `esc` (class and level tables), `bts` (BTS style), or `manual` (GOLD, GINA, Fleischner: no formal recommendations).
+- `expected_recs` and `count_source`: the number the guideline itself states, and where it says so.
+- `structure`: the guideline's own numbering (e.g. `Q1-Q16`); every unit needs at least one row.
+
+`tools/guideline_fetch.py` downloads each guideline, saves every recommendation-like statement it finds to `extracts/<CODE>.json`, and tests each highlight link against the page text (the link's text must be on the page, and its first match must be the recommendation the row quotes). `python3 tools/tracker.py completeness` then lists any statement that matches no row, and writes `capture_status` (`complete`, or the gaps). Statements that aren't recommendations (e.g. a rationale sentence) can be listed in `extract_ignore.csv` with a reason.
+
+The guideline sites can't be reached from Claude's sandbox, so this runs as a GitHub Action: **Actions → Fetch guidelines → Run workflow**, with the codes to fetch (or `--all`). It commits the results.
 
 ## Publishing draft questions
 

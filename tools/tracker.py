@@ -10,9 +10,11 @@ Commands (run from the repo root):
   python3 tools/tracker.py apply-reviews FILE    merge a review export from the review page
   python3 tools/tracker.py build                 rebuild tracker.json (review page) and the .xlsx view
   python3 tools/tracker.py status [CODE]         counts per guideline (or one guideline)
+  python3 tools/tracker.py completeness [CODE]   prove every recommendation was captured (uses extracts/)
+  python3 tools/tracker.py apply-links [CODE]    copy automatic link checks from extracts/ into link_status
   python3 tools/tracker.py import-xlsx           one-time seed from the old workbook (already done)
 """
-import csv, json, sys, os, re, datetime, urllib.parse
+import csv, json, sys, os, re, datetime, urllib.parse, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = os.path.join(ROOT, 'guidelines', 'tracker')
@@ -22,6 +24,29 @@ JSON_PATH = os.path.join(T, 'tracker.json')
 XLSX_PATH = os.path.join(ROOT, 'guidelines', 'resp-guideline-recommendations.xlsx')
 LIVE_BANK = os.path.join(ROOT, 'banks', 'resp-guidelines.json')
 DRAFT_BANK = os.path.join(ROOT, 'guidelines', 'staging', 'resp-guidelines-draft.json')
+QREV_PATH = os.path.join(ROOT, 'guidelines', 'tracker', 'question_reviews.csv')
+QREV_COLS = ['question_id', 'fingerprint', 'link_ok', 'question_ok', 'note', 'reviewed_by', 'reviewed_at']
+
+
+def fingerprint(q):
+    """Short hash of a question's content: any edit changes it, so old review marks stop counting."""
+    body = {k: v for k, v in q.items() if k != 'review' and not k.startswith('_')}
+    return hashlib.sha1(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:10]
+
+
+def load_qrev():
+    if not os.path.exists(QREV_PATH):
+        return {}
+    with open(QREV_PATH, newline='', encoding='utf-8') as f:
+        return {r['question_id']: r for r in csv.DictReader(f)}
+
+
+def save_qrev(d):
+    with open(QREV_PATH, 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=QREV_COLS, lineterminator='\n')
+        w.writeheader()
+        for k in sorted(d):
+            w.writerow({c: d[k].get(c, '') for c in QREV_COLS})
 
 COLUMNS = [
     'rec_id', 'topic', 'guideline', 'section', 'guideline_no',
@@ -38,7 +63,9 @@ COLUMNS = [
     'question_status',    # unchecked | agent-checked | needs-fix
     'question_note',
     'coverage',           # derived: Covered | Draft | Gap | Gap (low-yield) | No rec made | Superseded
-    'review_status',      # unreviewed | verified | flagged  (Kevin's manual check)
+    'review_link',        # Kevin: ok | wrong  (does the link land on this recommendation?)
+    'review_question',    # Kevin: ok | wrong | missing  (is there a question, and does it test this correctly?)
+    'review_status',      # derived: unreviewed | verified | flagged
     'reviewed_by', 'reviewed_at', 'review_note',
     'batch',              # batch file that last filled this row
 ]
@@ -46,7 +73,19 @@ STATUS_VALUES = {
     'link_status': {'unchecked', 'pass', 'fail', 'page-only', 'inaccessible'},
     'question_status': {'unchecked', 'agent-checked', 'needs-fix'},
     'review_status': {'unreviewed', 'verified', 'flagged'},
+    'review_link': {'', 'ok', 'wrong'},
+    'review_question': {'', 'ok', 'wrong', 'missing'},
 }
+REVIEW_COLS = ('review_link', 'review_question', 'review_status', 'reviewed_by', 'reviewed_at', 'review_note')
+
+
+def review_status(r):
+    l, q = r.get('review_link', ''), r.get('review_question', '')
+    if l == 'wrong' or q == 'wrong':
+        return 'flagged'
+    if l == 'ok' and q in ('ok', 'missing'):
+        return 'verified'
+    return 'unreviewed'
 
 
 def load_rows():
@@ -57,6 +96,7 @@ def load_rows():
 def save_rows(rows):
     for r in rows:
         r['coverage'] = coverage(r)
+        r['review_status'] = review_status(r)
     with open(CSV_PATH, 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator='\n')
         w.writeheader()
@@ -222,13 +262,16 @@ def apply_batch(path):
         for k, v in upd.items():
             if k not in COLUMNS:
                 sys.exit(f'unknown column {k} in {upd["rec_id"]}')
-            if k in ('review_status', 'reviewed_by', 'reviewed_at', 'review_note'):
+            if k in REVIEW_COLS:
                 sys.exit('batches never set review columns: those are for the manual check')
             r[k] = v
-        # A changed link or question resets the manual check, so stale verifications don't stick.
-        if ('link' in upd or 'question_ids' in upd or 'quote' in upd) and r.get('review_status') == 'verified':
-            r['review_status'] = 'unreviewed'
-            r['review_note'] = (r.get('review_note') + ' | ' if r.get('review_note') else '') + f'reset by {name}'
+        # A changed link or question resets that part of the manual check, so stale marks don't stick.
+        if ('link' in upd or 'quote' in upd) and r.get('review_link'):
+            r['review_link'] = ''
+            r['review_note'] = (r.get('review_note') + ' | ' if r.get('review_note') else '') + f'link reset by {name}'
+        if 'question_ids' in upd and r.get('review_question'):
+            r['review_question'] = ''
+            r['review_note'] = (r.get('review_note') + ' | ' if r.get('review_note') else '') + f'question reset by {name}'
         r['batch'] = name
         changed += 1
     dq = b.get('draft_questions', [])
@@ -259,29 +302,190 @@ def apply_batch(path):
 
 def apply_reviews(path):
     """Review export from guidelines/review/: {"type": "guideline-review", "reviewer": ..., "items": [
-       {"rec_id", "status": verified|flagged|unreviewed, "note", "at", "link", "question_ids"}]}.
-    A mark only applies if the row's link and questions are the ones the reviewer saw."""
+       {"rec_id", "link_ok": "ok|wrong|", "question": "ok|wrong|missing|", "note", "at", "link", "question_ids"}]}.
+    Each mark only applies if the row still has the link (or questions) the reviewer saw."""
     with open(path, encoding='utf-8') as f:
         data = json.load(f)
     rows = load_rows()
     by_id = {r['rec_id']: r for r in rows}
     applied, stale = 0, []
+    qrev = load_qrev()
+    allq = {q['id']: q for q in load_bank(LIVE_BANK)['questions'] + load_bank(DRAFT_BANK)['questions']}
     for it in data.get('items', []):
+        if it.get('question_id'):
+            q = allq.get(it['question_id'])
+            if not q or it.get('fingerprint') != fingerprint(q):
+                stale.append(it['question_id'] + ' (question edited since)')
+                continue
+            cur = qrev.get(q['id'], {})
+            cur.update({'question_id': q['id'], 'fingerprint': it['fingerprint'], 'note': it.get('note', ''),
+                        'reviewed_by': data.get('reviewer', ''), 'reviewed_at': it.get('at', '')})
+            for k in ('link_ok', 'question_ok'):
+                if it.get(k) is not None:
+                    cur[k] = it[k]
+            qrev[q['id']] = cur
+            applied += 1
+            continue
         r = by_id.get(it.get('rec_id'))
         if not r:
             continue
-        if it.get('link', r['link']) != r['link'] or it.get('question_ids', r['question_ids']) != r['question_ids']:
-            stale.append(it['rec_id'])
-            continue
-        r['review_status'] = it.get('status', 'unreviewed')
-        r['review_note'] = it.get('note', '')
-        r['reviewed_by'] = data.get('reviewer', '')
-        r['reviewed_at'] = it.get('at', '')
-        applied += 1
+        hit = False
+        if it.get('link_ok') is not None:
+            if it.get('link', r['link']) == r['link']:
+                r['review_link'] = it['link_ok']
+                hit = True
+            else:
+                stale.append(it['rec_id'] + ' (link)')
+        if it.get('question') is not None:
+            if it.get('question_ids', r['question_ids']) == r['question_ids']:
+                r['review_question'] = it['question']
+                hit = True
+            else:
+                stale.append(it['rec_id'] + ' (question)')
+        if hit:
+            r['review_note'] = it.get('note', '')
+            r['reviewed_by'] = data.get('reviewer', '')
+            r['reviewed_at'] = it.get('at', '')
+            applied += 1
     save_rows(rows)
+    save_qrev(qrev)
     print(f'applied {applied} review marks')
     if stale:
         print('skipped (row changed after review, check again):', ', '.join(stale))
+
+
+# ---------- completeness and link checks (from tools/guideline_fetch.py output) ----------
+
+EXTRACTS = os.path.join(T, 'extracts')
+IGNORE_PATH = os.path.join(T, 'extract_ignore.csv')
+GUIDE_COLS = ['code', 'guideline', 'url', 'access', 'link_type', 'count_method', 'expected_recs', 'count_source',
+              'structure', 'capture_status', 'capture_checked', 'note']
+
+
+def load_guides():
+    with open(GUIDE_PATH, newline='', encoding='utf-8') as f:
+        return list(csv.DictReader(f))
+
+
+def save_guides(gs):
+    with open(GUIDE_PATH, 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=GUIDE_COLS, lineterminator='\n')
+        w.writeheader()
+        for g in gs:
+            w.writerow({c: g.get(c, '') or '' for c in GUIDE_COLS})
+
+
+def shingle_share(a, b, n=6):
+    """Share of a's n-word shingles (ignoring … cuts) that appear in b."""
+    tb = norm(b)
+    sh = []
+    for seg in (a or '').split('…'):
+        w = norm(seg).split()
+        sh += [' '.join(w[i:i + n]) for i in range(len(w) - n + 1)]
+    if not sh:
+        return 1.0 if norm(a) and norm(a) in tb else 0.0
+    return sum(x in tb for x in sh) / len(sh)
+
+
+def expand_structure(spec):
+    """'Q1-Q16' -> ['Q1'..'Q16']; 'Q1, Q2, R3' -> as listed."""
+    out = []
+    for part in [p.strip() for p in (spec or '').split(',') if p.strip()]:
+        m = re.fullmatch(r'([A-Za-z.]*)(\d+)\s*-\s*\1?(\d+)', part)
+        if m:
+            out += [f'{m.group(1)}{i}' for i in range(int(m.group(2)), int(m.group(3)) + 1)]
+        else:
+            out.append(part)
+    return out
+
+
+def completeness(code=None, quiet=False):
+    """Compare each guideline's own statements (extracts/<CODE>.json) with the tracker rows."""
+    rows = load_rows()
+    guides = load_guides()
+    ignore = []
+    if os.path.exists(IGNORE_PATH):
+        with open(IGNORE_PATH, newline='', encoding='utf-8') as f:
+            ignore = list(csv.DictReader(f))
+    report = {}
+    for g in guides:
+        c = g['code']
+        if code and c != code:
+            continue
+        mine = [r for r in rows if r['rec_id'].startswith(c + '-')]
+        rep = {'rows': len(mine), 'problems': []}
+        # 1. The guideline's own numbering: every unit needs at least one row.
+        units = expand_structure(g.get('structure'))
+        if units:
+            have = {re.match(r'[A-Za-z.]*\d+', r['guideline_no'] or '') and re.match(r'[A-Za-z.]*\d+', r['guideline_no']).group(0) for r in mine}
+            missing = [u for u in units if u not in have]
+            if missing:
+                rep['problems'].append('no row for guideline section(s): ' + ', '.join(missing))
+        # 2. The count the guideline itself states.
+        if g.get('expected_recs'):
+            n_rec = sum(r['type'] not in ('No recommendation', 'Research rec') for r in mine)
+            if n_rec < int(g['expected_recs']):
+                rep['problems'].append(f"guideline states {g['expected_recs']} recommendations; tracker has {n_rec}")
+        # 3. Every statement the fetcher found in the guideline must match a row (or be on the ignore list).
+        ex_path = os.path.join(EXTRACTS, f'{c}.json')
+        if os.path.exists(ex_path):
+            with open(ex_path, encoding='utf-8') as f:
+                ex = json.load(f)
+            if ex.get('error'):
+                rep['problems'].append('fetch failed: ' + ex['error'])
+            else:
+                unmatched = []
+                for cand in ex.get('candidates', []):
+                    t = cand['text']
+                    if any(norm(t).startswith(norm(i['text_start'])) for i in ignore if i['code'] == c):
+                        continue
+                    if any(shingle_share(t, r['quote']) >= 0.5 or (r['quote'] and shingle_share(r['quote'], t) >= 0.5) for r in mine):
+                        continue
+                    unmatched.append(t)
+                rep['candidates'] = len(ex.get('candidates', []))
+                rep['unmatched'] = unmatched
+                if unmatched:
+                    rep['problems'].append(f'{len(unmatched)} statement(s) in the guideline match no row')
+                rep['fetched'] = ex.get('fetched', '')
+        elif g.get('count_method') not in ('', 'manual'):
+            rep['problems'].append('not fetched yet (run tools/guideline_fetch.py)')
+        if not mine:
+            status = 'not started'
+        elif g.get('count_method') == 'manual' and not units and not g.get('expected_recs'):
+            status = 'manual check only'
+        elif rep['problems']:
+            status = 'gaps: ' + '; '.join(rep['problems'])
+        else:
+            status = 'complete'
+        g['capture_status'] = status[:300]
+        g['capture_checked'] = rep.get('fetched') or now()
+        report[c] = rep
+        if not quiet:
+            print(f"{c}: {status}")
+            for t in rep.get('unmatched', [])[:40]:
+                print('   unmatched:', t[:160])
+    save_guides(guides)
+    return report
+
+
+def apply_link_checks(code=None):
+    """Copy link results from extracts/<CODE>.json into link_status, if the row's link is unchanged."""
+    rows = load_rows()
+    n = 0
+    for fn in sorted(os.listdir(EXTRACTS)) if os.path.isdir(EXTRACTS) else []:
+        c = fn[:-5]
+        if not fn.endswith('.json') or (code and c != code):
+            continue
+        with open(os.path.join(EXTRACTS, fn), encoding='utf-8') as f:
+            ex = json.load(f)
+        for r in rows:
+            res = ex.get('links', {}).get(r['rec_id'])
+            if res and res.get('link') == r['link'] and res.get('status') in STATUS_VALUES['link_status']:
+                r['link_status'] = res['status']
+                r['link_note'] = f"auto {ex.get('fetched', '')}: {res.get('note', '')}"
+                n += 1
+    save_rows(rows)
+    print(f'link results applied to {n} rows')
 
 
 # ---------- views ----------
@@ -293,15 +497,19 @@ def build():
     draft = {q['id']: q for q in load_bank(DRAFT_BANK)['questions']}
     with open(GUIDE_PATH, newline='', encoding='utf-8') as f:
         guides = list(csv.DictReader(f))
-    used = set()
+    recs_of = {}
     for r in rows:
-        used.update(qids(r))
+        for i in qids(r):
+            recs_of.setdefault(i, []).append(r['rec_id'])
+    qrev = load_qrev()
     questions = {}
-    for i in used:
-        if i in live:
-            questions[i] = {k: v for k, v in live[i].items() if k != 'review'} | {'_bank': 'live'}
-        elif i in draft:
-            questions[i] = {k: v for k, v in draft[i].items() if k != 'review'} | {'_bank': 'draft'}
+    for bank_name, bank in (('live', live), ('draft', draft)):
+        for i, q in bank.items():
+            fp = fingerprint(q)
+            rv = qrev.get(i)
+            questions[i] = {k: v for k, v in q.items() if k != 'review'} | {
+                '_bank': bank_name, '_fp': fp, '_recs': recs_of.get(i, []),
+                '_review': {k: rv[k] for k in ('link_ok', 'question_ok', 'note', 'reviewed_at')} if rv and rv.get('fingerprint') == fp else None}
     out = {'built': now(), 'guidelines': guides, 'rows': rows, 'questions': questions}
     with open(JSON_PATH, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
@@ -393,7 +601,8 @@ def build_xlsx(rows, guides, live, draft):
     ws.auto_filter.ref = ws.dimensions
 
     qs = wb.create_sheet('Questions')
-    qs.append(['Question id', 'Bank', 'Topic', 'Lead', 'Answer', 'Recommendations it tests'])
+    qs.append(['Question id', 'Bank', 'Topic', 'Lead', 'Answer', 'Recommendations it tests', 'Link (your check)', 'Question (your check)', 'Note'])
+    qrev = load_qrev()
     for c in qs[1]:
         c.font = bold
     tests = {}
@@ -403,7 +612,9 @@ def build_xlsx(rows, guides, live, draft):
     for bank_name, bank in (('live', live), ('draft', draft)):
         for qid, q in bank.items():
             ans = next((o['text'] for o in q.get('options', []) if o.get('label') == q.get('answer')), '')
-            qs.append([qid, bank_name, q.get('topic', ''), q.get('lead', ''), ans, ', '.join(tests.get(qid, []))])
+            rv = qrev.get(qid) if qrev.get(qid, {}).get('fingerprint') == fingerprint(q) else {}
+            qs.append([qid, bank_name, q.get('topic', ''), q.get('lead', ''), ans, ', '.join(tests.get(qid, [])),
+                       (rv or {}).get('link_ok', ''), (rv or {}).get('question_ok', ''), (rv or {}).get('note', '')])
     for col, wdt in zip('ABCDEF', (16, 8, 40, 40, 34, 40)):
         qs.column_dimensions[col].width = wdt
     qs.freeze_panes = 'A2'
@@ -430,6 +641,7 @@ def status(code=None):
     print('link_status:', dict(Counter(r['link_status'] for r in rows)))
     print('question_status:', dict(Counter(r['question_status'] for r in rows)))
     print('review_status:', dict(Counter(r['review_status'] for r in rows)))
+    print('review_link:', dict(Counter(r['review_link'] or '-' for r in rows)), 'review_question:', dict(Counter(r['review_question'] or '-' for r in rows)))
     print('quote filled:', sum(bool(r['quote']) for r in rows), '/', len(rows))
 
 
@@ -445,6 +657,10 @@ if __name__ == '__main__':
         apply_reviews(sys.argv[2])
     elif cmd == 'build':
         build()
+    elif cmd == 'completeness':
+        completeness(sys.argv[2] if len(sys.argv) > 2 else None)
+    elif cmd == 'apply-links':
+        apply_link_checks(sys.argv[2] if len(sys.argv) > 2 else None)
     elif cmd == 'status':
         status(sys.argv[2] if len(sys.argv) > 2 else None)
     else:

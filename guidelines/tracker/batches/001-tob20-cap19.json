@@ -1,0 +1,377 @@
+{
+ "batch": "001-tob20-cap19",
+ "guidelines": [
+  "TOB20",
+  "CAP19"
+ ],
+ "at": "2026-12-24 04:05",
+ "note": "Quotes copied from the PMC pages via browser snapshot; links checked against page text. No new questions (Kevin, Dec 24).",
+ "rows": [
+  {
+   "rec_id": "TOB20-Q1",
+   "quote": "For tobacco-dependent adults in whom treatment is being initiated, we recommend varenicline over a nicotine patch (strong recommendation, moderate certainty in the estimated effects).",
+   "strength": "Strong; moderate certainty",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361/#:~:text=For%20tobacco%2Ddependent%20adults%20in%20whom%20treatment%20is%20being%20initiated%2C%20we%20recommend%20varenicline%20over%20a%20nicotine%20patch",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "TOB20-Q2",
+   "quote": "For tobacco-dependent adults in whom treatment is being initiated, we recommend varenicline over bupropion (strong recommendation, moderate certainty in the estimated effects).",
+   "strength": "Strong; moderate certainty",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361/#:~:text=For%20tobacco%2Ddependent%20adults%20in%20whom%20treatment%20is%20being%20initiated%2C%20we%20recommend%20varenicline%20over%20bupropion",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "TOB20-Q3",
+   "quote": "For tobacco-dependent adults in whom treatment is being initiated, we suggest varenicline plus a nicotine patch over varenicline alone (conditional recommendation, low certainty in the estimated effects).",
+   "strength": "Conditional; low certainty",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361/#:~:text=For%20tobacco%2Ddependent%20adults%20in%20whom%20treatment%20is%20being%20initiated%2C%20we%20suggest%20varenicline%20plus%20a%20nicotine%20patch%20over%20varenicline%20alone",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "TOB20-Q4",
+   "quote": "For tobacco-dependent adults in whom treatment is being initiated, we suggest varenicline over electronic cigarettes (conditional recommendation, very low certainty in the estimated effects).",
+   "strength": "Conditional; very low certainty",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361/#:~:text=For%20tobacco%2Ddependent%20adults%20in%20whom%20treatment%20is%20being%20initiated%2C%20we%20suggest%20varenicline%20over%20electronic%20cigarettes",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "TOB20-Q5",
+   "quote": "In tobacco-dependent adults who are not ready to discontinue tobacco use, we recommend that clinicians begin treatment with varenicline rather than waiting until patients are ready to stop tobacco use (strong recommendation, moderate certainty in the estimated effects).",
+   "strength": "Strong; moderate certainty",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361/#:~:text=In%20tobacco%2Ddependent%20adults%20who%20are%20not%20ready%20to%20discontinue%20tobacco%20use%2C%20we%20recommend%20that%20clinicians%20begin%20treatment%20with%20varenicline%20rather%20than%20waiting%20until%20patients%20are%20ready%20to%20stop%20tobacco%20use",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "TOB20-Q6",
+   "quote": "For tobacco-dependent adults with comorbid psychiatric conditions, including substance-use disorder, depression, anxiety, schizophrenia, and/or bipolar disorder, for whom treatment is being initiated, we recommend varenicline over a nicotine patch (strong recommendation, moderate certainty in the estimated effects).",
+   "strength": "Strong; moderate certainty",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361/#:~:text=For%20tobacco%2Ddependent%20adults%20with%20comorbid%20psychiatric%20conditions,we%20recommend%20varenicline%20over%20a%20nicotine%20patch",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "TOB20-Q7",
+   "quote": "For tobacco-dependent adults for whom treatment is being initiated with a controller, we recommend using extended-duration (>12 wk) over standard-duration (6–12 wk) therapy (strong recommendation, moderate certainty in the estimated effects).",
+   "strength": "Strong; moderate certainty",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361/#:~:text=For%20tobacco%2Ddependent%20adults%20for%20whom%20treatment%20is%20being%20initiated%20with%20a%20controller,standard%2Dduration%20%286%E2%80%9312%20wk%29%20therapy",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q1a",
+   "quote": "We recommend not obtaining sputum Gram stain and culture routinely in adults with CAP managed in the outpatient setting (strong recommendation, very low quality of evidence).",
+   "strength": "Strong; very low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20not%20obtaining%20sputum%20Gram%20stain%20and%20culture%20routinely",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q1b",
+   "quote": "We recommend obtaining pretreatment Gram stain and culture of respiratory secretions in adults with CAP managed in the hospital setting who: 1. are classified as severe CAP (see Table 1), especially if they are intubated (strong recommendation, very low quality of evidence); or 2. a. are being empirically treated for MRSA or P. aeruginosa (strong recommendation, very low quality of evidence)",
+   "strength": "Strong; very low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20obtaining%20pretreatment%20Gram%20stain%20and%20culture%20of%20respiratory%20secretions,are%20being%20empirically%20treated%20for%20MRSA%20or%20P.%20aeruginosa",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q1c",
+   "quote": "We recommend obtaining pretreatment Gram stain and culture of respiratory secretions in adults with CAP managed in the hospital setting who: … b. were previously infected with MRSA or P. aeruginosa, especially those with prior respiratory tract infection (conditional recommendation, very low quality of evidence); or c. were hospitalized and received parenteral antibiotics, whether during the hospitalization event or not, in the last 90 days (conditional recommendation, very low quality of evidence).",
+   "strength": "Conditional; very low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20obtaining%20pretreatment%20Gram%20stain%20and%20culture%20of%20respiratory%20secretions,in%20the%20last%2090%20days%20%28conditional%20recommendation",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q2a",
+   "quote": "We recommend not obtaining blood cultures in adults with CAP managed in the outpatient setting (strong recommendation, very low quality of evidence).",
+   "strength": "Strong; very low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20not%20obtaining%20blood%20cultures%20in%20adults%20with%20CAP%20managed%20in%20the%20outpatient%20setting",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q2b",
+   "quote": "We suggest not routinely obtaining blood cultures in adults with CAP managed in the hospital setting (conditional recommendation, very low quality of evidence).",
+   "strength": "Conditional; very low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20suggest%20not%20routinely%20obtaining%20blood%20cultures%20in%20adults%20with%20CAP%20managed%20in%20the%20hospital%20setting",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q2c",
+   "quote": "We recommend obtaining pretreatment blood cultures in adults with CAP managed in the hospital setting who: 1. are classified as severe CAP (see Table 1) (strong recommendation, very low quality of evidence); or 2. a. are being empirically treated for MRSA or P. aeruginosa (strong recommendation, very low quality of evidence)",
+   "strength": "Strong; very low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20obtaining%20pretreatment%20blood%20cultures,are%20being%20empirically%20treated%20for%20MRSA%20or%20P.%20aeruginosa",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q2d",
+   "quote": "We recommend obtaining pretreatment blood cultures in adults with CAP managed in the hospital setting who: … b. were previously infected with MRSA or P. aeruginosa, especially those with prior respiratory tract infection (conditional recommendation, very low quality of evidence); or c. were hospitalized and received parenteral antibiotics, whether during the hospitalization event or not, in the last 90 days (conditional recommendation, very low quality of evidence).",
+   "strength": "Conditional; very low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20obtaining%20pretreatment%20blood%20cultures,in%20the%20last%2090%20days%20%28conditional%20recommendation",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q3a",
+   "quote": "We suggest not routinely testing urine for pneumococcal antigen in adults with CAP (conditional recommendation, low quality of evidence), except in adults with severe CAP (conditional recommendation, low quality of evidence). We suggest not routinely testing urine for Legionella antigen in adults with CAP (conditional recommendation, low quality of evidence), except 1. in cases where indicated by epidemiological factors, such as association with a Legionella outbreak or recent travel …; or 2. in adults with severe CAP …",
+   "strength": "Conditional; low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20suggest%20not%20routinely%20testing%20urine%20for%20pneumococcal%20antigen,Legionella%20outbreak%20or%20recent%20travel",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q3b",
+   "quote": "We suggest testing for Legionella urinary antigen and collecting lower respiratory tract secretions for Legionella culture on selective media or Legionella nucleic acid amplification testing in adults with severe CAP (conditional recommendation, low quality of evidence).",
+   "strength": "Conditional; low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20suggest%20testing%20for%20Legionella%20urinary%20antigen%20and%20collecting%20lower%20respiratory%20tract%20secretions",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q4",
+   "quote": "When influenza viruses are circulating in the community, we recommend testing for influenza with a rapid influenza molecular assay (i.e., influenza nucleic acid amplification test), which is preferred over a rapid influenza diagnostic test (i.e., antigen test) (strong recommendation, moderate quality of evidence).",
+   "strength": "Strong; moderate quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=When%20influenza%20viruses%20are%20circulating%20in%20the%20community%2C%20we%20recommend%20testing%20for%20influenza",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q5",
+   "quote": "We recommend that empiric antibiotic therapy should be initiated in adults with clinically suspected and radiographically confirmed CAP regardless of initial serum procalcitonin level (strong recommendation, moderate quality of evidence).",
+   "strength": "Strong; moderate quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20that%20empiric%20antibiotic%20therapy%20should%20be%20initiated%20in%20adults%20with%20clinically%20suspected%20and%20radiographically%20confirmed%20CAP",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q6a",
+   "quote": "In addition to clinical judgement, we recommend that clinicians use a validated clinical prediction rule for prognosis, preferentially the Pneumonia Severity Index (PSI) (strong recommendation, moderate quality of evidence) over the CURB-65 (tool based on confusion, urea level, respiratory rate, blood pressure, and age ≥65) (conditional recommendation, low quality of evidence), to determine the need for hospitalization in adults diagnosed with CAP.",
+   "strength": "Strong; moderate quality (PSI)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=In%20addition%20to%20clinical%20judgement%2C%20we%20recommend%20that%20clinicians%20use%20a%20validated%20clinical%20prediction%20rule,to%20determine%20the%20need%20for%20hospitalization%20in%20adults%20diagnosed%20with%20CAP",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q6b",
+   "quote": "In addition to clinical judgement, we recommend that clinicians use a validated clinical prediction rule for prognosis, preferentially the Pneumonia Severity Index (PSI) (strong recommendation, moderate quality of evidence) over the CURB-65 (tool based on confusion, urea level, respiratory rate, blood pressure, and age ≥65) (conditional recommendation, low quality of evidence), to determine the need for hospitalization in adults diagnosed with CAP.",
+   "strength": "Conditional; low quality (CURB-65)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=In%20addition%20to%20clinical%20judgement%2C%20we%20recommend%20that%20clinicians%20use%20a%20validated%20clinical%20prediction%20rule,to%20determine%20the%20need%20for%20hospitalization%20in%20adults%20diagnosed%20with%20CAP",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q7a",
+   "quote": "We recommend direct admission to an ICU for patients with hypotension requiring vasopressors or respiratory failure requiring mechanical ventilation (strong recommendation, low quality of evidence).",
+   "strength": "Strong; low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20direct%20admission%20to%20an%20ICU%20for%20patients%20with%20hypotension%20requiring%20vasopressors",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q7b",
+   "quote": "For patients not requiring vasopressors or mechanical ventilator support, we suggest using the IDSA/ATS 2007 minor severity criteria (Table 1) together with clinical judgment to guide the need for higher levels of treatment intensity (conditional recommendation, low quality of evidence).",
+   "strength": "Conditional; low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=For%20patients%20not%20requiring%20vasopressors%20or%20mechanical%20ventilator%20support%2C%20we%20suggest%20using%20the%20IDSA%2FATS%202007%20minor%20severity%20criteria",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q8a",
+   "quote": "1. For healthy outpatient adults without comorbidities listed below or risk factors for antibiotic resistant pathogens, we recommend (Table 3): • amoxicillin 1 g three times daily (strong recommendation, moderate quality of evidence), or",
+   "strength": "Strong; moderate quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=For%20healthy%20outpatient%20adults%20without%20comorbidities%20listed%20below,amoxicillin%201%20g%20three%20times%20daily%20%28strong%20recommendation",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q8b",
+   "quote": "1. For healthy outpatient adults without comorbidities listed below or risk factors for antibiotic resistant pathogens, we recommend (Table 3): … • doxycycline 100 mg twice daily (conditional recommendation, low quality of evidence), or",
+   "strength": "Conditional; low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=For%20healthy%20outpatient%20adults%20without%20comorbidities%20listed%20below,doxycycline%20100%20mg%20twice%20daily%20%28conditional%20recommendation",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q8c",
+   "quote": "1. For healthy outpatient adults without comorbidities listed below or risk factors for antibiotic resistant pathogens, we recommend (Table 3): … • a macrolide (azithromycin 500 mg on first day then 250 mg daily or clarithromycin 500 mg twice daily or clarithromycin extended release 1,000 mg daily) only in areas with pneumococcal resistance to macrolides <25% (conditional recommendation, moderate quality of evidence).",
+   "strength": "Conditional; moderate quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=For%20healthy%20outpatient%20adults%20without%20comorbidities%20listed%20below,pneumococcal%20resistance%20to%20macrolides%20%3C25%25",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q8d",
+   "quote": "2. For outpatient adults with comorbidities such as chronic heart, lung, liver, or renal disease; diabetes mellitus; alcoholism; malignancy; or asplenia we recommend (in no particular order of preference) (Table 3): • Combination therapy: ∘ amoxicillin/clavulanate … or a cephalosporin (cefpodoxime 200 mg twice daily or cefuroxime 500 mg twice daily); AND ∘ macrolide (…) (strong recommendation, moderate quality of evidence for combination therapy), or doxycycline 100 mg twice daily (conditional recommendation, low quality of evidence for combination therapy); OR",
+   "strength": "Strong (β-lactam + macrolide); conditional (β-lactam + doxycycline)",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=For%20outpatient%20adults%20with%20comorbidities%20such%20as%20chronic%20heart%2C%20lung%2C%20liver%2C%20or%20renal%20disease,low%20quality%20of%20evidence%20for%20combination%20therapy",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q8e",
+   "quote": "2. For outpatient adults with comorbidities such as chronic heart, lung, liver, or renal disease; diabetes mellitus; alcoholism; malignancy; or asplenia we recommend (in no particular order of preference) (Table 3): … • Monotherapy: ∘ respiratory fluoroquinolone (levofloxacin 750 mg daily, moxifloxacin 400 mg daily, or gemifloxacin 320 mg daily) (strong recommendation, moderate quality of evidence).",
+   "strength": "Strong; moderate quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=For%20outpatient%20adults%20with%20comorbidities%20such%20as%20chronic%20heart%2C%20lung%2C%20liver%2C%20or%20renal%20disease,or%20gemifloxacin%20320%20mg%20daily%29%20%28strong%20recommendation",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q9a",
+   "quote": "In inpatient adults with nonsevere CAP without risk factors for MRSA or P. aeruginosa (see Recommendation 11), we recommend the following empiric treatment regimens (in no order of preference) (Table 4): • combination therapy with a β-lactam (ampicillin + sulbactam 1.5–3 g every 6 h, cefotaxime 1–2 g every 8 h, ceftriaxone 1–2 g daily, or ceftaroline 600 mg every 12 h) and a macrolide (azithromycin 500 mg daily or clarithromycin 500 mg twice daily) (strong recommendation, high quality of evidence), or",
+   "strength": "Strong; high quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=In%20inpatient%20adults%20with%20nonsevere%20CAP%20without%20risk%20factors%20for%20MRSA%20or,and%20a%20macrolide%20%28azithromycin%20500%20mg%20daily%20or%20clarithromycin%20500%20mg%20twice%20daily%29",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)",
+   "question_ids": "im-261215-56, im-261214-32",
+   "question_note": "Mapped by batch 001: both questions key ceftriaxone plus azithromycin for nonsevere inpatient CAP"
+  },
+  {
+   "rec_id": "CAP19-Q9b",
+   "quote": "In inpatient adults with nonsevere CAP without risk factors for MRSA or P. aeruginosa (see Recommendation 11), we recommend the following empiric treatment regimens (in no order of preference) (Table 4): … • monotherapy with a respiratory fluoroquinolone (levofloxacin 750 mg daily, moxifloxacin 400 mg daily) (strong recommendation, high quality of evidence).",
+   "strength": "Strong; high quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=In%20inpatient%20adults%20with%20nonsevere%20CAP%20without%20risk%20factors%20for%20MRSA%20or,monotherapy%20with%20a%20respiratory%20fluoroquinolone%20%28levofloxacin%20750%20mg%20daily%2C%20moxifloxacin%20400%20mg%20daily%29",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q9c",
+   "quote": "A third option for adults with CAP who have contraindications to both macrolides and fluoroquinolones is: • combination therapy with a β-lactam (ampicillin + sulbactam, cefotaxime, ceftaroline, or ceftriaxone, doses as above) and doxycycline 100 mg twice daily (conditional recommendation, low quality of evidence).",
+   "strength": "Conditional; low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=A%20third%20option%20for%20adults%20with%20CAP%20who%20have%20contraindications%20to%20both%20macrolides%20and%20fluoroquinolones,and%20doxycycline%20100%20mg%20twice%20daily%20%28conditional%20recommendation",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q9d",
+   "quote": "In inpatient adults with severe CAP (see Table 1) without risk factors for MRSA or P. aeruginosa, we recommend (Table 4) (note, specific agents and doses are the same as 9.1): • a β-lactam plus a macrolide (strong recommendation, moderate quality of evidence); or",
+   "strength": "Strong; moderate quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=In%20inpatient%20adults%20with%20severe%20CAP,a%20%CE%B2%2Dlactam%20plus%20a%20macrolide%20%28strong%20recommendation",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q9e",
+   "quote": "In inpatient adults with severe CAP (see Table 1) without risk factors for MRSA or P. aeruginosa, we recommend (Table 4) (note, specific agents and doses are the same as 9.1): … • a β-lactam plus a respiratory fluoroquinolone (strong recommendation, low quality of evidence).",
+   "strength": "Strong; low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=In%20inpatient%20adults%20with%20severe%20CAP,a%20%CE%B2%2Dlactam%20plus%20a%20respiratory%20fluoroquinolone%20%28strong%20recommendation",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q10",
+   "quote": "We suggest not routinely adding anaerobic coverage for suspected aspiration pneumonia unless lung abscess or empyema is suspected (conditional recommendation, very low quality of evidence).",
+   "strength": "Conditional; very low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20suggest%20not%20routinely%20adding%20anaerobic%20coverage%20for%20suspected%20aspiration%20pneumonia",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q11a",
+   "quote": "We recommend abandoning use of the prior categorization of healthcare-associated pneumonia (HCAP) to guide selection of extended antibiotic coverage in adults with CAP (strong recommendation, moderate quality of evidence).",
+   "strength": "Strong; moderate quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20abandoning%20use%20of%20the%20prior%20categorization%20of%20healthcare%2Dassociated%20pneumonia",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q11b",
+   "quote": "We recommend clinicians only cover empirically for MRSA or P. aeruginosa in adults with CAP if locally validated risk factors for either pathogen are present (strong recommendation, moderate quality of evidence).",
+   "strength": "Strong; moderate quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20clinicians%20only%20cover%20empirically%20for%20MRSA%20or%20P.%20aeruginosa%20in%20adults%20with%20CAP%20if%20locally%20validated%20risk%20factors",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q11c",
+   "quote": "If clinicians are currently covering empirically for MRSA or P. aeruginosa in adults with CAP on the basis of published risk factors but do not have local etiological data, we recommend continuing empiric coverage while obtaining culture data to establish if these pathogens are present to justify continued treatment for these pathogens after the first few days of empiric treatment (strong recommendation, low quality of evidence).",
+   "strength": "Strong; low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=If%20clinicians%20are%20currently%20covering%20empirically%20for%20MRSA%20or%20P.%20aeruginosa%20in%20adults%20with%20CAP%20on%20the%20basis%20of%20published%20risk%20factors",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q12a",
+   "quote": "We recommend not routinely using corticosteroids in adults with nonsevere CAP (strong recommendation, high quality of evidence).",
+   "strength": "Strong; high quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20not%20routinely%20using%20corticosteroids%20in%20adults%20with%20nonsevere%20CAP",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q12b",
+   "quote": "We suggest not routinely using corticosteroids in adults with severe CAP (conditional recommendation, moderate quality of evidence).",
+   "strength": "Conditional; moderate quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20suggest%20not%20routinely%20using%20corticosteroids%20in%20adults%20with%20severe%20CAP",
+   "link_status": "pass",
+   "currency": "superseded: ATS 2025 recommends systemic corticosteroids in severe CAP (see ATSCAP25-4b)",
+   "summary": "Severe CAP: no routine corticosteroids (superseded by ATS 2025)",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q13a",
+   "quote": "We recommend that antiinfluenza treatment, such as oseltamivir, be prescribed for adults with CAP who test positive for influenza in the inpatient setting, independent of duration of illness before diagnosis (strong recommendation, moderate quality of evidence).",
+   "strength": "Strong; moderate quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20that%20antiinfluenza%20treatment%2C%20such%20as%20oseltamivir%2C%20be%20prescribed",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q13b",
+   "quote": "We suggest that antiinfluenza treatment be prescribed for adults with CAP who test positive for influenza in the outpatient setting, independent of duration of illness before diagnosis (conditional recommendation, low quality of evidence).",
+   "strength": "Conditional; low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20suggest%20that%20antiinfluenza%20treatment%20be%20prescribed%20for%20adults%20with%20CAP%20who%20test%20positive%20for%20influenza%20in%20the%20outpatient%20setting",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q14",
+   "quote": "We recommend that standard antibacterial treatment be initially prescribed for adults with clinical and radiographic evidence of CAP who test positive for influenza in the inpatient and outpatient settings (strong recommendation, low quality of evidence).",
+   "strength": "Strong; low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20that%20standard%20antibacterial%20treatment%20be%20initially%20prescribed",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q15",
+   "quote": "We recommend that the duration of antibiotic therapy should be guided by a validated measure of clinical stability (resolution of vital sign abnormalities [heart rate, respiratory rate, blood pressure, oxygen saturation, and temperature], ability to eat, and normal mentation), and antibiotic therapy should be continued until the patient achieves stability and for no less than a total of 5 days …",
+   "strength": "Strong; moderate quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20recommend%20that%20the%20duration%20of%20antibiotic%20therapy%20should%20be%20guided%20by%20a%20validated%20measure%20of%20clinical%20stability",
+   "link_status": "pass",
+   "currency": "superseded: ATS 2025 shortens the minimum for nonsevere CAP to under 5 days (minimum 3) once stable; severe CAP stays at 5 days or more (see ATSCAP25 duration rows)",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  },
+  {
+   "rec_id": "CAP19-Q16",
+   "quote": "In adults with CAP whose symptoms have resolved within 5 to 7 days, we suggest not routinely obtaining follow-up chest imaging (conditional recommendation, low quality of evidence).",
+   "strength": "Conditional; low quality",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=In%20adults%20with%20CAP%20whose%20symptoms%20have%20resolved%20within%205%20to%207%20days%2C%20we%20suggest%20not%20routinely%20obtaining%20follow%2Dup%20chest%20imaging",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  }
+ ],
+ "new_rows": [
+  {
+   "rec_id": "CAP19-Q12c",
+   "topic": "Pneumonia",
+   "guideline": "2019 ATS/IDSA CAP Guideline",
+   "section": "Corticosteroids",
+   "guideline_no": "Q12c",
+   "summary": "Severe influenza pneumonia: no routine corticosteroids",
+   "quote": "We suggest not routinely using corticosteroids in adults with severe influenza pneumonia (conditional recommendation, low quality of evidence).",
+   "strength": "Conditional; low quality",
+   "type": "Recommendation",
+   "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/#:~:text=We%20suggest%20not%20routinely%20using%20corticosteroids%20in%20adults%20with%20severe%20influenza%20pneumonia",
+   "link_status": "pass",
+   "link_note": "2026-12-24 agent: start text found on the page and its first match is this recommendation (headless browser cannot show the highlight itself)"
+  }
+ ],
+ "draft_questions": []
+}

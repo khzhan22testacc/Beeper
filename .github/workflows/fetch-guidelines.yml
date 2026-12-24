@@ -1,0 +1,43 @@
+name: Fetch guidelines
+
+# Run by hand (Actions tab -> Fetch guidelines -> Run workflow). Fetches each guideline, lists the
+# recommendation statements it contains, checks the tracker's highlight links against the page text,
+# and commits the results to guidelines/tracker/extracts/ plus the updated completeness and link columns.
+on:
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: 'Guideline codes separated by spaces (e.g. "CAP19 TOB20"), or "--all"'
+        required: true
+        default: '--all'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          pip install --quiet openpyxl
+      - name: Fetch and check
+        env:
+          CODES: ${{ github.event.inputs.codes }}
+        run: |
+          python3 tools/guideline_fetch.py $CODES
+          python3 tools/tracker.py apply-links
+          python3 tools/tracker.py completeness
+          python3 tools/tracker.py build
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guidelines/tracker guidelines/resp-guideline-recommendations.xlsx
+          git diff --cached --quiet || git commit -m "Fetch guidelines: extracts, link checks and completeness"
+          git push
