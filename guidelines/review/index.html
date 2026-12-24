@@ -56,6 +56,8 @@
     .seg button.on.bad { background: var(--bad); color: #fff; border-color: transparent; }
     .seg button.on.warn { background: var(--warn-bg); border-color: transparent; }
     .actions { justify-content: space-between; }
+    details.mini { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; margin: 6px 0; }
+    details.mini summary { cursor: pointer; }
     .empty { color: var(--muted); text-align: center; padding: 30px 0; }
   </style>
 </head>
@@ -66,15 +68,10 @@
       <select id="mode" aria-label="Review by">
         <option value="q">By question</option>
         <option value="r">By recommendation</option>
+        <option value="w">Want a question?</option>
       </select>
       <select id="group" aria-label="Source"></select>
-      <select id="show" aria-label="Show">
-        <option value="todo">To check</option>
-        <option value="flagged">Flagged</option>
-        <option value="done">Checked</option>
-        <option value="all">All</option>
-        <option value="gap" id="gapopt">Gaps (no question)</option>
-      </select>
+      <select id="show" aria-label="Show"></select>
       <input type="search" id="q" placeholder="Search">
     </div>
   </header>

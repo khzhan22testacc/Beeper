@@ -36,6 +36,7 @@ Why a CSV rather than the .xlsx: an agent can change one row at a time without r
 - **question_status**: `agent-checked` (a second agent confirmed the question tests this recommendation correctly), `needs-fix`, `unchecked`.
 - **coverage** (worked out automatically): `Covered` (live question), `Draft` (only a draft question), `Gap`, `Gap (low-yield)`, `No rec made`, `Superseded`.
 - **review_link** (`ok`/`wrong`), **review_question** (`ok`/`wrong`/`missing`), **review_note, reviewed_by, reviewed_at**: your check. Only the review page sets these; batches can't. **review_status** is worked out from them: `verified`, `flagged` or `unreviewed`.
+- **want_question**: `yes` or `no`, your call on whether this recommendation deserves a Beeper question. Set only from the review page.
 - **batch**: the batch file that last changed the row.
 
 If a later batch changes a row's quote or link, your link mark resets; if it changes the row's questions, your question mark resets.
@@ -45,6 +46,7 @@ If a later batch changes a row's quote or link, your link mark resets; if it cha
 Open https://khzhan22testacc.github.io/Beeper/guidelines/review/ (works on your phone). Two ways in:
 
 - **By question** (start here): each live question in the bank, with its link(s) and the recommendation(s) it tests. Two taps: *Link lands on the supporting text?* ✓/✗, and *Question correct and current?* ✓/✗. When both are ✓ it moves to the next one by itself; a ✗ stays put so you can add a note.
+- **Want a question?**: every recommendation (all 732, with or without a question), one at a time. It shows the recommendation, whether Beeper already has a question on it (tap to see it), and its link if filled. Tap **✓ Want one** or **✗ Skip** and it moves on. "Wanted, no question yet" then lists exactly what to write next. Saved to the `want_question` column.
 - **By recommendation**: each tracker row. *Link lands on this recommendation?* ✓/✗, and *Question for it?* Right / Wrong / None yet. Use it to find recommendations with no question, and to check the row links once a batch has filled them.
 
 Marks save on that device as you go. When you're done, tap **Download marks** (or **Copy marks** and paste it to Claude). Upload the file to `guidelines/tracker/reviews/` on GitHub (Add file → Upload files); the next run merges it with `python3 tools/tracker.py apply-reviews <file>`. Question marks go to `question_reviews.csv`, row marks to the review columns of `recommendations.csv`.

@@ -8,10 +8,10 @@ const KEY = 'beeper-guideline-review-v2';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const stamp = () => new Date().toISOString().slice(0, 16).replace('T', ' ');
-let data = null, marks = { q: {}, r: {} }, current = null;
+let data = null, marks = { q: {}, r: {}, w: {} }, current = null;
 
 function loadMarks() {
-  try { marks = Object.assign({ q: {}, r: {} }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { marks = { q: {}, r: {} }; }
+  try { marks = Object.assign({ q: {}, r: {}, w: {} }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { marks = { q: {}, r: {}, w: {} }; }
 }
 function saveMarks() { localStorage.setItem(KEY, JSON.stringify(marks)); updatePending(); }
 const mode = () => $('#mode').value;
@@ -28,6 +28,7 @@ function rState(r) {
   const local = m && m.link === r.link && m.question_ids === r.question_ids ? m : null;
   return { link: local?.link_ok ?? r.review_link ?? '', ok: local?.question ?? r.review_question ?? '', note: local?.note ?? r.review_note ?? '', local: !!local };
 }
+function wState(r) { const m = marks.w[r.rec_id]; return m && m.want !== undefined ? m.want : (r.want_question || ''); }
 function doneQ(q) { const s = qState(q); return s.ok !== '' && (s.link !== '' || !refLinks(q).length); }
 function doneR(r) { const s = rState(r); return (s.link !== '' || !r.link) && s.ok !== ''; }
 function flaggedQ(q) { const s = qState(q); return s.link === 'wrong' || s.ok === 'wrong'; }
@@ -49,6 +50,10 @@ function pendingItems() {
     if ((m.link_ok ?? '') !== (r.review_link || '') || (m.question ?? '') !== (r.review_question || '') || (m.note || '') !== (r.review_note || ''))
       out.push({ rec_id: r.rec_id, link_ok: m.link_ok ?? null, question: m.question ?? null, note: m.note || '', at: m.at, link: r.link, question_ids: r.question_ids });
   }
+  for (const r of data.rows) {
+    const m = marks.w[r.rec_id]; if (!m || m.want === undefined) continue;
+    if (m.want !== (r.want_question || '')) out.push({ rec_id: r.rec_id, want: m.want, at: m.at });
+  }
   return out;
 }
 function updatePending() {
@@ -69,6 +74,16 @@ function seg(name, value, opts) {
 }
 
 // ---------- filters ----------
+const SHOW = {
+  q: [['todo', 'To check'], ['flagged', 'Flagged'], ['done', 'Checked'], ['all', 'All']],
+  r: [['todo', 'To check'], ['flagged', 'Flagged'], ['done', 'Checked'], ['gap', 'Gaps (no question)'], ['all', 'All']],
+  w: [['todo', 'To decide'], ['yes', 'Want a question'], ['no', 'Skipped'], ['wantgap', 'Wanted, no question yet'], ['all', 'All']],
+};
+function fillShow() {
+  const sel = $('#show'), prev = sel.value, opts = SHOW[mode()];
+  sel.innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+  if (opts.some(o => o[0] === prev)) sel.value = prev;
+}
 function groupOfQ(q) { return q.source?.book || 'Other'; }
 function fillGroups() {
   const sel = $('#group'), prev = sel.value;
@@ -77,6 +92,9 @@ function fillGroups() {
     const qs = Object.values(data.questions).filter(q => q._bank === 'live');
     groups = [...new Set(qs.map(groupOfQ))].sort();
     count = g => qs.filter(q => groupOfQ(q) === g && !doneQ(q)).length;
+  } else if (mode() === 'w') {
+    groups = [...new Set(data.rows.map(r => r.guideline))];
+    count = g => data.rows.filter(r => r.guideline === g && !wState(r)).length;
   } else {
     groups = [...new Set(data.rows.map(r => r.guideline))];
     count = g => data.rows.filter(r => r.guideline === g && (r.link || qids(r).length) && !doneR(r)).length;
@@ -97,6 +115,18 @@ function filtered() {
       return true;
     });
   }
+  if (mode() === 'w') {
+    return data.rows.filter(r => {
+      if (g && r.guideline !== g) return false;
+      const w = wState(r);
+      if (show === 'todo' && w) return false;
+      if (show === 'yes' && w !== 'yes') return false;
+      if (show === 'no' && w !== 'no') return false;
+      if (show === 'wantgap' && !(w === 'yes' && !qids(r).length)) return false;
+      if (term && !(r.rec_id + ' ' + r.summary + ' ' + r.quote + ' ' + r.section + ' ' + r.question_ids).toLowerCase().includes(term)) return false;
+      return true;
+    });
+  }
   return data.rows.filter(r => {
     if (g && r.guideline !== g) return false;
     if (show === 'todo' && (!(r.link || qids(r).length) || doneR(r))) return false;
@@ -112,11 +142,12 @@ function filtered() {
 function renderList() {
   current = null;
   $('#detail').classList.add('hidden'); $('#list').classList.remove('hidden');
-  $('#gapopt').hidden = mode() === 'q';
+  fillShow();
   fillGroups();
   const items = filtered();
   const total = mode() === 'q' ? Object.values(data.questions).filter(q => q._bank === 'live').length : data.rows.length;
-  const done = mode() === 'q' ? Object.values(data.questions).filter(q => q._bank === 'live' && doneQ(q)).length : data.rows.filter(doneR).length;
+  const done = mode() === 'q' ? Object.values(data.questions).filter(q => q._bank === 'live' && doneQ(q)).length
+    : mode() === 'w' ? data.rows.filter(r => wState(r)).length : data.rows.filter(doneR).length;
   const head = `<div class="progress"><div style="width:${(100 * done / total).toFixed(1)}%"></div></div><p class="meta">${done} of ${total} checked · ${items.length} shown</p>`;
   if (!items.length) { $('#list').innerHTML = head + '<p class="empty">Nothing here.</p>'; return; }
   if (mode() === 'q') {
@@ -125,6 +156,13 @@ function renderList() {
         <div class="meta">${esc(q.id)} · ${esc(groupOfQ(q))}${q._bank === 'draft' ? ' · draft' : ''}</div>
         <div><b>${esc(q.topic)}</b> · ${esc(q.lead)}</div>
         <div>${checkBadges(qState(q), refLinks(q).length)}${q._recs.length ? '' : badge('not matched to a recommendation', 'b-warn')}</div>
+      </div>`).join('');
+  } else if (mode() === 'w') {
+    $('#list').innerHTML = head + items.map(r => `
+      <div class="card row" data-id="${esc(r.rec_id)}">
+        <div class="meta">${esc(r.rec_id)} · ${esc(r.guideline)} · ${esc(r.section)}</div>
+        <div>${esc(r.summary)}</div>
+        <div>${wantBadges(r)}</div>
       </div>`).join('');
   } else {
     $('#list').innerHTML = head + items.map(r => `
@@ -148,7 +186,51 @@ function recHTML(r) {
     ${r.currency && r.currency !== 'current' ? `<p class="meta">${esc(r.currency)}</p>` : ''}</div>`;
 }
 
-function open(id) { mode() === 'q' ? openQ(id) : openR(id); }
+function wantBadges(r) {
+  const n = qids(r).length, w = wState(r);
+  return (n ? badge(`${n} question${n > 1 ? 's' : ''} in Beeper`, 'b-good') : badge('no question yet')) +
+    (r.yield === 'Low-yield' ? badge('marked low-yield') : '') +
+    (r.currency && r.currency !== 'current' ? badge('superseded', 'b-warn') : '') +
+    (r.type && !['Recommendation'].includes(r.type) ? badge(r.type) : '') +
+    (w === 'yes' ? badge('want ✓', 'b-good') : w === 'no' ? badge('skip', 'b-bad') : '');
+}
+
+function open(id) { mode() === 'q' ? openQ(id) : mode() === 'w' ? openW(id) : openR(id); }
+
+function openW(id) {
+  const r = rowsById()[id]; if (!r) return;
+  current = id;
+  const ids = qids(r), w = wState(r);
+  $('#list').classList.add('hidden');
+  const d = $('#detail'); d.classList.remove('hidden');
+  const left = data.rows.filter(x => (!$('#group').value || x.guideline === $('#group').value) && !wState(x)).length;
+  d.innerHTML = `
+    <div class="bar"><button class="ghost" id="back">‹ List</button><span class="meta">${left} left to decide</span></div>
+    <div class="card">
+      ${recHTML(r)}
+      <div>${wantBadges(r)}</div>
+      ${r.link ? `<a class="open" href="${esc(r.link)}" target="_blank" rel="noopener">Open in the guideline ↗</a>` : ''}
+      <h3>In Beeper now</h3>
+      ${ids.length ? ids.map(i => { const q = data.questions[i]; if (!q) return ''; const a = (q.options || []).find(o => o.label === q.answer);
+        return `<details class="mini"><summary><b>${esc(q.topic)}</b> · ${esc(q.lead)} → ${esc(a ? a.text : '')}</summary>${questionHTML(q)}</details>`; }).join('')
+        : '<p class="meta">No question tests this yet.</p>'}
+    </div>
+    <div class="card checks">
+      <p class="lbl">Want a Beeper question on this?</p>
+      ${seg('want', w, [['yes', '✓ Want one', 'good'], ['no', '✗ Skip', 'bad']])}
+      <div class="actions"><button class="ghost" id="clear">Clear</button><button id="next">Next ›</button></div>
+    </div>`;
+  $('#back').onclick = renderList;
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+    const prev = wState(r);
+    marks.w[id] = { want: prev === b.dataset.v ? '' : b.dataset.v, at: stamp() };
+    saveMarks();
+    if (marks.w[id].want) setTimeout(next, 200); else openW(id);
+  });
+  $('#clear').onclick = () => { delete marks.w[id]; saveMarks(); openW(id); };
+  $('#next').onclick = next;
+  window.scrollTo(0, 0);
+}
 
 function openQ(id) {
   const q = data.questions[id]; if (!q) return;
@@ -226,6 +308,7 @@ function wire(id, kind, isDone) {
 function next() {
   const items = filtered().map(x => mode() === 'q' ? x.id : x.rec_id);
   const order = mode() === 'q' ? Object.keys(data.questions) : data.rows.map(r => r.rec_id);
+  if (mode() === 'w' && $('#show').value === 'todo') { const first = order.slice(order.indexOf(current) + 1).find(x => items.includes(x)) || items[0]; return first ? open(first) : renderList(); }
   const i = order.indexOf(current);
   const n = order.slice(i + 1).find(x => items.includes(x)) || items.find(x => x !== current);
   n ? open(n) : renderList();
@@ -254,6 +337,7 @@ async function start() {
     const res = await fetch('../tracker/tracker.json', { cache: 'no-cache' });
     data = await res.json();
   } catch { $('#list').innerHTML = '<p class="empty">Could not load the tracker. Check your connection and reload.</p>'; return; }
+  fillShow();
   ['#mode', '#group', '#show'].forEach(s => $(s).onchange = () => { if (s === '#mode') $('#group').value = ''; renderList(); });
   $('#q').oninput = renderList;
   updatePending();

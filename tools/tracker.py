@@ -67,6 +67,7 @@ COLUMNS = [
     'review_question',    # Kevin: ok | wrong | missing  (is there a question, and does it test this correctly?)
     'review_status',      # derived: unreviewed | verified | flagged
     'reviewed_by', 'reviewed_at', 'review_note',
+    'want_question',      # Kevin: yes | no  (does he want a Beeper question on this recommendation?)
     'batch',              # batch file that last filled this row
 ]
 STATUS_VALUES = {
@@ -75,8 +76,9 @@ STATUS_VALUES = {
     'review_status': {'unreviewed', 'verified', 'flagged'},
     'review_link': {'', 'ok', 'wrong'},
     'review_question': {'', 'ok', 'wrong', 'missing'},
+    'want_question': {'', 'yes', 'no'},
 }
-REVIEW_COLS = ('review_link', 'review_question', 'review_status', 'reviewed_by', 'reviewed_at', 'review_note')
+REVIEW_COLS = ('review_link', 'review_question', 'review_status', 'reviewed_by', 'reviewed_at', 'review_note', 'want_question')
 
 
 def review_status(r):
@@ -329,6 +331,11 @@ def apply_reviews(path):
         r = by_id.get(it.get('rec_id'))
         if not r:
             continue
+        if it.get('want') is not None:
+            r['want_question'] = it['want']
+            applied += 1
+            if it.get('link_ok') is None and it.get('question') is None:
+                continue
         hit = False
         if it.get('link_ok') is not None:
             if it.get('link', r['link']) == r['link']:
@@ -570,7 +577,7 @@ def build_xlsx(rows, guides, live, draft):
 
     ws = wb.create_sheet('Recommendations')
     cols = ['rec_id', 'topic', 'guideline', 'section', 'guideline_no', 'summary', 'quote', 'strength', 'type',
-            'currency', 'link', 'link_status', 'question_ids', 'question_status', 'coverage', 'review_status',
+            'currency', 'link', 'link_status', 'question_ids', 'question_status', 'coverage', 'want_question', 'review_status',
             'review_note', 'yield', 'link_note', 'question_note', 'batch']
     ws.append(cols)
     for c in ws[1]:
@@ -641,6 +648,7 @@ def status(code=None):
     print('link_status:', dict(Counter(r['link_status'] for r in rows)))
     print('question_status:', dict(Counter(r['question_status'] for r in rows)))
     print('review_status:', dict(Counter(r['review_status'] for r in rows)))
+    print('want_question:', dict(Counter(r['want_question'] or '-' for r in rows)))
     print('review_link:', dict(Counter(r['review_link'] or '-' for r in rows)), 'review_question:', dict(Counter(r['review_question'] or '-' for r in rows)))
     print('quote filled:', sum(bool(r['quote']) for r in rows), '/', len(rows))
 
