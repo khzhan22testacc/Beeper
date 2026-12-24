@@ -1,0 +1,467 @@
+{
+ "type": "guideline-review",
+ "reviewer": "Kevin",
+ "exported": "2026-12-24 05:00",
+ "items": [
+  {
+   "rec_id": "GOLD27-Dx-1",
+   "want": "yes",
+   "at": "2026-12-24 04:35"
+  },
+  {
+   "rec_id": "GOLD27-Dx-2",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Dx-3",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Dx-4",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Dx-5",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Dx-6",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Dx-7",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Dx-8",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Prev-1",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Prev-2",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Prev-3",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Prev-4",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Tx-1",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Tx-2",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Tx-3",
+   "want": "yes",
+   "at": "2026-12-24 04:36"
+  },
+  {
+   "rec_id": "GOLD27-Tx-4",
+   "want": "yes",
+   "at": "2026-12-24 04:37"
+  },
+  {
+   "rec_id": "GOLD27-Tx-5",
+   "want": "yes",
+   "at": "2026-12-24 04:37"
+  },
+  {
+   "rec_id": "GOLD27-Fu-1",
+   "want": "yes",
+   "at": "2026-12-24 04:37"
+  },
+  {
+   "rec_id": "GOLD27-Fu-2",
+   "want": "yes",
+   "at": "2026-12-24 04:37"
+  },
+  {
+   "rec_id": "GOLD27-Fu-3",
+   "want": "yes",
+   "at": "2026-12-24 04:37"
+  },
+  {
+   "rec_id": "GOLD27-Fu-4",
+   "want": "yes",
+   "at": "2026-12-24 04:37"
+  },
+  {
+   "rec_id": "GOLD27-Np-1",
+   "want": "yes",
+   "at": "2026-12-24 04:38"
+  },
+  {
+   "rec_id": "GOLD27-Np-3",
+   "want": "yes",
+   "at": "2026-12-24 04:38"
+  },
+  {
+   "rec_id": "GOLD27-Np-4",
+   "want": "yes",
+   "at": "2026-12-24 04:40"
+  },
+  {
+   "rec_id": "GOLD27-Np-5",
+   "want": "yes",
+   "at": "2026-12-24 04:40"
+  },
+  {
+   "rec_id": "GOLD27-Np-6",
+   "want": "yes",
+   "at": "2026-12-24 04:40"
+  },
+  {
+   "rec_id": "GOLD27-Np-7",
+   "want": "yes",
+   "at": "2026-12-24 04:40"
+  },
+  {
+   "rec_id": "GOLD27-Ex-2",
+   "want": "yes",
+   "at": "2026-12-24 04:40"
+  },
+  {
+   "rec_id": "GOLD27-Ex-3",
+   "want": "yes",
+   "at": "2026-12-24 04:40"
+  },
+  {
+   "rec_id": "GOLD27-Ex-4",
+   "want": "yes",
+   "at": "2026-12-24 04:40"
+  },
+  {
+   "rec_id": "GOLD27-Ex-5",
+   "want": "yes",
+   "at": "2026-12-24 04:40"
+  },
+  {
+   "rec_id": "GOLD27-Ex-6",
+   "want": "yes",
+   "at": "2026-12-24 04:40"
+  },
+  {
+   "rec_id": "GOLD27-Ex-8",
+   "want": "yes",
+   "at": "2026-12-24 04:41"
+  },
+  {
+   "rec_id": "GOLD27-Ex-9",
+   "want": "yes",
+   "at": "2026-12-24 04:41"
+  },
+  {
+   "rec_id": "GOLD27-Co-1",
+   "want": "yes",
+   "at": "2026-12-24 04:41"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.1.A",
+   "want": "yes",
+   "at": "2026-12-24 04:42"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.1.B",
+   "want": "yes",
+   "at": "2026-12-24 04:42"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.1.C",
+   "want": "yes",
+   "at": "2026-12-24 04:42"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.2.D",
+   "want": "yes",
+   "at": "2026-12-24 04:42"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.2.E",
+   "want": "yes",
+   "at": "2026-12-24 04:42"
+  },
+  {
+   "rec_id": "GINA26-Dx-2",
+   "want": "yes",
+   "at": "2026-12-24 04:43"
+  },
+  {
+   "rec_id": "GINA26-Dx-3",
+   "want": "yes",
+   "at": "2026-12-24 04:43"
+  },
+  {
+   "rec_id": "GINA26-Dx-4",
+   "want": "yes",
+   "at": "2026-12-24 04:43"
+  },
+  {
+   "rec_id": "GINA26-As-1",
+   "want": "yes",
+   "at": "2026-12-24 04:43"
+  },
+  {
+   "rec_id": "GINA26-As-3",
+   "want": "yes",
+   "at": "2026-12-24 04:44"
+  },
+  {
+   "rec_id": "GINA26-As-5",
+   "want": "yes",
+   "at": "2026-12-24 04:43"
+  },
+  {
+   "rec_id": "GINA26-Tx-1",
+   "want": "yes",
+   "at": "2026-12-24 04:43"
+  },
+  {
+   "rec_id": "GINA26-Tx-2",
+   "want": "yes",
+   "at": "2026-12-24 04:44"
+  },
+  {
+   "rec_id": "GINA26-Tx-3",
+   "want": "yes",
+   "at": "2026-12-24 04:44"
+  },
+  {
+   "rec_id": "GINA26-Tx-5",
+   "want": "yes",
+   "at": "2026-12-24 04:44"
+  },
+  {
+   "rec_id": "GINA26-Tx-6",
+   "want": "yes",
+   "at": "2026-12-24 04:44"
+  },
+  {
+   "rec_id": "GINA26-Tx-7",
+   "want": "yes",
+   "at": "2026-12-24 04:44"
+  },
+  {
+   "rec_id": "GINA26-Tx-8",
+   "want": "yes",
+   "at": "2026-12-24 04:44"
+  },
+  {
+   "rec_id": "GINA26-Tx-9",
+   "want": "yes",
+   "at": "2026-12-24 04:45"
+  },
+  {
+   "rec_id": "GINA26-Tx-10",
+   "want": "yes",
+   "at": "2026-12-24 04:45"
+  },
+  {
+   "rec_id": "GINA26-Tx-11",
+   "want": "yes",
+   "at": "2026-12-24 04:45"
+  },
+  {
+   "rec_id": "GINA26-Sp-1",
+   "want": "yes",
+   "at": "2026-12-24 04:45"
+  },
+  {
+   "rec_id": "GINA26-Sp-2",
+   "want": "yes",
+   "at": "2026-12-24 04:45"
+  },
+  {
+   "rec_id": "GINA26-Ac-2",
+   "want": "yes",
+   "at": "2026-12-24 04:47"
+  },
+  {
+   "rec_id": "GINA26-Ac-3",
+   "want": "yes",
+   "at": "2026-12-24 04:47"
+  },
+  {
+   "rec_id": "GINA26-Ac-4",
+   "want": "yes",
+   "at": "2026-12-24 04:47"
+  },
+  {
+   "rec_id": "GINA26-Ac-6",
+   "want": "yes",
+   "at": "2026-12-24 04:47"
+  },
+  {
+   "rec_id": "GINA26-Ac-8",
+   "want": "yes",
+   "at": "2026-12-24 04:47"
+  },
+  {
+   "rec_id": "ATSCAP25-2b",
+   "want": "yes",
+   "at": "2026-12-24 04:47"
+  },
+  {
+   "rec_id": "ATSCAP25-2c",
+   "want": "yes",
+   "at": "2026-12-24 04:47"
+  },
+  {
+   "rec_id": "ATSCAP25-3a",
+   "want": "yes",
+   "at": "2026-12-24 04:48"
+  },
+  {
+   "rec_id": "ATSCAP25-3b",
+   "want": "yes",
+   "at": "2026-12-24 04:48"
+  },
+  {
+   "rec_id": "ATSCAP25-3c",
+   "want": "yes",
+   "at": "2026-12-24 04:48"
+  },
+  {
+   "rec_id": "ATSCAP25-4a",
+   "want": "yes",
+   "at": "2026-12-24 04:48"
+  },
+  {
+   "rec_id": "ATSCAP25-4b",
+   "want": "yes",
+   "at": "2026-12-24 04:48"
+  },
+  {
+   "rec_id": "CAP19-Q1b",
+   "want": "yes",
+   "at": "2026-12-24 04:58"
+  },
+  {
+   "rec_id": "CAP19-Q1c",
+   "want": "yes",
+   "at": "2026-12-24 04:58"
+  },
+  {
+   "rec_id": "CAP19-Q2c",
+   "want": "yes",
+   "at": "2026-12-24 04:58"
+  },
+  {
+   "rec_id": "CAP19-Q2d",
+   "want": "yes",
+   "at": "2026-12-24 04:58"
+  },
+  {
+   "rec_id": "CAP19-Q3b",
+   "want": "yes",
+   "at": "2026-12-24 04:58"
+  },
+  {
+   "rec_id": "CAP19-Q6a",
+   "want": "yes",
+   "at": "2026-12-24 04:59"
+  },
+  {
+   "rec_id": "CAP19-Q8a",
+   "want": "yes",
+   "at": "2026-12-24 04:59"
+  },
+  {
+   "rec_id": "CAP19-Q8b",
+   "want": "yes",
+   "at": "2026-12-24 04:59"
+  },
+  {
+   "rec_id": "CAP19-Q8c",
+   "want": "yes",
+   "at": "2026-12-24 04:59"
+  },
+  {
+   "rec_id": "CAP19-Q8d",
+   "want": "yes",
+   "at": "2026-12-24 04:59"
+  },
+  {
+   "rec_id": "CAP19-Q8e",
+   "want": "yes",
+   "at": "2026-12-24 04:59"
+  },
+  {
+   "rec_id": "CAP19-Q9a",
+   "want": "yes",
+   "at": "2026-12-24 04:59"
+  },
+  {
+   "rec_id": "CAP19-Q9b",
+   "want": "yes",
+   "at": "2026-12-24 04:59"
+  },
+  {
+   "rec_id": "CAP19-Q9c",
+   "want": "yes",
+   "at": "2026-12-24 04:59"
+  },
+  {
+   "rec_id": "CAP19-Q9d",
+   "want": "yes",
+   "at": "2026-12-24 04:59"
+  },
+  {
+   "rec_id": "CAP19-Q9e",
+   "want": "yes",
+   "at": "2026-12-24 04:59"
+  },
+  {
+   "rec_id": "CAP19-Q10",
+   "want": "yes",
+   "at": "2026-12-24 05:00"
+  },
+  {
+   "rec_id": "CAP19-Q11a",
+   "want": "yes",
+   "at": "2026-12-24 05:00"
+  },
+  {
+   "rec_id": "CAP19-Q11b",
+   "want": "yes",
+   "at": "2026-12-24 05:00"
+  },
+  {
+   "rec_id": "CAP19-Q12a",
+   "want": "yes",
+   "at": "2026-12-24 05:00"
+  },
+  {
+   "rec_id": "CAP19-Q13a",
+   "want": "yes",
+   "at": "2026-12-24 05:00"
+  },
+  {
+   "rec_id": "CAP19-Q14",
+   "want": "yes",
+   "at": "2026-12-24 05:00"
+  }
+ ]
+}
