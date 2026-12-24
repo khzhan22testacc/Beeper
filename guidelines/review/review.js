@@ -225,7 +225,7 @@ function strengthBadge(r) {
 
 // ---------- hold or hover 2 s to see the full statement ----------
 const PEEK_MS = 2000;
-let peekTimer = null, peekShown = false;
+let peekTimer = null, peekShown = false, peekTouch = false;
 function hidePeek() {
   clearTimeout(peekTimer); peekTimer = null;
   const p = document.getElementById('peek'); if (p) p.remove();
@@ -248,19 +248,22 @@ function showPeek(el) {
   peekShown = true;
 }
 function wirePeek(el) {
-  const start = () => { clearTimeout(peekTimer); peekShown = false; el.classList.add('pressing'); peekTimer = setTimeout(() => { el.classList.remove('pressing'); showPeek(el); }, PEEK_MS); };
+  const start = touch => { clearTimeout(peekTimer); peekShown = false; peekTouch = !!touch; el.classList.add('pressing'); peekTimer = setTimeout(() => { el.classList.remove('pressing'); showPeek(el); }, PEEK_MS); };
   const cancel = () => { clearTimeout(peekTimer); peekTimer = null; el.classList.remove('pressing'); };
   // mouse: hover 2 s shows it, leaving hides it
   el.addEventListener('mouseenter', e => { if (e.pointerType === 'touch' || el._touched) return; start(); });
   el.addEventListener('mouseleave', () => { if (el._touched) return; cancel(); hidePeek(); });
   // touch: press and hold 2 s; moving the finger (scrolling) cancels
-  el.addEventListener('touchstart', () => { el._touched = true; start(); }, { passive: true });
+  el.addEventListener('touchstart', () => { el._touched = true; start(true); }, { passive: true });
   el.addEventListener('touchmove', cancel, { passive: true });
   el.addEventListener('touchend', cancel);
   el.addEventListener('touchcancel', cancel);
   el.addEventListener('contextmenu', e => e.preventDefault());
   // a hold that opened the peek should not also open the recommendation
-  el.addEventListener('click', e => { if (peekShown) { e.stopImmediatePropagation(); e.preventDefault(); peekShown = false; } }, true);
+  el.addEventListener('click', e => {
+    if (peekShown && peekTouch) { e.stopImmediatePropagation(); e.preventDefault(); peekShown = false; return; }
+    hidePeek();
+  }, true);
 }
 document.addEventListener('touchstart', e => { if (document.getElementById('peek') && !e.target.closest('.row.peeking')) hidePeek(); }, { passive: true });
 window.addEventListener('scroll', () => { if (document.getElementById('peek')) hidePeek(); }, { passive: true });
