@@ -4,6 +4,8 @@ A running list of the guidelines worth knowing for IM, grouped by specialty. Can
 
 Last updated: December 2026
 
+Each recommendation from these guidelines is tracked in [`tracker/`](tracker/README.md): its exact wording, a link that lands on it, the Beeper question that tests it, and a review page for checking rows: https://khzhan22testacc.github.io/Beeper/guidelines/review/
+
 ---
 
 ## Respirology

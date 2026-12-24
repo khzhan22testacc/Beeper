@@ -1,0 +1,22 @@
+code,guideline,url,access,link_type,note
+GOLD27,GOLD 2027 Report,https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf,,pdf-page,"Strategy report without numbered recommendations: rows are its key recommendations, by chapter."
+CTSCOPD23,2023 CTS Guideline on Pharmacotherapy in Stable COPD,https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf,,pdf-page,
+GINA26,GINA 2026 Strategy Report,https://ginasthma.org/2026-gina-strategy-report,,pdf-page,"Strategy report without numbered recommendations: rows are its key recommendations, by section."
+ATSCAP25,2025 ATS CAP Guideline,https://academic.oup.com/ajrccm/article/212/1/24/8435770,,html-highlight,
+CAP19,2019 ATS/IDSA CAP Guideline,https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/,free (PMC),html-highlight,DOI: https://doi.org/10.1164/rccm.201908-1581ST. Q12 (severe CAP steroids) and Q15 (duration) superseded by ATS 2025.
+IPF22,2022 ATS/ERS/JRS/ALAT IPF (Update) and PPF Guideline,https://pmc.ncbi.nlm.nih.gov/articles/PMC9851481/,,html-highlight,
+BTSPL23,2023 BTS Guideline for Pleural Disease,https://www.brit-thoracic.org.uk/quality-improvement/guidelines/pleural-disease,,,Numbered in order of the summary of recommendations and good practice points (BTS doesn't number them).
+PH22,2022 ESC/ERS PH Guidelines,https://publications.ersnet.org/content/erj/61/1/2200879,,html-highlight,T-numbers follow the guideline's 'new and revised recommendations' tables; K-rows are core recommendations from the full tables.
+ERSPAH26,2026 ERS PAH Treatment Update,https://doi.org/10.1183/13993003.01178-2026,,,
+BTSBX19,2019 BTS Guideline for Bronchiectasis in Adults,https://brit-thoracic.org.uk/document-library/guidelines/bronchiectasis/bts-guideline-for-bronchiectasis-in-adults,,,Numbered in order of the summary of recommendations and good practice points (BTS doesn't number them).
+ERSBX25,2025 ERS Guideline for Adult Bronchiectasis,https://publications.ersnet.org/content/erj/66/6/2501126,,html-highlight,Recorded from the ERS clinical summary (Breathe 2026); strength given where stated.
+SARCDX20,2020 ATS Sarcoidosis Diagnosis and Detection Guideline,https://pmc.ncbi.nlm.nih.gov/articles/PMC7159433/,,html-highlight,
+SARCTX21,2021 ERS Sarcoidosis Treatment Guidelines,https://publications.ersnet.org/content/erj/58/6/2004079,,html-highlight,
+TOB20,2020 ATS Tobacco Treatment Guideline,https://pmc.ncbi.nlm.nih.gov/articles/PMC7365361/,free (PMC),html-highlight,
+COUGH20,2020 ERS Chronic Cough Guidelines,https://pmc.ncbi.nlm.nih.gov/articles/PMC6942543/,,html-highlight,
+FLEIS17,Fleischner Society 2017 Incidental Nodule Guidelines,https://pubmed.ncbi.nlm.nih.gov/28240562/,,,Rows are the cells of the recommendation table plus its notes.
+CTSSDB11,2011 CTS Sleep Disordered Breathing Guideline Update,https://pmc.ncbi.nlm.nih.gov/articles/PMC3070752/,,html-highlight,
+AASM19,2019 AASM Guideline: PAP for Adult OSA,https://pmc.ncbi.nlm.nih.gov/articles/PMC6374094/,,html-highlight,
+OSADRV14,2014 CTS/CSS Position Paper: OSA and Driving,https://pmc.ncbi.nlm.nih.gov/articles/PMC4128516/,,html-highlight,
+PFT22,2022 ERS/ATS PFT Interpretation Technical Standard,https://publications.ersnet.org/content/erj/60/1/2101499.abstract,,html-highlight,Technical standard without numbered recommendations: rows are its main interpretive rules.
+ACCP13,2013 ACCP Physiologic Evaluation Before Lung Cancer Resection,https://www.uthsc.edu/internal/residency/documents/consult-curriculum/lung-resectionaccp-20132013.pdf,,pdf-page,

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Beeper guideline review</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../icons/icon-192.png">
+  <style>
+    @font-face { font-family: "Atkinson"; src: url("../../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Atkinson"; src: url("../../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    :root { --bg:#EDF0EA; --surface:#F8FAF6; --ink:#1E2A27; --muted:#5B6964; --line:#CFD7CD; --good:#23704F; --good-bg:#DAEDE1;
+            --bad:#A93D2A; --bad-bg:#F5DFD8; --warn-bg:#FFF2CC; --btn:#2C3634; --btn-ink:#E9F1DD; --link:#2F6FA8; color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#141A19; --surface:#1C2422; --ink:#E3E9E4; --muted:#9AA7A1; --line:#2F3B38;
+            --good:#7FD0A6; --good-bg:#1D3A2D; --bad:#F09A86; --bad-bg:#43251E; --warn-bg:#3D3519; --btn:#B4C29A; --btn-ink:#1E2A27; --link:#8EC1F0; color-scheme: dark; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 "Atkinson", system-ui, sans-serif; }
+    header { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 14px; }
+    h1 { font-size: 18px; margin: 0 0 8px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    select, input[type=search], input[type=text], textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+    select { max-width: 100%; }
+    input[type=search] { flex: 1; min-width: 140px; }
+    button { font: inherit; border: 0; border-radius: 8px; padding: 8px 12px; background: var(--btn); color: var(--btn-ink); cursor: pointer; }
+    button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    button.ok { background: var(--good); color: #fff; }
+    button.flag { background: var(--bad); color: #fff; }
+    main { padding: 10px 14px 80px; max-width: 760px; margin: 0 auto; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 10px 0; }
+    .row { cursor: pointer; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .badge { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 8px; margin: 2px 4px 2px 0; border: 1px solid var(--line); }
+    .b-good { background: var(--good-bg); border-color: transparent; }
+    .b-bad { background: var(--bad-bg); border-color: transparent; }
+    .b-warn { background: var(--warn-bg); border-color: transparent; }
+    blockquote { margin: 8px 0; padding: 8px 10px; border-left: 4px solid var(--good); background: var(--bg); border-radius: 0 8px 8px 0; }
+    a { color: var(--link); }
+    .open { display: block; text-align: center; text-decoration: none; background: var(--btn); color: var(--btn-ink); border-radius: 8px; padding: 10px; margin: 8px 0; font-weight: 700; }
+    .q { border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 10px; }
+    .stem { white-space: pre-wrap; }
+    .opt { padding: 6px 8px; border-radius: 8px; margin: 4px 0; border: 1px solid var(--line); }
+    .opt.right { background: var(--good-bg); border-color: transparent; }
+    .opt small { display: block; color: var(--muted); }
+    .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    textarea { width: 100%; min-height: 60px; margin-top: 8px; }
+    footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--line); padding: 8px 14px; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+    .hidden { display: none; }
+    .empty { color: var(--muted); text-align: center; padding: 30px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Guideline review</h1>
+    <div class="bar">
+      <select id="guide" aria-label="Guideline"></select>
+      <select id="show" aria-label="Show">
+        <option value="todo">To review</option>
+        <option value="all">All rows</option>
+        <option value="flagged">Flagged</option>
+        <option value="verified">Verified</option>
+        <option value="gap">Gaps (no question)</option>
+      </select>
+      <input type="search" id="q" placeholder="Search">
+    </div>
+  </header>
+  <main id="list"><p class="empty">Loading…</p></main>
+  <main id="detail" class="hidden"></main>
+  <footer>
+    <span id="pending" class="meta"></span>
+    <span class="bar">
+      <button class="ghost" id="copy">Copy marks</button>
+      <button id="export">Download marks</button>
+    </span>
+  </footer>
+  <script src="review.js"></script>
+</body>
+</html>
