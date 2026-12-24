@@ -521,6 +521,12 @@ def build():
     with open(JSON_PATH, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     build_xlsx(rows, guides, live, draft)
+    # The recommendations Kevin selected for a question (want_question = yes): the brief for a new bank.
+    sel_cols = ['rec_id', 'topic', 'guideline', 'section', 'guideline_no', 'summary', 'quote', 'strength', 'link', 'question_ids']
+    with open(os.path.join(T, 'selected.csv'), 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=sel_cols, lineterminator='\n', extrasaction='ignore')
+        w.writeheader()
+        w.writerows([r for r in rows if r.get('want_question') == 'yes'])
     print(f'built tracker.json ({len(rows)} rows, {len(questions)} questions) and {os.path.basename(XLSX_PATH)}')
 
 

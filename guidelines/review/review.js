@@ -77,7 +77,7 @@ function seg(name, value, opts) {
 const SHOW = {
   q: [['todo', 'To check'], ['flagged', 'Flagged'], ['done', 'Checked'], ['all', 'All']],
   r: [['todo', 'To check'], ['flagged', 'Flagged'], ['done', 'Checked'], ['gap', 'Gaps (no question)'], ['all', 'All']],
-  w: [['todo', 'To decide'], ['yes', 'Want a question'], ['no', 'Skipped'], ['wantgap', 'Wanted, no question yet'], ['all', 'All']],
+  w: [['all', 'All'], ['yes', 'Selected'], ['todo', 'Not decided'], ['no', 'Skipped'], ['wantgap', 'Selected, no question yet']],
 };
 function fillShow() {
   const sel = $('#show'), prev = sel.value, opts = SHOW[mode()];
@@ -158,12 +158,28 @@ function renderList() {
         <div>${checkBadges(qState(q), refLinks(q).length)}${q._recs.length ? '' : badge('not matched to a recommendation', 'b-warn')}</div>
       </div>`).join('');
   } else if (mode() === 'w') {
-    $('#list').innerHTML = head + items.map(r => `
-      <div class="card row" data-id="${esc(r.rec_id)}">
-        <div class="meta">${esc(r.rec_id)} · ${esc(r.guideline)} · ${esc(r.section)}</div>
-        <div>${esc(r.summary)}</div>
-        <div>${wantBadges(r)}</div>
+    const sel = data.rows.filter(r => wState(r) === 'yes').length;
+    $('#list').innerHTML = head.replace('</p>', ` · <b id="selcount">${sel} selected</b></p>`) +
+      '<p class="meta">Tick the recommendations you want a question on. Tap the text to open one.</p>' + items.map(r => `
+      <div class="card pickrow" data-id="${esc(r.rec_id)}">
+        <button type="button" class="pick ${wState(r) === 'yes' ? 'on' : ''}" aria-label="Want a question" aria-pressed="${wState(r) === 'yes'}">✓</button>
+        <div class="row" data-id="${esc(r.rec_id)}">
+          <div class="meta">${esc(r.rec_id)} · ${esc(r.guideline)} · ${esc(r.section)}</div>
+          <div>${esc(r.summary)}</div>
+          <div class="wb">${wantBadges(r)}</div>
+        </div>
       </div>`).join('');
+    document.querySelectorAll('.pickrow .pick').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      const card = b.closest('.pickrow'), id = card.dataset.id, r = rowsById()[id];
+      const now = wState(r) === 'yes' ? '' : 'yes';
+      marks.w[id] = { want: now, at: stamp() };
+      saveMarks();
+      b.classList.toggle('on', now === 'yes'); b.setAttribute('aria-pressed', now === 'yes');
+      card.querySelector('.wb').innerHTML = wantBadges(r);
+      const n = data.rows.filter(x => wState(x) === 'yes').length;
+      const sc = document.getElementById('selcount'); if (sc) sc.textContent = `${n} selected`;
+    });
   } else {
     $('#list').innerHTML = head + items.map(r => `
       <div class="card row" data-id="${esc(r.rec_id)}">

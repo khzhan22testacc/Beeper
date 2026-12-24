@@ -56,6 +56,10 @@
     .seg button.on.bad { background: var(--bad); color: #fff; border-color: transparent; }
     .seg button.on.warn { background: var(--warn-bg); border-color: transparent; }
     .actions { justify-content: space-between; }
+    .pickrow { display: flex; gap: 10px; align-items: flex-start; }
+    .pickrow .row { flex: 1; cursor: pointer; }
+    .pick { flex: none; width: 44px; height: 44px; border-radius: 10px; background: transparent; color: transparent; border: 2px solid var(--line); font-size: 22px; font-weight: 700; padding: 0; }
+    .pick.on { background: var(--good); border-color: var(--good); color: #fff; }
     details.mini { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; margin: 6px 0; }
     details.mini summary { cursor: pointer; }
     .empty { color: var(--muted); text-align: center; padding: 30px 0; }
@@ -84,6 +88,6 @@
       <button id="export">Download marks</button>
     </span>
   </footer>
-  <script src="review.js?v=5"></script>
+  <script src="review.js?v=6"></script>
 </body>
 </html>

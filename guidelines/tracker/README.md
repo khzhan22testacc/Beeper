@@ -12,6 +12,7 @@ One row per guideline recommendation, with the guideline's own wording, a link t
 | `../resp-guideline-recommendations.xlsx` | Readable spreadsheet view, rebuilt from the CSV. Don't edit; changes are overwritten. |
 | `batches/` | One file per pipeline batch: what the agent filled in, the questions it wrote, and its checks. Audit trail. |
 | `reviews/` | Your review marks, exported from the review page. |
+| `selected.csv` | The recommendations you ticked (want_question = yes), rebuilt by `build`: the starting list for a new bank. |
 | `question_reviews.csv` | Your marks per question (link lands right, question correct), tied to the question's current text. |
 | `extracts/` | What `tools/guideline_fetch.py` found in each guideline: its recommendation statements and the link checks. |
 | `extract_ignore.csv` | Statements in a guideline that aren't recommendations, so the completeness check skips them. |
@@ -46,7 +47,7 @@ If a later batch changes a row's quote or link, your link mark resets; if it cha
 Open https://khzhan22testacc.github.io/Beeper/guidelines/review/ (works on your phone). Two ways in:
 
 - **By question** (start here): each live question in the bank, with its link(s) and the recommendation(s) it tests. Two taps: *Link lands on the supporting text?* ✓/✗, and *Question correct and current?* ✓/✗. When both are ✓ it moves to the next one by itself; a ✗ stays put so you can add a note.
-- **Want a question?**: every recommendation (all 732, with or without a question), one at a time. It shows the recommendation, whether Beeper already has a question on it (tap to see it), and its link if filled. Tap **✓ Want one** or **✗ Skip** and it moves on. "Wanted, no question yet" then lists exactly what to write next. Saved to the `want_question` column.
+- **Want a question?**: every recommendation (all 732, with or without a question). In the list, tick the box beside each one you want; tap a row's text to open it in full. It shows the recommendation, whether Beeper already has a question on it (tap to see it), and its link if filled. Tap **✓ Want one** or **✗ Skip** and it moves on. "Wanted, no question yet" then lists exactly what to write next. Saved to the `want_question` column.
 - **By recommendation**: each tracker row. *Link lands on this recommendation?* ✓/✗, and *Question for it?* Right / Wrong / None yet. Use it to find recommendations with no question, and to check the row links once a batch has filled them.
 
 Marks save on that device as you go. When you're done, tap **Download marks** (or **Copy marks** and paste it to Claude). Upload the file to `guidelines/tracker/reviews/` on GitHub (Add file → Upload files); the next run merges it with `python3 tools/tracker.py apply-reviews <file>`. Question marks go to `question_reviews.csv`, row marks to the review columns of `recommendations.csv`.
