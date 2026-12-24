@@ -1,0 +1,19 @@
+{
+ "batch": "010-ctscopd23-s1",
+ "guidelines": [
+  "CTSCOPD23"
+ ],
+ "at": "2026-12-24",
+ "note": "Statement S-1 copied from the abstract on PDF page 1. S-2 still needs its source sentence found. No new questions.",
+ "rows": [
+  {
+   "rec_id": "CTSCOPD23-S-1",
+   "quote": "Abstract: ... a recommendation against the use of theophylline, maintenance systemic oral corticosteroids such as prednisone and mono-ICS is made for all COPD patients.",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=1",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: on PDF page 1; PDFs open at the page, no highlight"
+  }
+ ],
+ "new_rows": [],
+ "draft_questions": []
+}
