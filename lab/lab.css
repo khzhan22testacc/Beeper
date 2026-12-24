@@ -55,3 +55,31 @@
 @media (prefers-reduced-motion: reduce) { .pop-in, .wiggle, .bob .mic, .lab-modal { animation: none !important; } }
 
 /* ---- Prototype styles below ---- */
+/* Prototype 3: daily rounds */
+.dr-ring { flex: none; color: var(--ink); }
+.dr-title { display: inline-block; font-size: .75rem; font-weight: 700; background: #FBEBC0; color: #85601A; padding: 0 8px; border-radius: 999px; margin-left: 4px; }
+.dr-today { display: flex; align-items: center; gap: 16px; }
+.dr-dots { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.dr-dots span:not(.small) { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--good); }
+.dr-dots span.on { background: var(--good); }
+.dr-plates { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+.dr-plate { display: flex; align-items: center; gap: 8px; }
+.dr-plate .plate { width: 44px; }
+.dr-set { display: block; width: 100%; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); padding: 10px 12px; margin-top: 10px; }
+.dr-set.done { border-color: #E6C36A; background: rgba(242,193,78,.12); }
+.dr-set-head { display: flex; justify-content: space-between; gap: 8px; }
+.dr-set-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.dr-mini { width: 34px; height: 34px; }
+.dr-mini.locked .mic { filter: brightness(0) opacity(.18); }
+.dr-streak { position: relative; width: 280px; height: 280px; max-width: 80vw; max-height: 80vw; margin: 12px auto 0; border-radius: 50%; transition: box-shadow .4s; touch-action: none; }
+.dr-streak.glow { box-shadow: 0 0 0 4px var(--glow), 0 0 50px var(--glow); }
+.dr-under, .dr-streak canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
+.dr-under .plate { width: 100%; height: 100%; }
+.dr-mic { position: absolute; inset: 22%; }
+.dr-streak canvas { cursor: crosshair; }
+.dr-tag { font-weight: 700; color: var(--good); margin: 8px 0 0; }
+.dr-tag.dup { color: var(--muted); }
+.dr-set-done { font-weight: 700; color: #85601A; background: #FBEBC0; border-radius: 10px; padding: 6px 10px; margin: 10px 0 0; }
+.dr-setview .dex { margin-top: 10px; text-align: left; }
+.dr-trade { margin-top: 4px; font-size: .72rem; font-weight: 700; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); padding: 2px 8px; }
+.dr-trade:disabled { opacity: .45; }
