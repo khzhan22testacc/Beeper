@@ -1,0 +1,116 @@
+{
+ "batch": "002-ctscopd23",
+ "guidelines": [
+  "CTSCOPD23"
+ ],
+ "at": "2026-12-24 05:25",
+ "note": "Wording transcribed from the CTS PDF tables (pages 7-10) by reading page images; Kevin to spot-check. Footnote markers (§, *) dropped. No new questions (Kevin, Dec 24).",
+ "rows": [
+  {
+   "rec_id": "CTSCOPD23-P.1.A",
+   "quote": "In individuals with stable COPD, at low risk of exacerbations, with low symptom burden and health status impairment (CAT <10, mMRC 1), and only mildly impaired lung function (FEV1 ≥ 80% predicted), we recommend starting initial monotherapy with either LAMA or LABA.",
+   "strength": "Strong; moderate to high certainty",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=7",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 1 on PDF page 7; PDFs open at the page, no highlight"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.1.B",
+   "quote": "In individuals with stable COPD, at low risk of exacerbations, with a moderate to high symptom burden/health status impairment (CAT ≥10, mMRC ≥2) and impaired lung function (FEV1 < 80% predicted), we recommend starting LAMA/LABA dual therapy as initial maintenance therapy.",
+   "strength": "Strong; moderate to high certainty",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=7",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 1 on PDF page 7; PDFs open at the page, no highlight"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.1.C",
+   "quote": "In individuals with stable COPD, at low risk of exacerbations, with a moderate to high symptom burden and/or health status impairment (CAT ≥10, mMRC ≥2) and impaired lung function (FEV1 < 80% predicted) despite LAMA/LABA dual therapy or ICS/LABA combination therapy, we recommend step-up to a LAMA/LABA/ICS triple combination therapy.",
+   "strength": "Strong; moderate certainty",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=7",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 1 on PDF page 7; PDFs open at the page, no highlight"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.1.D",
+   "quote": "In individuals with stable COPD, at low risk of exacerbations, with a moderate to high symptom burden and/or health status impairment (CAT ≥10, mMRC ≥2) and impaired lung function (FEV1 < 80% predicted) despite LAMA/LABA/ICS triple combination therapy, we suggest not stepping down to LAMA/LABA dual therapy. For patients taking LAMA/LABA dual therapy, we suggest not stepping down to LAMA or LABA monotherapy.",
+   "strength": "Weak; low to moderate certainty",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=8",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 1 on PDF page 8; PDFs open at the page, no highlight"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.1.E",
+   "quote": "In individuals with stable COPD, at low risk of exacerbations, currently on LAMA monotherapy, LABA monotherapy or LAMA/LABA dual therapy, we do not suggest adding any of the following oral medications: Phosphodiesterase-4-inhibitors, Mucolytics, Statins, Anabolic steroids, Oral Chinese herbal medicines, Theophylline",
+   "strength": "Weak; low certainty",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=8",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 1 on PDF page 8; PDFs open at the page, no highlight"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.1.F",
+   "quote": "In all individuals with stable COPD and at a low risk of exacerbations, we recommend against treatment with ICS monotherapy.",
+   "strength": "Strong; low certainty",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=8",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 1 on PDF page 8; PDFs open at the page, no highlight"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.2.A",
+   "quote": "In individuals with stable COPD, at low risk of exacerbations, a moderate to high symptom burden and/or health status impairment (CAT ≥10, mMRC ≥2) and impaired lung function (FEV1 < 80% predicted), we recommend starting LAMA/LABA dual therapy as initial maintenance therapy.",
+   "strength": "Strong; low to moderate certainty",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=9",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 2 on PDF page 9; PDFs open at the page, no highlight"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.2.B",
+   "quote": "In individuals with stable COPD, at high risk of exacerbations, with a moderate to high symptom burden and/or health status impairment (CAT ≥10, mMRC ≥2) and impaired lung function (FEV1 < 80% predicted), we recommend the use of LAMA/LABA/ICS triple combination therapy.",
+   "strength": "Strong; low to moderate certainty",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=9",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 2 on PDF page 9; PDFs open at the page, no highlight"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.2.C",
+   "quote": "In individuals with stable COPD, at a high risk of exacerbations, with a moderate to high symptom burden and/or health status impairment (CAT ≥10, mMRC ≥2) and impaired lung function (FEV1 < 80% predicted), we do not suggest step down from LAMA/LABA/ICS triple combination therapy to LAMA/LABA dual therapy.",
+   "strength": "Weak; low certainty",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=9",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 2 on PDF page 9; PDFs open at the page, no highlight"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.2.D",
+   "quote": "In individuals with stable COPD, at a high risk of exacerbations, with a moderate to high symptom burden and/or health status impairment (CAT ≥10, mMRC ≥2) and impaired lung function (FEV1 < 80% predicted) who continue to exacerbate (either moderate or severe) despite being on LAMA/LABA/ICS triple combination therapy, we recommend the addition of macrolide maintenance therapy.",
+   "strength": "Strong; moderate certainty",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=9",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 2 on PDF page 9; PDFs open at the page, no highlight"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.2.E",
+   "quote": "In individuals with stable COPD, with a Chronic Bronchitic Phenotype at a high risk of exacerbations, with a moderate to high symptom burden and/or health status impairment (CAT ≥10, mMRC ≥2) and impaired lung function (FEV1 < 80% predicted) who continue to exacerbate despite being on LAMA/LABA/ICS triple combination therapy, we suggest the addition of either Roflumilast or N-Acetylcysteine.",
+   "strength": "Weak; low certainty (roflumilast), moderate certainty (N-acetylcysteine)",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=9",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 2 on PDF page 9; PDFs open at the page, no highlight"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.3.A",
+   "quote": "In individuals with stable COPD, at a high risk of exacerbations, with a moderate to high symptom burden and/or health status impairment (CAT ≥10, mMRC ≥2) and impaired lung function (FEV1 <80% predicted), we recommend the use of LAMA/LABA/ICS triple combination therapy over LABA/LAMA dual therapy.",
+   "strength": "Strong; moderate certainty",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=10",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 3 on PDF page 10; PDFs open at the page, no highlight"
+  },
+  {
+   "rec_id": "CTSCOPD23-P.3.B",
+   "quote": "In individuals with stable COPD, at a high risk of exacerbations, with a moderate to high symptom burden/health status impairment (CAT ≥10, mMRC ≥2) and impaired lung function (FEV1 <80% predicted) we recommend the use of LAMA/LABA/ICS triple combination therapy over ICS/LABA combination therapy.",
+   "strength": "Weak; moderate certainty",
+   "link": "https://cts-sct.ca/wp-content/uploads/2023/09/2023-CTS-COPD-Pharmacotherapy-Guideline-1.pdf#page=10",
+   "link_status": "page-only",
+   "link_note": "2026-12-24 agent: recommendation is in Table 3 on PDF page 10; PDFs open at the page, no highlight"
+  }
+ ],
+ "new_rows": [],
+ "draft_questions": []
+}
