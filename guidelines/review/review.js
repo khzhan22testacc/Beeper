@@ -148,7 +148,7 @@ function renderList() {
   const total = mode() === 'q' ? Object.values(data.questions).filter(q => q._bank === 'live').length : data.rows.length;
   const done = mode() === 'q' ? Object.values(data.questions).filter(q => q._bank === 'live' && doneQ(q)).length
     : mode() === 'w' ? data.rows.filter(r => wState(r)).length : data.rows.filter(doneR).length;
-  const head = `<div class="progress"><div style="width:${(100 * done / total).toFixed(1)}%"></div></div><p class="meta">${done} of ${total} ${mode() === 'w' ? 'decided' : 'checked'} · ${items.length} shown</p>`;
+  const head = `<div class="progress"><div style="width:${(100 * done / total).toFixed(1)}%"></div></div><p class="meta"><span id="donecount">${done}</span> of ${total} ${mode() === 'w' ? 'decided' : 'checked'} · ${items.length} shown</p>`;
   if (!items.length) { $('#list').innerHTML = head + '<p class="empty">Nothing here.</p>'; return; }
   if (mode() === 'q') {
     $('#list').innerHTML = head + items.map(q => `
@@ -179,6 +179,9 @@ function renderList() {
       card.querySelector('.wb').innerHTML = wantBadges(r);
       const n = data.rows.filter(x => wState(x) === 'yes').length;
       const sc = document.getElementById('selcount'); if (sc) sc.textContent = `${n} selected`;
+      const d = data.rows.filter(x => wState(x)).length;
+      const dc = document.getElementById('donecount'); if (dc) dc.textContent = d;
+      const bar = document.querySelector('#list .progress div'); if (bar) bar.style.width = (100 * d / data.rows.length).toFixed(1) + '%';
     });
   } else {
     $('#list').innerHTML = head + items.map(r => `
