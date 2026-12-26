@@ -90,3 +90,29 @@
 .v2-fact.locked b::before { content: "\1F512  "; }
 .dex-new.up { background: #C792EA; }
 .mic.sil { filter: brightness(0) opacity(.18); }
+/* Direction A: playground, Who am I?, quiz buddy */
+.pg-dish { position: relative; width: 100%; max-width: 360px; aspect-ratio: 1; margin: 0 auto; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #F7E7A8, #EBCF7A 70%, #D9B85E); border: 6px solid #DCE6E3; box-shadow: inset 0 0 0 3px rgba(255,255,255,.6), 0 4px 14px rgba(0,0,0,.12); overflow: hidden; }
+.pg-mic { position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; padding: 0; border: 0; background: none; transform: translate(-50%, -50%);
+  transition: left var(--d) ease-in-out, top var(--d) ease-in-out; }
+.pg-mic .mic { animation: lab-bob 2.2s ease-in-out infinite; }
+.pg-mic.talking { z-index: 2; }
+.pg-mic.talking .mic { animation: lab-pop .45s cubic-bezier(.2,1.6,.4,1); transform: scale(1.25); }
+.pg-bubble { margin: 12px auto 0; max-width: 360px; background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: .95rem; animation: lab-fade .2s; }
+.wq-fact { margin: 0; padding: 12px 14px; border-left: 4px solid #C792EA; background: var(--bg); border-radius: 0 12px 12px 0; font-size: 1rem; }
+.wq-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+.wq-choice { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); font-weight: 700; text-align: left; }
+.wq-choice .mic { width: 48px; flex: none; }
+.wq-choice.right { border-color: var(--good); background: var(--good-bg); }
+.wq-choice.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.wq-choice.dim { opacity: .5; }
+.wq-choice:disabled { cursor: default; color: inherit; }
+.wq-verdict { font-weight: 700; margin: 12px 0 0; }
+.wq-verdict.ok { color: var(--good); } .wq-verdict.bad { color: var(--bad); }
+.qb { width: 64px; display: flex; justify-content: flex-end; }
+.qb .mic { width: 46px; height: 46px; }
+.qb.hop .mic { animation: qb-hop .6s cubic-bezier(.2,1.6,.4,1); }
+.qb.droop .mic { animation: qb-droop .7s ease-in-out; }
+@keyframes qb-hop { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-12px) scale(1.15); } 100% { transform: translateY(0) scale(1); } }
+@keyframes qb-droop { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-10deg) translateY(3px); } 60% { transform: rotate(8deg) translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .pg-mic { transition: none; } .pg-mic .mic, .qb .mic { animation: none !important; } }
