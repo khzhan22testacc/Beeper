@@ -293,7 +293,7 @@ const DEX = [
     acc: () => '',
   },
   {
-    id: 'bubo', nick: 'Bubo', name: 'Yersinia pestis', r: 4, pal: '#B9A0E0', shiny: '#F2D27A', habitats: ['blood', 'lungs', 'skin'],
+    id: 'bubo', nick: 'Bubo', name: 'Yersinia pestis', r: 4, pal: '#B9A0E0', shiny: '#F2D27A', habitats: ['blood', 'lungs'],
     lines: ['Safety pin chic.', 'My flea and me.', 'History buff.'],
     facts: [
       'Fleas carry me from rodents to people.',
