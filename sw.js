@@ -1,12 +1,12 @@
 // Bump CACHE when you upload a new version so phones pick up the update.
-const CACHE = 'beeper-v13-lab-pulls';
+const CACHE = 'beeper-v13-lab-v2';
 const ASSETS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'fonts/atkinson-hyperlegible-latin-400-normal.woff2',
   'fonts/atkinson-hyperlegible-latin-700-normal.woff2',
   'fonts/vt323-latin-400-normal.woff2',
-  'lab/core.js', 'lab/game.js', 'lab/lab.css',
+  'lab/core.js', 'lab/dex.js', 'lab/extra.js', 'lab/game.js', 'lab/lab.css',
 ];
 
 self.addEventListener('install', e => {
