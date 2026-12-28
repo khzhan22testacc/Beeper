@@ -63,8 +63,24 @@ window.LabExtras = (() => {
   };
   if (typeof BIG_T !== 'undefined') Object.assign(T, BIG_T);
   if (T.capno) T.capno[5] = 'animal bite'; // a dog's mouth, not ours
-  const DRUGS = ['amoxicillin', 'ceftriaxone', 'vancomycin', 'metronidazole', 'fluconazole', 'voriconazole'];
-  const VORI = { bud: '?', fuzz: 'S', halo: 'S', histo: '?' }; // every other microbe survives voriconazole
+  // Antibiotic panel (Kevin, Dec 28: more than metronidazole should show up). First 14 for bacteria, last 4 for fungi.
+  // R = expected resistant, S = usually treated, ? = depends on the strain. Built from the EUCAST Expected Resistant
+  // Phenotypes tables (v1.2, 2023) for intrinsic resistance, plus usual treatment for organisms EUCAST doesn't cover.
+  const DRUGS = ['amoxicillin', 'cefazolin', 'ceftriaxone', 'piperacillin-tazobactam', 'meropenem', 'vancomycin', 'daptomycin', 'metronidazole',
+    'ciprofloxacin', 'TMP-SMX', 'doxycycline', 'azithromycin', 'clindamycin', 'gentamicin', 'fluconazole', 'voriconazole', 'micafungin', 'amphotericin B'];
+  const NB = 14;
+  // Broadest spectrum first: meropenem, pip-tazo, ceftriaxone, cipro, TMP-SMX, doxy, amoxicillin, azithro, gentamicin,
+  // cefazolin, clindamycin, vancomycin, daptomycin, metronidazole; for fungi amphotericin B, voriconazole, micafungin, fluconazole.
+  const BROAD_B = [4, 3, 2, 8, 9, 10, 0, 11, 13, 1, 12, 5, 6, 7], BROAD_F = [17, 15, 16, 14];
+  const RXD = {'goldie':'RS?SSSSR?SS???','mrsa':'RRRRRSSRRSSR??','epi':'RRRRRSSR??????','slug':'?S?SSSSR?SS???','ssap':'?S?SSSSRSSS???','lancey':'SSSSSSSR?????R','chainy':'SSSSSSSR?????R','gbs':'SSSSSSSR??R??R','sdys':'SSSSSSSR?????R','sang':'SSSSSSSR?????R','scon':'SSSSSSSR?????R','sint':'SSSSSSSR?????R','sgall':'SSSSSSSR?????R','sgor':'?SSSSSSR?????R','smit':'?S?SSSSR?????R','smut':'SSSSSSSR?????R','ssal':'SSSSSSSR?????R','ssan':'SSSSSSSR?????R','ssuis':'SSSSSSSR??RR?R','abio':'?S?SSSSR?????R','granuli':'?S?SSSSR?????R','gemella':'SSSSSSSR?????R','aero':'SSSSSSSR?R???R','fae':'SRRS?S?R?R?RR?','vre':'RRRRRR?RRR?RR?','egall':'SRRS???R?R?RR?','chilly':'SRR?S?RR?S??RS','boxcar':'?RR?SSSRSRS?S?','bcer':'RRRR?SSRS???SS','cdip':'S??SSSSR???S??','cjei':'RRRRRSSRRR?RRR','erysi':'S?SSSR?RSR??SR','lacto':'S??SSRSR?R??S?','noca':'???S?RRR?S?RR?','rhodo':'RR??SSSR???SR?','acne':'S?SSSSSR??S??R','actino':'S?SSSSSRR?S?SR','arcano':'???SSSSR?R?SS?','trophery':'??SSS??RRSS???','spore':'RRR??S??RR??RR','perf':'S??SSS?S????SR','csept':'S??SSS?S?????R','ctet':'S??SSS?S??S??R','cbot':'S??SSS?S?????R','pepto':'S??SSS?S?????R','fine':'S??SSS?S?????R','eggerth':'??R?SS?S?????R','cole':'??SSSRRR???RRS','mucy':'R?SSSRRR???RRS','salm':'?RSSSRRR????RR','salty':'RR?SSRRR????RR','citro':'RR?SSRRR???RRS','enterob':'RR?SSRRR???RRS','kaero':'RR?SSRRR???RRS','hafnia':'R??SSRRR???RRS','morga':'RR?SSRRR??RRRS','prot':'??SSSRRR??RRRS','pvulg':'RR?SSRRR??RRRS','provid':'RR?SSRRR??RRRR','serratia':'RR?SSRRR??RRRS','yent':'RRSSSRRR???RRS','bubo':'RR?SSRRRS?SRRS','kgran':'???SSRRR?SSSRS','pyo':'RRRSSRRR?RRRRS','acin':'RRRR?RRR??RRR?','steno':'RRRRRRRR?S?RRR','bcep':'RRR??RRR?S?RRR','bpseudo':'?R??SRRR?S?RRR','hemi':'??SSSRRR????RS','hpara':'??SSSRRR????RS','hduc':'R?SSSRRRS??SRS','morax':'R?SSSRRR???SRS','bean':'??SSSRRRS???R?','gono':'R?SSSRRRR???RS','comma':'??SSSRRRS?SSRS','vulni':'??SSSRRRS?S?RS','campy':'?RRSSRRR?R?SRS','corky':'S??SSRR???S?R?','pasty':'S?SSSRRRSSS?RS','capno':'??SSS?RR????SR','aggregat':'??SSSRRRS???RS','cardio':'??SSSRRRS???RS','eiken':'S?SSSRRR??S?RS','kking':'S?SSSRRR????RS','bpert':'RR?SSRRR?S?SR?','bbron':'RR?SSRRR??S?RS','brucella':'RR?R?RRR?SSRRS','francis':'RRRRRRRRSRS?RS','tower':'RRRRRRRRS?SSRR','bbacil':'?R?SSRRR??SSR?','bhens':'?R?SSRRR??SSRS','bquin':'?R?SSRRR??SSRS','bfrag':'RRRSSRRSRR???R','prevo':'?R?SSRRSRR???R','porphy':'SR?SSRRSRR???R','fnec':'?R?SSRRSRR?R?R','fnuc':'?R?SSRRSRR?R?R','anapla':'RRRRRRRR?RSRRR','ehrli':'RRRRRRRR?RSRRR','rick':'RRRRRRRR?RS?RR','rtyph':'RRRRRRRR?RS?RR','coxiel':'RRRRRRRR??S?RR','cpneu':'RRRRRRRR?RSSRR','cpsit':'RRRRRRRR?RS?RR','ctrach':'?RRRRRRR??SSRR','wobbly':'RRRRRRRRSRS?RR','mgen':'RRRRRRRR?R??RR','mhom':'RRRRRRRRSRSRSR','urea':'RRRRRRRR?RSSRR','twirl':'SRS??RRRRRS??R','ticky':'SRS??RRRRRS??R','bmiya':'SRS??RRRRRS??R','lepto':'SRS??RRR?RSS??','cordy':'RRRRRRRR?RRRRR','mavium':'RRRRRRRR?RRSR?','mabsc':'RRRR?RRR?RR?R?','mkans':'RRRRRRRRS?RSRR','mmar':'RRRRRRRR?SSS?R','mlep':'RRRRRRRRSRS?RR','bud':'S?SS','cauris':'R?S?','cdub':'SSSS','cglab':'??SS','ckru':'RSS?','clus':'SSSR','cpara':'SS?S','ctrop':'SSSS','halo':'?SRS','gattii':'?SRS','fuzz':'RS?S','mucor':'RRRS','histo':'??RS','blasto':'?SRS','cocci':'SSRS','paracocci':'?SRS','sporo':'RRRS','talaro':'?SRS','pcp':'RR?R','malass':'?SR?','sacch':'??SS','tinea':'??R?'};
+  // Antibacterials that do work on some fungi and parasites (index into DRUGS).
+  const RX_OTHER = { pcp: { 9: 'S', 12: '?' }, leafy: { 7: 'S' }, enta: { 7: 'S' }, trich: { 7: 'S' }, cyclo: { 9: 'S' }, kitty: { 9: 'S', 12: 'S', 11: '?' },
+    babesia: { 11: 'S', 12: 'S' }, ringo: { 10: '?', 12: '?' }, pvivax: { 10: '?' }, povale: { 10: '?' } };
+  const rxOf = (id, k) => {
+    const a = (k === 'bac' ? RXD[id] + 'RRRR' : k === 'fun' ? 'R'.repeat(NB) + RXD[id] : 'R'.repeat(DRUGS.length)).split('');
+    Object.entries(RX_OTHER[id] || {}).forEach(([i, v]) => { a[i] = v; });
+    return a.join('');
+  };
   // Where each microbe normally lives (Kevin, Dec 28: keep "lives in" apart from "likes to infect"). Body sites here;
   // soil, water and animals come from the source column, and "mouth flora" becomes lives in the mouth.
   const LIVES = {
@@ -81,7 +97,7 @@ window.LabExtras = (() => {
     const [g, k, sh, site, host, src, rx] = T[id], from = src ? src.split(' ') : [];
     const lives = (LIVES[id] || '').split(' ').filter(Boolean);
     from.forEach(v => { if (ENV.includes(v) && !lives.includes(v)) lives.push(v); if (v === 'oral' && !lives.includes('mouth')) lives.push('mouth'); });
-    return { g, k, sh, site: site.split(' '), host: host ? host.split(' ') : [], lives, src: from.filter(v => !ENV.includes(v) && v !== 'oral'), rx: rx + (VORI[id] || 'R') };
+    return { g, k, sh, site: site.split(' '), host: host ? host.split(' ') : [], lives, src: from.filter(v => !ENV.includes(v) && v !== 'oral'), rx: rxOf(id, k) };
   };
   const LABEL = {
     g: { pos: 'Gram-positive', neg: 'Gram-negative' },
@@ -113,8 +129,9 @@ window.LabExtras = (() => {
     x.host.forEach(s => o.push(['host', s]));
     x.lives.forEach(s => o.push(['lives', s]));
     x.src.forEach(s => o.push(['src', s]));
-    if (x.k === 'bac') [0, 1, 2, 3].forEach(i => { if (x.rx[i] === 'R') o.push(['rx', i]); });
-    if (x.k === 'fun') [4, 5].forEach(i => { if (x.rx[i] === 'R') o.push(['rx', i]); });
+    // Only the broadest-spectrum drug it resists (Kevin, Dec 28).
+    const broad = (x.k === 'bac' ? BROAD_B : x.k === 'fun' ? BROAD_F : []).find(i => x.rx[i] === 'R');
+    if (broad !== undefined) o.push(['rx', broad]);
     return o;
   }
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -129,7 +146,7 @@ window.LabExtras = (() => {
       while (keys.some(k => groups[k].length)) keys.forEach(k => { if (groups[k].length) order.push(groups[k].shift()); });
       const want = 4 + (Math.random() < 0.5 ? 1 : 0), crit = [];
       for (const c of order) {
-        if (c[0] === 'site' && crit.filter(k => k[0] === 'site').length >= 2) continue;
+        if ((c[0] === 'site' || c[0] === 'rx') && crit.filter(k => k[0] === c[0]).length >= 2) continue;
         crit.push(c);
         if (crit.length >= want) break;
       }
@@ -144,7 +161,7 @@ window.LabExtras = (() => {
       const crit = [];
       for (const c of shuffle(options(id))) {
         if (crit.length >= 5) break;
-        if (c[0] === 'site' && crit.filter(k => k[0] === 'site').length >= 2) continue;
+        if ((c[0] === 'site' || c[0] === 'rx') && crit.filter(k => k[0] === c[0]).length >= 2) continue;
         crit.push(c);
         if (crit.length >= 4 && perfectFor(crit).length <= 3) return crit;
       }
@@ -161,6 +178,11 @@ window.LabExtras = (() => {
     if (!s.x.ms.v2) { // missions saved before "lives in" was its own trait
       s.x.ms.list.forEach(m => { m.crit = m.crit.map(([t, v]) => t === 'src' && ENV.includes(v) ? ['lives', v] : t === 'src' && v === 'oral' ? ['lives', 'mouth'] : [t, v]); });
       s.x.ms.v2 = true;
+    }
+    if (!s.x.ms.v3) { // old six-drug panel to the new one
+      const MAP = [0, 2, 5, 7, 14, 15];
+      s.x.ms.list.forEach(m => { m.crit = m.crit.map(([t, v]) => t === 'rx' ? ['rx', MAP[v] ?? v] : [t, v]); });
+      s.x.ms.v3 = true;
     }
     return s.x.ms;
   };
@@ -265,7 +287,8 @@ window.LabExtras = (() => {
       rows.push(`Likes to infect: ${t.site.map(sh).join(', ')}`);
       if (t.host.length) rows.push(t.host.map(v => LABEL.host[v]).join(', '));
       if (t.src.length) rows.push(t.src.map(v => LABEL.src[v]).join(', '));
-      const surv = (t.k === 'bac' ? [0, 1, 2, 3] : t.k === 'fun' ? [4, 5] : []).filter(i => t.rx[i] === 'R').map(i => DRUGS[i]);
+      const own = t.k === 'bac' ? [...Array(NB).keys()] : t.k === 'fun' ? [14, 15, 16, 17] : [];
+      const surv = own.filter(i => t.rx[i] === 'R').map(i => DRUGS[i]);
       if (surv.length) rows.push(`Resists ${surv.join(', ')}`);
       const out = x(api).list.find(k => k.sent && !k.sent.collected && k.sent.mid === m.id);
       return `<div class="ms-page small"><b>Mission traits</b><br>${rows.filter(Boolean).join('<br>')}${out ? `<br>Out on a mission now.` : ''}</div>`;
