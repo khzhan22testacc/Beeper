@@ -27,11 +27,12 @@ window.LabExtras = (() => {
   const fits = (m, tag) => tag === 'any' || (tag === 'rare' ? m.r >= 2 : m.tags.includes(tag));
   const busy = api => new Set(Object.values(x(api).active).flatMap(a => a.team));
   function fillBoard(api) {
-    const s = x(api);
+    const s = x(api), before = s.board.length;
     while (s.board.length < SLOTS) {
       const pool = PROJECTS.filter(p => !s.board.includes(p.id) && !s.active[p.id]);
       s.board.push(pool[Math.floor(Math.random() * pool.length)].id);
     }
+    return s.board.length !== before;
   }
   // Questions needed: base minus the team's levels, but never under half.
   const needQ = (api, p, team) => Math.max(Math.ceil(p.q / 2), p.q - team.reduce((t, id) => t + api.lv(id), 0));
@@ -46,7 +47,7 @@ window.LabExtras = (() => {
   const rewardText = (p, extra = 0) => [p.agar + extra ? `${p.agar + extra} agar` : '', ...Object.entries(p.plates.reduce((o, k) => ((o[k] = (o[k] || 0) + 1), o), {})).map(([k, n]) => `${n} free ${PLATE_BY_ID[k].name}${n > 1 ? ' plates' : ' plate'}`)].filter(Boolean).join(' + ');
 
   function view(api) {
-    const s = x(api); fillBoard(api);
+    const s = x(api); if (fillBoard(api)) api.save(); // keep the board the same after a reload
     const act = Object.entries(s.active);
     const tickets = Object.entries(s.tickets || {}).filter(([, n]) => n > 0);
     return `<section class="card"><h2>Research projects <span class="small muted" style="font-weight:400">\u00b7 ${s.done} finished</span></h2>
