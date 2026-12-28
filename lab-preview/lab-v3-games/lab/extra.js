@@ -97,11 +97,13 @@ window.LabExtras = (() => {
   const pickFresh = (api, done) => { const own = api.owned(); const fresh = own.filter(m => !done[m.id]); return shuffle(fresh.length ? fresh : own)[0]; };
   const art = (api, m, mood = 'happy') => `<span class="gm-mic">${dexSVG(m, { level: api.lv(m.id), mood })}</span>`;
   const label = m => `<b>${m.nick}</b> <span class="small">${m.name}</span>`;
+  let shown = false; // the first screen of a game fades in; later screens replace it without a flash
+  const show = html => { labModal(html, shown ? 'pl-modal gm-still' : 'pl-modal'); shown = true; };
   const reward = async (api, done, id) => { const first = !done[id]; done[id] = true; api.st.agar += first ? FIRST : REPEAT; await api.save(); return first ? FIRST : REPEAT; };
 
   function view(api) {
     const s = x(api), n = api.owned().length;
-    const card = (key, title, blurb, stat, need) => `<div class="gm-card"><div class="pj-head"><b>${title}</b><span class="small muted">${stat}</span></div>
+    const card = (key, title, blurb, stat, need) => `<div class="gm-card"><div class="gm-head"><b>${title}</b><span class="small muted">${stat}</span></div>
       <p class="small" style="margin:4px 0 8px">${blurb}</p>
       <button class="btn ${n >= need ? 'primary' : ''} block" data-action="labGame" data-v="${key}" ${n >= need ? '' : 'disabled'}>${n >= need ? 'Play' : `Find ${need - n} more microbe${need - n > 1 ? 's' : ''} to play`}</button></div>`;
     return `<section class="card"><h2>Lab games</h2>
@@ -121,9 +123,9 @@ window.LabExtras = (() => {
       return `<button class="gm-opt ${cls}" data-action="labRxPick" data-v="${i}" ${answered == null ? '' : 'disabled'}>${o}</button>`;
     }).join('');
     const after = answered == null ? '' : `<p class="gm-why">${cur.opts[answered] === q[1] ? `Right! +${cur.got} agar${cur.got === FIRST ? ' and a Treated stamp' : ''}.` : `Not quite. It\u2019s ${q[1]}.`} ${q[5]}</p>`;
-    labModal(`<div class="mic-detail" style="text-align:left"><div class="gm-top">${art(api, m, answered == null ? 'sad' : cur.opts[answered] === q[1] ? 'joy' : 'sleepy')}<div>${label(m)}<p class="small" style="margin:4px 0 0">${q[0]}</p></div></div>
+    show(`<div class="mic-detail" style="text-align:left"><div class="gm-top">${art(api, m, answered == null ? 'sad' : cur.opts[answered] === q[1] ? 'joy' : 'sleepy')}<div>${label(m)}<p class="small" style="margin:4px 0 0">${q[0]}</p></div></div>
       <div class="gm-opts">${opts}</div>${after}</div>
-      <div class="btn-row" style="margin-top:14px">${answered == null ? '' : '<button class="btn" data-action="labGame" data-v="rx">Next patient</button>'}<button class="btn ghost" data-action="labGameDone">Done</button></div>`, 'pl-modal');
+      <div class="btn-row" style="margin-top:14px">${answered == null ? '' : '<button class="btn" data-action="labGame" data-v="rx">Next patient</button>'}<button class="btn ghost" data-action="labGameDone">Done</button></div>`);
   }
   // Case files
   function caseModal(api, answered) {
@@ -134,18 +136,18 @@ window.LabExtras = (() => {
     }).join('');
     const ok = answered != null && cur.opts[answered].id === m.id;
     const after = answered == null ? '' : `<p class="gm-why">${ok ? `Case closed! +${cur.got} agar${cur.got === FIRST ? ' and a Case solved stamp' : ''}.` : `Not quite. It was ${m.nick}, ${m.name}.`}</p>`;
-    labModal(`<div class="mic-detail" style="text-align:left"><div class="mic-nick">Case file</div><p style="margin:6px 0 10px">${CASES[m.id]}</p>
+    show(`<div class="mic-detail" style="text-align:left"><div class="mic-nick">Case file</div><p style="margin:6px 0 10px">${CASES[m.id]}</p>
       <div class="gm-picks">${opts}</div>${after}</div>
-      <div class="btn-row" style="margin-top:14px">${answered == null ? '' : '<button class="btn" data-action="labGame" data-v="case">Next case</button>'}<button class="btn ghost" data-action="labGameDone">Done</button></div>`, 'pl-modal');
+      <div class="btn-row" style="margin-top:14px">${answered == null ? '' : '<button class="btn" data-action="labGame" data-v="case">Next case</button>'}<button class="btn ghost" data-action="labGameDone">Done</button></div>`);
   }
   // Gram stain
   function gramModal(api, answered) {
     const g = cur, m = g.list[g.i];
     if (!m) {
       const perfect = g.score === g.list.length;
-      labModal(`<div class="mic-detail"><div class="mic-nick">${perfect ? 'Perfect stain!' : 'Round done'}</div><p>${g.score}/${g.list.length} right. +${g.got} agar.</p>
+      show(`<div class="mic-detail"><div class="mic-nick">${perfect ? 'Perfect stain!' : 'Round done'}</div><p>${g.score}/${g.list.length} right. +${g.got} agar.</p>
         <div class="gm-row">${g.list.map((mm, i) => `<span class="gm-mini ${g.marks[i] ? 'right' : 'wrong'}">${dexSVG(mm, { level: api.lv(mm.id), mood: g.marks[i] ? 'joy' : 'sad' })}</span>`).join('')}</div></div>
-        <div class="btn-row" style="margin-top:14px"><button class="btn" data-action="labGame" data-v="gram">Play again</button><button class="btn ghost" data-action="labGameDone">Done</button></div>`, 'pl-modal');
+        <div class="btn-row" style="margin-top:14px"><button class="btn" data-action="labGame" data-v="gram">Play again</button><button class="btn ghost" data-action="labGameDone">Done</button></div>`);
       if (perfect) labBurst(document.querySelector('#labModal .gm-row'), '#C792EA');
       return;
     }
@@ -154,10 +156,10 @@ window.LabExtras = (() => {
       const cls = answered == null ? '' : k === bin ? 'right' : k === answered ? 'wrong' : 'dim';
       return `<button class="gm-opt gm-${k} ${cls}" data-action="labGramPick" data-v="${k}" ${answered == null ? '' : 'disabled'}>${l}</button>`;
     }).join('');
-    labModal(`<div class="mic-detail"><p class="small" style="margin:0">Slide ${g.i + 1} of ${g.list.length} \u00b7 ${g.score} right</p>
+    show(`<div class="mic-detail"><p class="small" style="margin:0">Slide ${g.i + 1} of ${g.list.length} \u00b7 ${g.score} right</p>
       <div class="gm-slide">${art(api, m, answered == null ? 'happy' : answered === bin ? 'joy' : 'wow')}</div><div>${label(m)}</div>
       <div class="gm-opts two">${btns}</div>${answered == null ? '' : `<p class="gm-why">${answered === bin ? 'Right!' : 'Not quite.'} ${why}</p>`}</div>
-      <div class="btn-row" style="margin-top:14px">${answered == null ? '' : `<button class="btn" data-action="labGramNext">${g.i + 1 < g.list.length ? 'Next slide' : 'See results'}</button>`}<button class="btn ghost" data-action="labGameDone">Done</button></div>`, 'pl-modal');
+      <div class="btn-row" style="margin-top:14px">${answered == null ? '' : `<button class="btn" data-action="labGramNext">${g.i + 1 < g.list.length ? 'Next slide' : 'See results'}</button>`}<button class="btn ghost" data-action="labGameDone">Done</button></div>`);
   }
 
   return [{
@@ -169,6 +171,7 @@ window.LabExtras = (() => {
     },
     actions: {
       labGame: el => {
+        if (!document.getElementById('labModal')) shown = false;
         const api = BeeperLab.api, s = x(api), k = el.dataset.v;
         if (k === 'rx') { const m = pickFresh(api, s.rx); const q = RX[m.id]; cur = { m, opts: shuffle(q.slice(1, 5)) }; rxModal(api); }
         if (k === 'case') {
