@@ -181,10 +181,9 @@
 /* Missions whose perfect fit you haven't found */
 .ms-lead { margin: 6px 0 0; padding: 3px 8px; border-radius: 8px; background: rgba(93,169,233,.14); color: var(--ink); display: inline-block; }
 /* Compact microbe sheet (Dec 28): fits the screen, scrolls inside, Close always in view */
-.mp-modal { align-items: center; }
-.mp-modal .lab-modal-in { margin: 0; }
-.mp-modal { padding: 16px 12px; }
-.mp-sheet { position: relative; display: flex; flex-direction: column; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
+.lab-modal.mp-modal { align-items: stretch; justify-content: center; padding: 14px 12px; overflow: hidden; }
+.mp-modal .lab-modal-in { margin: 0 auto; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.mp-sheet { position: relative; display: flex; flex-direction: column; max-height: 100%; min-height: 0; }
 .mp-body { overflow-y: auto; min-height: 0; border-radius: 16px; }
 .mp-body .v2-big { width: 120px; }
 .mp-body .mic-big { margin-bottom: 2px; }
