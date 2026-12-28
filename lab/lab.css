@@ -129,3 +129,6 @@
 .pj-opt.on { border-color: #5DA9E9; box-shadow: 0 0 0 3px rgba(93,169,233,.35); }
 .pj-opt:disabled { opacity: .35; }
 .pj-page { text-align: left; background: rgba(93,169,233,.12); border-radius: 10px; padding: 8px 10px; margin: 10px 0 0; }
+/* Text inside the light card of a modal stays dark enough to read. */
+.lab-modal .mic-detail .small { color: var(--muted); }
+.lab-modal .mic-detail { color: var(--ink); }
