@@ -1,8 +1,8 @@
 'use strict';
 // Direction D payoff: missions. A new mission appears every 2 hours and stays for 24 hours (up to 6 open).
 // Each mission lists 3 to 5 criteria drawn from one microbe's traits (gram stain, shape, site, weak spot in
-// the host, source, an antibiotic the patient is already on), chosen so that exactly one of the 51 microbes
-// fits them all. Send one of yours: the better it fits, the more agar it brings back.
+// the host, source, an antibiotic the patient is already on), chosen so that one microbe fits them all, or
+// at most 3 close cousins that share every trait. Send one of yours: the better it fits, the more agar it brings back.
 
 window.LabExtras = (() => {
   const H = 3600e3, SPAWN_EVERY = 2 * H, LIFE = 24 * H, MAX_OPEN = 6;
@@ -99,8 +99,9 @@ window.LabExtras = (() => {
   }
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // Build criteria for a target: mix its kinds of traits (stain, shape, site, host, source, drug), keep adding
-  // until it is the only perfect fit, then keep going to 4 or 5 so each mission has plenty to weigh.
+  // until it is the only perfect fit (or one of a few close cousins), then keep going to 4 or 5 so each mission has plenty to weigh.
   function makeCrit(id) {
+    let best = null;
     for (let tries = 0; tries < 30; tries++) {
       const groups = {};
       shuffle(options(id)).forEach(c => { const g = c[0] === 'k' ? 'g' : c[0]; (groups[g] = groups[g] || []).push(c); });
@@ -112,19 +113,23 @@ window.LabExtras = (() => {
         crit.push(c);
         if (crit.length >= want) break;
       }
-      if (crit.length >= 3 && perfectFor(crit).length === 1) return crit;
+      if (crit.length < 3) continue;
+      const n = perfectFor(crit).length;
+      if (n === 1) return crit;
+      if (!best || n < best.n) best = { crit, n };
     }
-    // Fallback: add traits until it is the only perfect fit.
+    // Close cousins can share every trait, so a few perfect fits are fine (Kevin, Dec 28). Keep it to 3 at most.
+    if (best && best.n <= 3) return best.crit;
     for (let tries = 0; tries < 30; tries++) {
       const crit = [];
       for (const c of shuffle(options(id))) {
         if (crit.length >= 5) break;
         if (c[0] === 'site' && crit.filter(k => k[0] === 'site').length >= 2) continue;
         crit.push(c);
-        if (crit.length >= 3 && perfectFor(crit).length === 1) return crit;
+        if (crit.length >= 4 && perfectFor(crit).length <= 3) return crit;
       }
     }
-    return null;
+    return best ? best.crit : null;
   }
   const TITLE = { mouth: 'Dental clinic', spleen: 'Hematology consult', preg: 'Obstetrics ward', cf: 'Cystic fibrosis clinic', throat: 'Sore throat clinic', stomach: 'Endoscopy suite', sinus: 'ENT consult', stones: 'Urology consult', dka: 'Endocrine ICU', lung: 'Pneumonia on the ward', skin: 'Wound clinic', urine: 'Urology consult', gut: 'GI ward', blood: 'Sepsis in the ICU', cns: 'Neuro ICU', heart: 'Cardiology consult',
     bone: 'Ortho consult', genital: 'Sexual health clinic', liver: 'Hepatology consult', eye: 'Eye clinic', asplenia: 'Splenectomy clinic', tcell: 'Transplant ward', neutro: 'Oncology ward' };
@@ -168,7 +173,7 @@ window.LabExtras = (() => {
     const t = now(api), open = s.list.filter(m => !m.sent).sort((a, b) => a.ends - b.ends), out = s.list.filter(m => m.sent);
     const next = s.last + SPAWN_EVERY - t;
     return `<section class="card"><h2>Missions <span class="small muted" style="font-weight:400">\u00b7 ${s.done} done</span></h2>
-      <p class="small muted" style="margin:0">A new mission comes in every 2 hours and stays for a day. Send the microbe that fits best. Each mission has one perfect fit, and the closer you get, the more agar it brings back.</p>
+      <p class="small muted" style="margin:0">A new mission comes in every 2 hours and stays for a day. Send the microbe that fits best. Each mission has at least one perfect fit, and the closer you get, the more agar it brings back.</p>
       <p class="small muted" style="margin:6px 0 0">Next mission in ${hm(next)}.</p></section>
     ${out.length ? `<section class="card"><h2>Out on missions</h2>${out.map(m => {
       const mic = DEX_BY_ID[m.sent.mid], back = m.sent.back <= t;
@@ -222,11 +227,12 @@ window.LabExtras = (() => {
         m.sent = { mid: pick.id, at: t, back: t + dur, fit, perfect, agar, collected: false };
         await api.save();
         const mic = DEX_BY_ID[pick.id], best = DEX_BY_ID[m.target];
+        const allP = [best, ...perfectFor(m.crit).filter(i => i !== m.target).map(i => DEX_BY_ID[i])], others = allP.filter(o => o !== mic);
         const rows = m.crit.map(c => { const v = meets(pick.id, c); return `<div class="ms-row"><span class="ms-mark ${v === 1 ? 'yes' : v ? 'part' : 'no'}">${v === 1 ? '\u2713' : v ? '\u00bd' : '\u2717'}</span>${critLabel(c)}</div>`; }).join('');
         labModal(`<div class="mic-detail" style="text-align:left"><div class="mic-nick">${perfect ? 'Perfect fit!' : `${Math.round(fit * 100)}% fit`}</div>
           <div class="ms-out" style="margin:6px 0 8px"><span class="ms-mic">${dexSVG(mic, { level: api.lv(mic.id), mood: perfect ? 'joy' : fit >= 0.6 ? 'happy' : 'wow' })}</span><div class="small">${mic.nick} heads out and brings back <b>${agar} agar</b> in ${hm(dur)}.</div></div>
           ${rows}
-          ${perfect ? '' : `<div class="ms-best"><span class="ms-mic">${art(api, best)}</span><div class="small">The perfect fit was <b>${best.nick}</b>, ${best.name}.${api.owned().includes(best) ? '' : ' You haven\u2019t found it yet.'}</div></div>`}</div>
+          ${perfect ? (others.length ? `<p class="small muted" style="margin:6px 0 0">Also a perfect fit: ${others.map(o => o.nick).join(', ')}.</p>` : '') : `<div class="ms-best"><span class="ms-mic">${art(api, best)}</span><div class="small">${allP.length > 1 ? 'Perfect fits' : 'The perfect fit was'} <b>${best.nick}</b>, ${best.name}${allP.length > 1 ? `, and also ${allP.filter(o => o !== best).map(o => o.nick).join(', ')}` : ''}.${api.owned().includes(best) ? '' : ' You haven\u2019t found it yet.'}</div></div>`}</div>
           <div class="btn-row" style="margin-top:14px"><button class="btn" data-action="labMsDone">OK</button></div>`, 'pl-modal ms-still');
         if (perfect) labBurst(document.querySelector('#labModal .ms-out'), '#F2C14E');
       },
