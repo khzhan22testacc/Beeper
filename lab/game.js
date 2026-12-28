@@ -24,7 +24,7 @@ window.BeeperLab = (() => {
     const since = st.since[pl.id] || 0;
     let pool = rates;
     if (pl.id === 'gold' && st.goldSinceLegend >= GOLD_LEGEND_BY - 1) pool = rates.filter(x => x.m.r === 4);
-    else if (since >= RARE_EVERY - 1 && rates.some(x => x.m.r >= 3)) pool = rates.filter(x => x.m.r >= 3);
+    else if (since >= RARE_EVERY - 1 && rates.some(x => x.m.r === 3)) pool = rates.filter(x => x.m.r >= 3);
     return labPick(pool, x => x.p).m;
   }
   function grant(m, src = 'plate') {
@@ -92,7 +92,7 @@ window.BeeperLab = (() => {
   }
   function platesView() {
     const pl = PLATE_BY_ID[plateId], cost = costOf(pl), rates = ratesOf(pl);
-    const since = st.since[pl.id] || 0, hasRare = rates.some(x => x.m.r >= 3);
+    const since = st.since[pl.id] || 0, hasRare = rates.some(x => x.m.r === 3);
     return `<section class="card">
       <div class="v3-agar"><div class="lab-top-num">${st.agar} agar</div><span class="small muted">1 per answer, +1 if correct, +3 per 5 in a row</span></div>
       <div class="v3-plates" role="tablist">${PLATES.map(p => `<button class="v3-plate ${p.id === plateId ? 'on' : ''}" data-action="labPlate" data-v="${p.id}" role="tab" aria-selected="${p.id === plateId}">${plateSVG({ medium: p.medium, colonies: colonyField(p.id.length * 17, 7, p.members.slice(0, 4).map(id => DEX_BY_ID[id].pal)) })}<span>${p.name.replace(' agar', '').replace('Special stains & media', 'Special')}</span><span class="small muted">${costOf(p)} agar</span></button>`).join('')}</div>
@@ -106,7 +106,7 @@ window.BeeperLab = (() => {
         <button class="btn" data-action="labPull10" ${st.agar >= cost * 9 ? '' : 'disabled'}>Open 10<br><span class="small">${cost * 9} agar${hasRare ? ', \u2605\u2605\u2605+ inside' : ''}</span></button>
       </div>
       ${extras().map(e => (e.plateExtra ? e.plateExtra(api, pl) : '')).join('')}
-      <p class="small muted" style="margin:10px 0 0">${hasRare ? `A \u2605\u2605\u2605 or better at least every ${RARE_EVERY} plates here (${RARE_EVERY - since} to go).` : 'No \u2605\u2605\u2605 microbes grow on this plate.'}${pl.id === 'gold' ? ` A \u2605\u2605\u2605\u2605 within ${GOLD_LEGEND_BY - st.goldSinceLegend} golden plates.` : ''} Percentages are each microbe\u2019s chance per plate.</p>
+      <p class="small muted" style="margin:10px 0 0">${hasRare ? `A \u2605\u2605\u2605 or better at least every ${RARE_EVERY} plates here (${RARE_EVERY - since} to go).` : 'No \u2605\u2605\u2605 guarantee on this plate.'}${pl.id === 'gold' ? ` A \u2605\u2605\u2605\u2605 within ${GOLD_LEGEND_BY - st.goldSinceLegend} golden plates.` : ''} Percentages are each microbe\u2019s chance per plate.</p>
     </section>`;
   }
   function collectionView() {
@@ -190,7 +190,7 @@ window.BeeperLab = (() => {
       const results = [];
       for (let i = 0; i < n; i++) results.push(pullOne(pl));
       const rates = ratesOf(pl);
-      if (rates.some(x => x.m.r >= 3) && !results.some(r => r.m.r >= 3)) { // the 10-pull holds a ★★★+ when the plate has any
+      if (rates.some(x => x.m.r === 3) && !results.some(r => r.m.r >= 3)) { // the 10-pull holds a ★★★+ when the plate has any
         const last = results.pop(); st.copies[last.m.id] -= 1;
         if (!st.copies[last.m.id]) { delete st.copies[last.m.id]; st.fresh = st.fresh.filter(id => id !== last.m.id); }
         results.push(grant(labPick(rates.filter(x => x.m.r >= 3), x => x.p).m));
