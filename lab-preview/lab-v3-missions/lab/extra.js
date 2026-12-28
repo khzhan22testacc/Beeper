@@ -200,9 +200,17 @@ window.LabExtras = (() => {
     return s.x.ms;
   };
   const now = api => Date.now() + x(api).skew;
+  // Missions can be won by microbes you haven't found yet (Kevin, Dec 28). About 2 in 5 new missions are built
+  // around one you haven't found, when there are any; the board flags these as new leads.
+  const LEAD_CHANCE = 0.4;
+  const ownedSet = api => new Set(api.owned().map(o => o.id));
+  const isLead = (api, crit) => { const mine = ownedSet(api); return !perfectFor(crit).some(id => mine.has(id)); };
+  const growsOn = id => PLATES.filter(p => p.id !== 'gold' && p.members.includes(id)).map(p => p.name);
   function spawn(api, born) {
-    const s = x(api), open = s.list.filter(m => !m.sent).map(m => m.target);
-    for (const id of shuffle(Object.keys(T))) {
+    const s = x(api), open = s.list.filter(m => !m.sent).map(m => m.target), mine = ownedSet(api);
+    const all = Object.keys(T), unseen = all.filter(id => !mine.has(id));
+    const order = unseen.length && Math.random() < LEAD_CHANCE ? [...shuffle(unseen), ...shuffle(all)] : shuffle(all);
+    for (const id of order) {
       if (open.includes(id)) continue;
       const crit = makeCrit(id);
       if (crit) { s.list.push({ id: ++s.n, target: id, crit, born, ends: born + LIFE, sent: null }); return; }
@@ -244,7 +252,7 @@ window.LabExtras = (() => {
         ${back ? `<button class="btn primary block" data-action="labMsCollect" data-v="${m.id}">Collect ${m.sent.agar} agar</button>` : ''}</div>`;
     }).join('')}</section>` : ''}
     <section class="card"><h2>Mission board</h2>${open.length ? open.map(m => `<div class="ms-card"><div class="ms-head"><b>${titleOf(m.crit)}</b><span class="small muted">ends in ${hm(m.ends - t)}</span></div>
-      <p class="small" style="margin:6px 0 4px">Wanted:</p><div class="ms-chips">${m.crit.map(c => chip(c)).join('')}</div>
+      ${isLead(api, m.crit) ? '<p class="ms-lead small">New lead: the perfect fit is one you haven\u2019t found yet</p>' : ''}<p class="small" style="margin:6px 0 4px">Wanted:</p><div class="ms-chips">${m.crit.map(c => chip(c)).join('')}</div>
       <div class="ms-foot"><span class="small muted">Up to ${maxAgar(m.crit)} agar, more at higher levels</span><button class="btn primary" data-action="labMsPick" data-v="${m.id}">Choose a microbe</button></div></div>`).join('') : '<p class="small muted">No open missions. A new one comes in soon.</p>'}</section>
     <section class="card"><h2>Mission tools (prototype)</h2><div class="btn-row"><button class="btn" data-action="labMsSkip">Skip 2 hours</button><button class="btn" data-action="labMsNew">New mission now</button></div></section>`;
   }
@@ -289,6 +297,7 @@ window.LabExtras = (() => {
   }
   const keepScroll = () => { const g = document.querySelector('#labModal .ms-grid'); if (g) pick.scroll = g.scrollTop; };
 
+  window.LabTraits = { tr, kindOf, KINDS };
   return [{
     id: 'missions', label: 'Missions',
     view,
@@ -318,7 +327,8 @@ window.LabExtras = (() => {
         if (!m || m.sent || !pick.id) return;
         const fit = fitOf(pick.id, m.crit), perfect = m.crit.every(c => meets(pick.id, c) === 1);
         const lvBonus = 1 + 0.1 * (api.lv(pick.id) - 1);
-        const agar = Math.max(fit > 0 ? 2 : 1, Math.round((m.crit.length * 8 * Math.pow(fit, 1.5) + (perfect ? 10 : 0)) * lvBonus));
+        const setMult = window.LabSets ? LabSets.missionMult(api) : 1;
+        const agar = Math.max(fit > 0 ? 2 : 1, Math.round((m.crit.length * 8 * Math.pow(fit, 1.5) + (perfect ? 10 : 0)) * lvBonus * setMult));
         const t = now(api), dur = H + m.crit.length * 15 * 60e3;
         m.sent = { mid: pick.id, at: t, back: t + dur, fit, perfect, agar, collected: false };
         await api.save();
@@ -328,7 +338,7 @@ window.LabExtras = (() => {
         labModal(`<div class="mic-detail" style="text-align:left"><div class="mic-nick">${perfect ? 'Perfect fit!' : `${Math.round(fit * 100)}% fit`}</div>
           <div class="ms-out" style="margin:6px 0 8px"><span class="ms-mic">${dexSVG(mic, { level: api.lv(mic.id), mood: perfect ? 'joy' : fit >= 0.6 ? 'happy' : 'wow' })}</span><div class="small">${mic.nick} heads out and brings back <b>${agar} agar</b> in ${hm(dur)}.</div></div>
           ${rows}
-          ${perfect ? (others.length ? `<p class="small muted" style="margin:6px 0 0">Also a perfect fit: ${others.map(o => o.nick).join(', ')}.</p>` : '') : `<div class="ms-best"><span class="ms-mic">${art(api, best)}</span><div class="small">${allP.length > 1 ? 'Perfect fits' : 'The perfect fit was'} <b>${best.nick}</b>, ${best.name}${allP.length > 1 ? `, and also ${allP.filter(o => o !== best).map(o => o.nick).join(', ')}` : ''}.${api.owned().includes(best) ? '' : ' You haven\u2019t found it yet.'}</div></div>`}</div>
+          ${perfect ? (others.length ? `<p class="small muted" style="margin:6px 0 0">Also a perfect fit: ${others.map(o => o.nick).join(', ')}.</p>` : '') : `<div class="ms-best"><span class="ms-mic">${art(api, best)}</span><div class="small">${allP.length > 1 ? 'Perfect fits' : 'The perfect fit was'} <b>${best.nick}</b>, ${best.name}${allP.length > 1 ? `, and also ${allP.filter(o => o !== best).map(o => o.nick).join(', ')}` : ''}.${api.owned().includes(best) ? '' : ` You haven\u2019t found it yet. It grows on: ${growsOn(best.id).join(', ') || 'the Golden plate'}.`}</div></div>`}</div>
           <div class="btn-row" style="margin-top:14px"><button class="btn" data-action="labMsDone">OK</button></div>`, 'pl-modal ms-still');
         if (perfect) labBurst(document.querySelector('#labModal .ms-out'), '#F2C14E');
       },
