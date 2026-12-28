@@ -60,7 +60,7 @@ const MICROBES = [
     fact: 'Carries an AmpC beta-lactamase that can switch on during third-generation cephalosporin treatment.' },
   { id: 'bfra', name: 'Bacteroides fragilis', nick: 'Frag', r: 2, shape: 'cocco', color: '#B7A6D9', media: ['blood'], sets: ['gut'],
     fact: 'The main anaerobe of the colon and a usual player in intra-abdominal abscesses; metronidazole covers it.' },
-  { id: 'vzv', name: 'Varicella-zoster virus', nick: 'Pox', r: 2, shape: 'icosa', color: '#F7C6CF', media: ['cell'], sets: ['virus', 'neuro', 'skin'],
+  { id: 'vzv', name: 'Varicella-zoster virus', nick: 'Shingle', r: 2, shape: 'icosa', color: '#F7C6CF', media: ['cell'], sets: ['virus', 'neuro', 'skin'],
     fact: 'After chickenpox it stays dormant in sensory ganglia and can return decades later as shingles.' },
   { id: 'phag', name: 'Bacteriophage', nick: 'Lander', r: 2, shape: 'phage', color: '#C3CCDA', media: ['cell'], sets: ['virus'],
     fact: 'Viruses that infect bacteria. They are the most abundant biological entities on Earth.' },
