@@ -204,3 +204,38 @@
 .v3-drops ul { margin: 6px 0 0; padding-left: 18px; }
 .v3-drops li { margin: 2px 0; }
 .v3-stats { margin: 6px 0 0; }
+/* ---- Nicer plate opening (Dec 28) ---- */
+body .fx { z-index: 50; }
+.pl-dish.wiggle { animation: pl-shake 1.3s ease-in-out infinite; }
+@keyframes pl-shake { 0%, 55%, 100% { transform: rotate(0) scale(1); } 10% { transform: rotate(-6deg) scale(1.03); } 20% { transform: rotate(6deg) scale(1.03); } 30% { transform: rotate(-4deg); } 40% { transform: rotate(3deg); } }
+.pl-dish.lift { animation: pl-pop .52s cubic-bezier(.3,1.4,.5,1) forwards; }
+@keyframes pl-pop { 0% { transform: scale(1); } 30% { transform: scale(.88) rotate(-5deg); } 60% { transform: scale(1.25) rotate(8deg); filter: brightness(1.5); } 100% { transform: translateY(-70px) scale(1.55) rotate(28deg); opacity: 0; filter: brightness(2.4); } }
+.rv-flash { position: fixed; inset: 0; pointer-events: none; z-index: 3; background: radial-gradient(circle at 50% 38%, #fff 0, var(--glow) 32%, transparent 70%); animation: rv-flash .75s ease-out forwards; }
+@keyframes rv-flash { 0% { opacity: .95; } 100% { opacity: 0; } }
+.rv { position: relative; z-index: 4; }
+.rv .mic-big { position: relative; isolation: isolate; }
+.rv .mic-big::before { content: ""; position: absolute; left: 50%; top: 50%; width: 250px; height: 250px; margin: -125px 0 0 -125px; border-radius: 50%; z-index: -1; opacity: .4;
+  background: repeating-conic-gradient(var(--glow) 0 11deg, transparent 11deg 30deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%); mask: radial-gradient(circle, #000 18%, transparent 68%);
+  animation: rv-spin 12s linear infinite, rv-fade .6s ease-out both; }
+.rv.r3 .mic-big::before { opacity: .55; } .rv.r4 .mic-big::before { opacity: .75; animation-duration: 7s, .6s; }
+@keyframes rv-spin { to { transform: rotate(360deg); } }
+@keyframes rv-fade { from { opacity: 0; transform: scale(.4); } }
+.rv .mic-big .mic { animation: rv-bounce .9s cubic-bezier(.2,1.5,.4,1) both; transform-origin: 50% 80%; }
+@keyframes rv-bounce { 0% { transform: translateY(40px) scale(.2); } 55% { transform: translateY(-12px) scale(1.12, .9); } 75% { transform: translateY(0) scale(.95, 1.05); } 100% { transform: none; } }
+.pl-ten .pl-mini.deal { animation: pl-deal .45s cubic-bezier(.2,1.4,.4,1) both; animation-delay: calc(var(--i) * 60ms); }
+@keyframes pl-deal { 0% { transform: translateY(-60px) rotate(-20deg) scale(.4); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.pl-mini.flip { animation: pl-flip .45s ease-out both; }
+.pl-mini.flip.r3, .pl-mini.flip.r4 { animation: pl-flip .45s ease-out both, pl-glow 1.6s ease-in-out .45s infinite; }
+@keyframes pl-flip { 0% { transform: rotateY(90deg) scale(.8); } 60% { transform: rotateY(-10deg) scale(1.12); } 100% { transform: none; } }
+@keyframes pl-glow { 0%, 100% { box-shadow: 0 0 0 3px var(--glow); } 50% { box-shadow: 0 0 0 3px var(--glow), 0 0 24px var(--glow); } }
+/* ---- Microbes dance a little (Dec 28) ---- */
+@keyframes mic-dance { 0%, 100% { transform: translateY(0) rotate(0) scale(1, 1); } 20% { transform: translateY(-3px) rotate(-4deg) scale(.98, 1.03); } 40% { transform: translateY(0) rotate(0) scale(1.03, .97); } 60% { transform: translateY(-3px) rotate(4deg) scale(.98, 1.03); } 80% { transform: translateY(0) rotate(0) scale(1.02, .98); } }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic, .ms-opt .mic, .ms-mic .mic, .v2-homebuddy .mic, .pl-mini.open .pop-in .mic, .sw-slide .mic-big .mic { animation: mic-dance 2.6s ease-in-out infinite; transform-origin: 50% 85%; }
+:is(.dex-cell, .v3-mem, .set-mem, .ms-opt, .pl-mini):nth-child(2n) .mic { animation-duration: 3.1s; animation-delay: -1.1s; }
+:is(.dex-cell, .v3-mem, .set-mem, .ms-opt, .pl-mini):nth-child(3n) .mic { animation-delay: -.6s; }
+:is(.dex-cell, .v3-mem, .set-mem, .ms-opt, .pl-mini):nth-child(5n) .mic { animation-duration: 2.2s; animation-delay: -1.7s; }
+@media (prefers-reduced-motion: reduce) {
+  .pl-dish.wiggle, .pl-dish.lift, .rv-flash, .rv .mic-big::before, .rv .mic-big .mic, .pl-mini.deal, .pl-mini.flip, .mic { animation: none !important; }
+  .pl-dish.lift { opacity: 0; }
+}

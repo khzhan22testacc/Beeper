@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.6.5-lab.v3-missions-track';
+const APP_VERSION = '4.6.6-lab.v3-missions-anim';
 const NOTE_MAX_WORDS = 200;
 
 // Shared banks: the app checks this list on launch and pulls any bank that changed.
@@ -1002,6 +1002,7 @@ function navPush() {
 }
 function stepBack() {
   if (state.view === 'quiz' && prevCard()) return;
+  if (state.view === 'lab' && window.BeeperLab && BeeperLab.back && BeeperLab.back()) return;
   leaveToHome();
 }
 function leaveToHome() {

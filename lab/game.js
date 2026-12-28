@@ -19,7 +19,7 @@ window.BeeperLab = (() => {
   const specIndex = sys => { const i = SPECIALTIES.indexOf(sys); if (i >= 0) return i; let h = 0; for (const ch of sys) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
   const dropFor = sys => { const pl = dropPlates(); return pl[(specIndex(sys) + dayNum()) % pl.length]; };
   const fresh0 = () => ({ agar: 0, copies: {}, fresh: [], pulls: 0, since: {}, goldSinceLegend: 0, buddy: '', x: {}, tickets: {}, freeDay: '' });
-  let st = fresh0(), tab = 'plates', plateId = 'blood', pending = null, streak = 0, buddyMood = 'happy', moodTimer = null;
+  let tabHist = [], st = fresh0(), tab = 'plates', plateId = 'blood', pending = null, streak = 0, buddyMood = 'happy', moodTimer = null;
   const extras = () => window.LabExtras || [];
   const save = () => setMeta(KEY, st);
   const lv = id => dexLevel(st.copies[id] || 0);
@@ -184,15 +184,17 @@ window.BeeperLab = (() => {
   }
   function showResult(res) {
     const pl = PLATE_BY_ID[plateId];
-    labModal(`<div class="pop-in">${card(res.m, resultNote(res))}</div>
+    // Reveal (Kevin, Dec 28): a flash in the rarity colour, rays behind the microbe and a bouncy entrance.
+    labModal(`<div class="rv-flash" style="--glow:${RARITY_GLOW[res.m.r]}"></div><div class="pop-in rv r${res.m.r}" style="--glow:${RARITY_GLOW[res.m.r]}">${card(res.m, resultNote(res))}</div>
       <div class="btn-row" style="margin-top:14px"><button class="btn" data-action="labPull1" ${st.agar >= costOf(pl) ? '' : 'disabled'}>Open another</button><button class="btn ghost" data-action="labClose">Done</button></div>`, 'pl-modal');
     labBurst(document.querySelector('#labModal .mic-big'), RARITY_GLOW[res.m.r]);
+    if (res.m.r >= 3) setTimeout(() => labBurst(document.querySelector('#labModal .mic-big'), '#FFF4C2'), 260);
     buzz(res.m.r >= 3 || res.after > res.before ? [40, 40, 80] : 25);
   }
   function openTen(results, pl) {
     pending = results;
     labModal(`<p class="small">${pl.name}. Tap each plate, or open them all.</p>
-      <div class="pl-ten">${results.map((x, i) => `<button class="pl-mini" data-action="labLiftOne" data-v="${i}" style="--glow:${RARITY_GLOW[x.m.r]}" aria-label="Plate ${i + 1}">${plateSVG({ medium: pl.medium, colonies: colonyField(i * 13 + 5, 6, [x.m.pal, '#fff']) })}</button>`).join('')}</div>
+      <div class="pl-ten">${results.map((x, i) => `<button class="pl-mini deal" data-action="labLiftOne" data-v="${i}" style="--glow:${RARITY_GLOW[x.m.r]};--i:${i}" aria-label="Plate ${i + 1}">${plateSVG({ medium: pl.medium, colonies: colonyField(i * 13 + 5, 6, [x.m.pal, '#fff']) })}</button>`).join('')}</div>
       <div class="v2-sum"></div><div class="btn-row" style="margin-top:16px"><button class="btn" data-action="labLiftAll">Open all</button></div>`, 'pl-modal');
   }
   // Swipe through the microbes from a 10-pack, one card at a time.
@@ -218,7 +220,7 @@ window.BeeperLab = (() => {
   function liftOne(i) {
     const x = pending[i], el = document.querySelector(`#labModal .pl-mini[data-v="${i}"]`);
     if (!el || el.classList.contains('open')) return;
-    el.classList.add('open');
+    el.classList.remove('deal'); el.classList.add('open', 'flip', `r${x.m.r}`);
     el.innerHTML = `<span class="pop-in">${dexSVG(x.m, { level: x.after, mood: 'joy' })}</span>${x.isNew ? '<span class="dex-new">NEW</span>' : x.after > x.before ? `<span class="dex-new up">LV ${x.after}</span>` : ''}`;
     el.dataset.action = 'labShowPending';
     if (x.m.r >= 3) labBurst(el, RARITY_GLOW[x.m.r]);
@@ -241,7 +243,11 @@ window.BeeperLab = (() => {
 
   // ---------- Actions ----------
   const baseActions = {
-    labTab: el => { tab = el.dataset.v; render(); },
+    labTab: el => {
+      if (el.dataset.v === tab) return;
+      tabHist.push(tab); if (typeof navPush === 'function') navPush();  // Android back returns to this tab
+      tab = el.dataset.v; render(); window.scrollTo(0, 0);
+    },
     labFreeDaily: async () => {
       if (st.freeDay === dayKey()) return;
       st.freeDay = dayKey();
@@ -284,7 +290,7 @@ window.BeeperLab = (() => {
       }
       await save(); render(); openTen(results, pl);
     },
-    labLift: el => { el.classList.remove('wiggle'); el.classList.add('lift'); setTimeout(() => showResult(pending[0]), 450); },
+    labLift: el => { el.classList.remove('wiggle'); el.classList.add('lift'); setTimeout(() => showResult(pending[0]), 520); },
     labLiftOne: el => liftOne(Number(el.dataset.v)),
     labLiftAll: () => pending.forEach((_, i) => setTimeout(() => liftOne(i), i * 110)),
     labShowPending: el => openSwipe(Number(el.dataset.v) || 0),
@@ -345,6 +351,13 @@ window.BeeperLab = (() => {
       toast(`+${gain} agar${bonus}${extra.why.length ? ` (${extra.why.join(', ')})` : ''}${drop}`, drop ? 3200 : 1800);
     },
     homeCard, view,
-    afterRender(v) { if (v !== 'lab') labCloseModal(); if (v === 'quiz') placeBuddy(); extras().forEach(e => e.afterRender && e.afterRender(api, v)); },
+    // Phone back inside the Lab: close an open layer first, then step back through the tabs you visited.
+    back() {
+      if (labIgnorePop > 0) { labIgnorePop -= 1; return true; }
+      if (document.getElementById('labModal')) { labRemoveModal(); labModalNav = false; render(); return true; }
+      if (tabHist.length) { tab = tabHist.pop(); render(); return true; }
+      return false;
+    },
+    afterRender(v) { if (v !== 'lab') { labRemoveModal(); labModalNav = false; labIgnorePop = 0; tabHist = []; } if (v === 'quiz') placeBuddy(); extras().forEach(e => e.afterRender && e.afterRender(api, v)); },
   };
 })();
