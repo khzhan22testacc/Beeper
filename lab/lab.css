@@ -83,3 +83,8 @@
 .dr-setview .dex { margin-top: 10px; text-align: left; }
 .dr-trade { margin-top: 4px; font-size: .72rem; font-weight: 700; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); padding: 2px 8px; }
 .dr-trade:disabled { opacity: .45; }
+/* Layout fixes after a real-browser check */
+.pl-bank .btn { flex-direction: column; gap: 2px; }
+.pl-ten { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pl-mini { min-width: 0; }
+.lab-modal { background: rgba(12, 17, 16, .92); }
