@@ -200,6 +200,7 @@ window.LabExtras = (() => {
     return s.x.ms;
   };
   const now = api => Date.now() + x(api).skew;
+  const every = api => (window.LabSets ? LabSets.spawnEvery(api, SPAWN_EVERY) : SPAWN_EVERY);
   // Missions can be won by microbes you haven't found yet (Kevin, Dec 28). About 2 in 5 new missions are built
   // around one you haven't found, when there are any; the board flags these as new leads.
   const LEAD_CHANCE = 0.4;
@@ -222,8 +223,8 @@ window.LabExtras = (() => {
     let changed = false;
     if (!s.last) { for (let i = 0; i < 3; i++) spawn(api, t); s.last = t; changed = true; }
     let guard = 0;
-    while (t - s.last >= SPAWN_EVERY && guard++ < 12) {
-      s.last += SPAWN_EVERY;
+    while (t - s.last >= every(api) && guard++ < 12) {
+      s.last += every(api);
       s.list = s.list.filter(m => m.sent || m.ends > t);
       if (s.list.filter(m => !m.sent).length < MAX_OPEN) spawn(api, s.last);
       changed = true;
@@ -241,9 +242,9 @@ window.LabExtras = (() => {
   function view(api) {
     const s = x(api); if (tick(api)) api.save();
     const t = now(api), open = s.list.filter(m => !m.sent).sort((a, b) => a.ends - b.ends), out = s.list.filter(m => m.sent);
-    const next = s.last + SPAWN_EVERY - t;
+    const next = s.last + every(api) - t;
     return `<section class="card"><h2>Missions <span class="small muted" style="font-weight:400">\u00b7 ${s.done} done</span></h2>
-      <p class="small muted" style="margin:0">A new mission comes in every 2 hours and stays for a day. Send the microbe that fits best. Each mission has at least one perfect fit, and the closer you get, the more agar it brings back.</p>
+      <p class="small muted" style="margin:0">A new mission comes in every ${hm(every(api))} and stays for a day. Send the microbe that fits best. Each mission has at least one perfect fit, and the closer you get, the more agar it brings back.</p>
       <p class="small muted" style="margin:6px 0 0">Next mission in ${hm(next)}.</p></section>
     ${out.length ? `<section class="card"><h2>Out on missions</h2>${out.map(m => {
       const mic = DEX_BY_ID[m.sent.mid], back = m.sent.back <= t;
@@ -329,7 +330,7 @@ window.LabExtras = (() => {
         const lvBonus = 1 + 0.1 * (api.lv(pick.id) - 1);
         const setMult = window.LabSets ? LabSets.missionMult(api) : 1;
         const agar = Math.max(fit > 0 ? 2 : 1, Math.round((m.crit.length * 8 * Math.pow(fit, 1.5) + (perfect ? 10 : 0)) * lvBonus * setMult));
-        const t = now(api), dur = H + m.crit.length * 15 * 60e3;
+        const t = now(api), dur = Math.round((H + m.crit.length * 15 * 60e3) * (window.LabSets ? LabSets.missionSpeed(api) : 1));
         m.sent = { mid: pick.id, at: t, back: t + dur, fit, perfect, agar, collected: false };
         await api.save();
         const mic = DEX_BY_ID[pick.id], best = DEX_BY_ID[m.target];

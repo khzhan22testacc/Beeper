@@ -1,6 +1,6 @@
 'use strict';
 // Beeper Lab v3: plates with their own microbes and odds, steeper levels and a quiz buddy.
-// Questions earn agar (1 per answer, +1 if correct, +3 for every 5 correct in a row). Each plate costs
+// Questions earn agar (Kevin, Dec 28: 10 for a right answer, 1 for a wrong one, +10 for every 5 right in a row). Each plate costs
 // agar and grows only the microbes that grow on it (see PLATES in lab/dex.js). Finding a microbe again
 // raises its level; levels need 1, 3, 6, 10 and 15 copies, and each unlocks a fact (Lv 3 adds an
 // accessory, Lv 5 a shiny look). Copies past Lv 5 turn back into agar.
@@ -9,7 +9,16 @@
 window.BeeperLab = (() => {
   const KEY = 'lab_v3';
   const OVERFLOW_AGAR = 5, RARE_EVERY = 10, GOLD_LEGEND_BY = 25;
-  const fresh0 = () => ({ agar: 0, copies: {}, fresh: [], pulls: 0, since: {}, goldSinceLegend: 0, buddy: '', x: {} });
+  const AGAR_RIGHT = 10, AGAR_WRONG = 1, STREAK_EVERY = 5, STREAK_AGAR = 10, DROP_CHANCE = 0.10;
+  // Specialty drops (Kevin, Dec 28): each answered question has a 10% chance to drop a free plate. Which plate
+  // each specialty drops rotates every day.
+  const SPECIALTIES = ['Cardiology', 'Respirology', 'Gastroenterology', 'Hepatology', 'Nephrology', 'Endocrinology', 'Hematology', 'Oncology', 'Infectious Disease', 'Rheumatology', 'Neurology', 'Critical Care', 'Geriatrics', 'Allergy & Immunology', 'Dermatology', 'Psychiatry', 'Pharmacology', 'General Internal Medicine', 'Other'];
+  const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+  const dayNum = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+  const dropPlates = () => PLATES.filter(p => p.id !== 'gold');
+  const specIndex = sys => { const i = SPECIALTIES.indexOf(sys); if (i >= 0) return i; let h = 0; for (const ch of sys) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+  const dropFor = sys => { const pl = dropPlates(); return pl[(specIndex(sys) + dayNum()) % pl.length]; };
+  const fresh0 = () => ({ agar: 0, copies: {}, fresh: [], pulls: 0, since: {}, goldSinceLegend: 0, buddy: '', x: {}, tickets: {}, freeDay: '' });
   let st = fresh0(), tab = 'plates', plateId = 'blood', pending = null, streak = 0, buddyMood = 'happy', moodTimer = null;
   const extras = () => window.LabExtras || [];
   const save = () => setMeta(KEY, st);
@@ -24,13 +33,13 @@ window.BeeperLab = (() => {
     const since = st.since[pl.id] || 0;
     let pool = rates;
     if (pl.id === 'gold' && st.goldSinceLegend >= GOLD_LEGEND_BY - 1) pool = rates.filter(x => x.m.r === 4);
-    else if (since >= RARE_EVERY - 1 && rates.some(x => x.m.r === 3)) pool = rates.filter(x => x.m.r >= 3);
+    else if (since >= hook('rareEvery', RARE_EVERY) - 1 && rates.some(x => x.m.r === 3)) pool = rates.filter(x => x.m.r >= 3);
     return labPick(pool, x => x.p).m;
   }
   function grant(m, src = 'plate') {
     const before = lv(m.id), had = st.copies[m.id] || 0;
     let overflow = 0;
-    if (had >= DEX_LEVELS[DEX_LEVELS.length - 1]) { overflow = OVERFLOW_AGAR; st.agar += overflow; }
+    if (had >= DEX_LEVELS[DEX_LEVELS.length - 1]) { overflow = hook('overflowAgar', OVERFLOW_AGAR); st.agar += overflow; }
     st.copies[m.id] = had + 1;
     if (!had && !st.fresh.includes(m.id)) st.fresh.push(m.id);
     if (!st.buddy) st.buddy = m.id;
@@ -72,14 +81,16 @@ window.BeeperLab = (() => {
     if (!c) return `<div class="mic-detail"><div class="mic-big v2-big">${dexSVG(m, { silhouette: true })}</div><div class="mic-nick">???</div><p class="small muted">${RARITY[m.r].stars} ${RARITY[m.r].name}. Grows on: ${where}.</p></div>`;
     const facts = m.facts.map((f, i) => i < l
       ? `<li class="v2-fact"><b>Lv ${i + 1} \u00b7 ${DEX_LEVEL_NAMES[i]}</b><br>${f}</li>`
-      : `<li class="v2-fact locked"><b>Lv ${i + 1} \u00b7 ${DEX_LEVEL_NAMES[i]}</b><br><span class="small">Find ${DEX_LEVELS[i] - c} more cop${DEX_LEVELS[i] - c === 1 ? 'y' : 'ies'} to unlock${i === 2 ? ', plus an accessory' : i === 4 ? ', plus a shiny look' : ''}.</span></li>`).join('');
+      : i > l ? '' : `<li class="v2-fact locked"><b>Lv ${i + 1} \u00b7 ${DEX_LEVEL_NAMES[i]}</b><br><span class="small">Find ${DEX_LEVELS[i] - c} more cop${DEX_LEVELS[i] - c === 1 ? 'y' : 'ies'} to unlock${i === 2 ? ', plus an accessory' : i === 4 ? ', plus a shiny look' : ''}.</span></li>`).join('');
+    const later = 4 - l;  // locked facts after the next one, kept to one line so the page stays short
+    const factsAll = facts + (later > 0 ? `<li class="v2-fact locked more small">${later} more fact${later > 1 ? 's' : ''} after that.</li>` : '');
     return `<div class="mic-detail ${RARITY[m.r].cls} v2-page"><div class="mic-big v2-big bob">${dexSVG(m, { level: l, mood: 'joy' })}</div>
       <div class="mic-nick">${m.nick}</div><div class="mic-name"><i>${m.name}</i></div>${rarityBadge(m.r)} ${levelPips(m.id)}
       ${levelBar(m.id)}
       <p class="v2-say">\u201c${m.lines[Math.floor(Math.random() * m.lines.length)]}\u201d</p>
       ${extras().map(e => (e.pageExtra ? e.pageExtra(api, m) : '')).join('')}
       <p class="small muted" style="margin:6px 0 0;text-align:left">Grows on: ${where}</p>
-      <ol class="v2-facts">${facts}</ol></div>`;
+      <ol class="v2-facts">${factsAll}</ol></div>`;
   }
 
   // ---------- Views ----------
@@ -90,23 +101,33 @@ window.BeeperLab = (() => {
       <div class="lh-text"><b>Culture Lab</b><br><span class="small muted">${st.agar} agar${can ? ' \u00b7 <b>enough for a plate</b>' : ` \u00b7 ${cheapest - st.agar} more for a plate`}</span><br><span class="small muted">${owned().length}/${DEX.length} microbes</span></div>
       <span class="lh-go">Open \u203a</span></section>`;
   }
+  const tix = pid => (st.tickets && st.tickets[pid]) || 0;
+  function dropsCard() {
+    const chance = Math.round(hook('dropChance', DROP_CHANCE) * 100), byPlate = {};
+    SPECIALTIES.filter(s => s !== 'Other').forEach(s => { const p = dropFor(s); (byPlate[p.id] = byPlate[p.id] || []).push(s); });
+    return `<details class="v3-drops"><summary class="small"><b>Today\u2019s specialty drops</b> \u00b7 each question has a ${chance}% chance</summary>
+      <ul class="small">${dropPlates().filter(p => byPlate[p.id]).map(p => `<li><b>${p.name}</b>: ${byPlate[p.id].join(', ')}</li>`).join('')}</ul>
+      <p class="small muted" style="margin:4px 0 0">Which specialty drops which plate changes every day.</p></details>`;
+  }
   function platesView() {
     const pl = PLATE_BY_ID[plateId], cost = costOf(pl), rates = ratesOf(pl);
     const since = st.since[pl.id] || 0, hasRare = rates.some(x => x.m.r === 3);
     return `<section class="card">
-      <div class="v3-agar"><div class="lab-top-num">${st.agar} agar</div><span class="small muted">1 per answer, +1 if correct, +3 per 5 in a row</span></div>
-      <div class="v3-plates" role="tablist">${PLATES.map(p => `<button class="v3-plate ${p.id === plateId ? 'on' : ''}" data-action="labPlate" data-v="${p.id}" role="tab" aria-selected="${p.id === plateId}">${plateSVG({ medium: p.medium, colonies: colonyField(p.id.length * 17, 7, p.members.slice(0, 4).map(id => DEX_BY_ID[id].pal)) })}<span>${p.name.replace(' agar', '').replace('Special stains & media', 'Special')}</span><span class="small muted">${costOf(p)} agar</span></button>`).join('')}</div>
+      <div class="v3-agar"><div class="lab-top-num">${st.agar} agar</div><span class="small muted">+${AGAR_RIGHT} for a right answer, +${AGAR_WRONG} for a wrong one, +${STREAK_AGAR} per ${STREAK_EVERY} in a row</span></div>
+      ${st.freeDay !== dayKey() ? `<div class="v3-free"><span class="small"><b>Free plate today.</b> A random plate, on the house.</span><button class="btn primary" data-action="labFreeDaily">Open it</button></div>` : ''}
+      <div class="v3-plates" role="tablist">${PLATES.map(p => `<button class="v3-plate ${p.id === plateId ? 'on' : ''}" data-action="labPlate" data-v="${p.id}" role="tab" aria-selected="${p.id === plateId}">${plateSVG({ medium: p.medium, colonies: colonyField(p.id.length * 17, 7, p.members.slice(0, 4).map(id => DEX_BY_ID[id].pal)) })}<span>${p.name.replace(' agar', '').replace('Special stains & media', 'Special')}</span><span class="small muted">${costOf(p)} agar</span>${tix(p.id) ? `<span class="v3-tix">${tix(p.id)} free</span>` : ''}</button>`).join('')}</div>
     </section>
     <section class="card v3-plate-card">
       <h2>${pl.name} <span class="small muted" style="font-weight:400">\u00b7 ${cost} agar</span></h2>
       <p class="small muted" style="margin:0 0 10px">${pl.note}</p>
       <div class="v3-members">${rates.map(({ m, p }) => { const c = st.copies[m.id]; return `<button class="v3-mem ${c ? '' : 'locked'} ${RARITY[m.r].cls}" data-action="labShow" data-v="${m.id}">${c ? dexSVG(m, { level: lv(m.id) }) : dexSVG(m, { silhouette: true })}<span class="small">${(p * 100).toFixed(p < 0.1 ? 1 : 0)}%</span></button>`; }).join('')}</div>
       <div class="btn-row pl-bank" style="margin-top:14px">
-        <button class="btn primary" data-action="labPull1" ${st.agar >= cost ? '' : 'disabled'}>Open 1<br><span class="small">${cost} agar</span></button>
+        <button class="btn primary" data-action="labPull1" ${tix(pl.id) || st.agar >= cost ? '' : 'disabled'}>Open 1<br><span class="small">${tix(pl.id) ? `free (${tix(pl.id)} left)` : `${cost} agar`}</span></button>
         <button class="btn" data-action="labPull10" ${st.agar >= cost * 9 ? '' : 'disabled'}>Open 10<br><span class="small">${cost * 9} agar${hasRare ? ', \u2605\u2605\u2605+ inside' : ''}</span></button>
       </div>
       ${extras().map(e => (e.plateExtra ? e.plateExtra(api, pl) : '')).join('')}
-      <p class="small muted" style="margin:10px 0 0">${hasRare ? `A \u2605\u2605\u2605 or better at least every ${RARE_EVERY} plates here (${RARE_EVERY - since} to go).` : 'No \u2605\u2605\u2605 guarantee on this plate.'}${pl.id === 'gold' ? ` A \u2605\u2605\u2605\u2605 within ${GOLD_LEGEND_BY - st.goldSinceLegend} golden plates.` : ''} Percentages are each microbe\u2019s chance per plate.</p>
+      ${dropsCard()}
+      <p class="small muted" style="margin:10px 0 0">${hasRare ? `A \u2605\u2605\u2605 or better at least every ${hook('rareEvery', RARE_EVERY)} plates here (${Math.max(1, hook('rareEvery', RARE_EVERY) - since)} to go).` : 'No \u2605\u2605\u2605 guarantee on this plate.'}${pl.id === 'gold' ? ` A \u2605\u2605\u2605\u2605 within ${GOLD_LEGEND_BY - st.goldSinceLegend} golden plates.` : ''} Percentages are each microbe\u2019s chance per plate.</p>
     </section>`;
   }
   // Collection sorting (Kevin, Dec 28): by number, name, rarity, level or kind, with a scientific-name toggle.
@@ -220,6 +241,16 @@ window.BeeperLab = (() => {
   // ---------- Actions ----------
   const baseActions = {
     labTab: el => { tab = el.dataset.v; render(); },
+    labFreeDaily: async () => {
+      if (st.freeDay === dayKey()) return;
+      st.freeDay = dayKey();
+      const pick = dropPlates()[Math.floor(Math.random() * dropPlates().length)];
+      const pl = PLATE_BY_ID[hook('dailyPlate', pick.id)] || pick, n = hook('dailyCount', 1);
+      plateId = pl.id;
+      const results = []; for (let i = 0; i < n; i++) results.push(pullOne(pl));
+      await save(); render();
+      if (n === 1) openSingle(results[0], pl); else openTen(results, pl);
+    },
     labColSort: async el => { colPrefs().sort = el.dataset.v; await save(); render(); },
     labColSci: async () => { const pf = colPrefs(); pf.sci = !pf.sci; await save(); render(); },
     labPlate: el => {
@@ -231,8 +262,10 @@ window.BeeperLab = (() => {
     },
     labPull1: async () => {
       const pl = PLATE_BY_ID[plateId], cost = costOf(pl);
-      if (st.agar < cost) return toast('Not enough agar yet. Do a few more questions!');
-      st.agar -= cost; const res = pullOne(pl); await save(); render(); openSingle(res, pl);
+      if (tix(pl.id)) st.tickets[pl.id] -= 1;
+      else if (st.agar < cost) return toast('Not enough agar yet. Do a few more questions!');
+      else st.agar -= cost;
+      const res = pullOne(pl); await save(); render(); openSingle(res, pl);
     },
     labPull10: async () => {
       const pl = PLATE_BY_ID[plateId], cost = costOf(pl) * 9;
@@ -262,7 +295,8 @@ window.BeeperLab = (() => {
       if (st.fresh.includes(m.id)) { st.fresh = st.fresh.filter(x => x !== m.id); await save(); }
       const c = st.copies[m.id];
       const buddyBtn = c ? (st.buddy === m.id ? '<button class="btn" disabled>Quiz buddy</button>' : `<button class="btn" data-action="labBuddy" data-v="${m.id}">Make quiz buddy</button>`) : '';
-      labModal(`<div class="pop-in">${microbePage(m)}</div><div class="btn-row" style="margin-top:14px">${buddyBtn}<button class="btn" data-action="labClose">Close</button></div>`, 'pl-modal');
+      // Compact sheet (Kevin, Dec 28): the page scrolls inside, and Close stays in view at the top and bottom.
+      labModal(`<div class="mp-sheet pop-in"><button class="mp-x" data-action="labClose" aria-label="Close">\u00d7</button><div class="mp-body">${microbePage(m)}</div><div class="btn-row mp-foot">${buddyBtn}<button class="btn" data-action="labClose">Close</button></div></div>`, 'pl-modal mp-modal');
     },
     labBuddy: async el => { st.buddy = el.dataset.v; await save(); labCloseModal(); render(); toast(`${DEX_BY_ID[el.dataset.v].nick} is your quiz buddy now`); },
     labTest: async () => { st.agar += 100; await save(); render(); },
@@ -285,14 +319,20 @@ window.BeeperLab = (() => {
     get actions() { return Object.assign({}, baseActions, ...extras().map(e => e.actions || {})); },
     async load() { const saved = await getMeta(KEY, null); if (saved) st = { ...fresh0(), ...saved }; },
     onAnswer(info) {
-      let gain = 1 + (info.ok ? 1 : 0);
+      let gain = info.ok ? AGAR_RIGHT : AGAR_WRONG;
       const kept = !info.ok && streak > 0 && hook('keepStreak', false, info, streak);
       streak = info.ok ? streak + 1 : kept ? streak : 0;
       let bonus = kept ? ' (streak saved)' : '';
-      if (info.ok && streak % 5 === 0) { gain += 3; bonus = ` (${streak} in a row, +3)`; }
+      if (info.ok && streak % STREAK_EVERY === 0) { gain += STREAK_AGAR; bonus = ` (${streak} in a row, +${STREAK_AGAR})`; }
       const extra = hook('agarBonus', { n: 0, why: [] }, info, streak);
       gain += extra.n;
       st.agar += gain;
+      let drop = '';
+      const sys = (info.item && info.item.q && info.item.q.system) || 'Other';
+      if (Math.random() < hook('dropChance', DROP_CHANCE)) {
+        const pl = dropFor(sys); st.tickets = st.tickets || {}; st.tickets[pl.id] = (st.tickets[pl.id] || 0) + 1;
+        drop = ` \u00b7 ${sys} dropped a free ${pl.name}!`;
+      }
       extras().forEach(e => e.onAnswer && e.onAnswer(api, info));
       save();
       buddyMood = info.ok ? 'joy' : 'sad';
@@ -301,7 +341,7 @@ window.BeeperLab = (() => {
       if (el) { el.classList.remove('hop', 'droop'); void el.offsetWidth; el.classList.add(info.ok ? 'hop' : 'droop'); }
       clearTimeout(moodTimer);
       moodTimer = setTimeout(() => { buddyMood = 'happy'; }, 4000);
-      toast(`+${gain} agar${bonus}${extra.why.length ? ` (${extra.why.join(', ')})` : ''}`, 1800);
+      toast(`+${gain} agar${bonus}${extra.why.length ? ` (${extra.why.join(', ')})` : ''}${drop}`, drop ? 3200 : 1800);
     },
     homeCard, view,
     afterRender(v) { if (v !== 'lab') labCloseModal(); if (v === 'quiz') placeBuddy(); extras().forEach(e => e.afterRender && e.afterRender(api, v)); },
