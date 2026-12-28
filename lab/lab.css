@@ -115,3 +115,6 @@
 .pl-ten { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .pl-mini { min-width: 0; }
 .lab-modal { background: rgba(12, 17, 16, .92); }
+/* Text inside the light card of a modal stays dark enough to read. */
+.lab-modal .mic-detail .small { color: var(--muted); }
+.lab-modal .mic-detail { color: var(--ink); }
