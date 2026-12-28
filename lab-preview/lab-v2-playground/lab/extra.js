@@ -15,8 +15,16 @@ window.LabExtras = (() => {
     const b = DEX_BY_ID[api.st.buddy];
     return `<section class="card"><h2>Playground</h2>
       <p class="small muted" style="margin:0 0 10px">Tap a microbe to say hi. It tells you something it knows, from the facts you\u2019ve unlocked.</p>
-      <div class="pg-dish" id="pgDish">${mine.map((m, i) => `<button class="pg-mic" data-action="labPoke" data-v="${m.id}" style="--d:${3 + (i % 4)}s" aria-label="${m.nick}">${dexSVG(m, { level: api.lv(m.id) })}</button>`).join('')}</div>
+      <div class="pg-dish" id="pgDish">${mine.map((m, i) => { const [x0, y0] = homeSpot(i, mine.length); return `<button class="pg-mic" data-action="labPoke" data-v="${m.id}" data-i="${i}" data-n="${mine.length}" style="--d:${2.5 + (i % 3) * 0.6}s;left:${x0}%;top:${y0}%" aria-label="${m.nick}">${dexSVG(m, { level: api.lv(m.id) })}</button>`; }).join('')}</div>
       <p class="small muted" style="margin:10px 0 0">${b ? `Your quiz buddy is <b>${b.nick}</b>. It sits on the question screen and cheers you on.` : ''} Change it from any microbe\u2019s page.</p></section>`;
+  }
+  // Each microbe has its own spot (rings around the dish) and wanders a little around it.
+  function homeSpot(i, n) {
+    if (n === 1) return [50, 50];
+    const inner = n > 7 ? Math.min(6, Math.floor(n / 3)) : 0;
+    const ring = i < inner ? 0 : 1, k = ring ? i - inner : i, count = ring ? n - inner : inner;
+    const a = (k / count) * Math.PI * 2 + ring * 0.4, r = ring ? 32 : 14;
+    return [50 + Math.cos(a) * r, 50 + Math.sin(a) * r];
   }
   function scatter() {
     const dish = document.getElementById('pgDish');
@@ -24,9 +32,9 @@ window.LabExtras = (() => {
     const mics = [...dish.querySelectorAll('.pg-mic')];
     mics.forEach(el => {
       if (el.classList.contains('talking')) return;
-      const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * 36;
-      el.style.left = `${50 + Math.cos(a) * r}%`;
-      el.style.top = `${50 + Math.sin(a) * r}%`;
+      const [hx, hy] = homeSpot(Number(el.dataset.i), Number(el.dataset.n));
+      el.style.left = `${hx + (Math.random() - 0.5) * 14}%`;
+      el.style.top = `${hy + (Math.random() - 0.5) * 14}%`;
     });
   }
   function poke(api, id) {
@@ -90,7 +98,7 @@ window.LabExtras = (() => {
   return [
     {
       id: 'playground', label: 'Playground',
-      view: api => { setTimeout(() => { scatter(); if (!wander) wander = setInterval(scatter, 3200); }, 30); return playground(api); },
+      view: api => { setTimeout(() => { scatter(); if (!wander) wander = setInterval(scatter, 4000); }, 400); return playground(api); },
       actions: {
         labPoke: el => poke(BeeperLab.api, el.dataset.v),
         labBuddy: async el => { const api = BeeperLab.api; api.st.buddy = el.dataset.v; await api.save(); labCloseModal(); api.render(); toast(`${DEX_BY_ID[el.dataset.v].nick} is your quiz buddy now`); },
