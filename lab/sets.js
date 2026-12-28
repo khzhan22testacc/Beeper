@@ -22,6 +22,17 @@ window.LabSets = (() => {
     { id: 'myco', name: 'Mycobacteria', why: 'TB, leprosy and the non-tuberculous mycobacteria: slow but steady.', members: ['cordy', 'mbovis', 'mlep', 'mavium', 'mkans', 'mmar', 'mabsc', 'mfort', 'mchel', 'mulcer', 'mhaem', 'mxen'], bonus: { type: 'wrong', n: 1 } },
     { id: 'clost', name: 'Clostridia', why: 'The spore-forming anaerobic rods and their toxins.', members: ['spore', 'perf', 'cbot', 'ctet', 'csept', 'csord'], bonus: { type: 'rare', pct: 50 } },
     { id: 'vhf', name: 'Hemorrhagic fevers', why: 'The viruses that cause bleeding fevers.', members: ['ebola', 'marburg', 'lassa', 'yfv', 'dengue', 'cchf'], bonus: { type: 'freeGold' } },
+    // Round 7 (Kevin, Dec 28: "more sets please"). Each brings a bonus no other set has.
+    { id: 'superbug', name: 'Superbugs', why: 'MRSA, VRE, ESBL, KPC, Acinetobacter and Candida auris: the drug-resistant headliners.', members: ['mrsa', 'vre', 'esbl', 'kpc', 'acin', 'cauris'], bonus: { type: 'refund', pct: 10 } },
+    { id: 'mosq', name: 'Mosquito-borne viruses', why: 'Arboviruses carried by mosquitoes, from dengue to La Crosse.', members: ['dengue', 'zika', 'chik', 'wnv', 'yfv', 'jev', 'eee', 'lacrosse'], bonus: { type: 'life', h: 18 } },
+    { id: 'resp', name: 'Respiratory viruses', why: 'The viruses on a respiratory panel.', members: ['spike', 'flub', 'rsv', 'hmpv', 'paraflu', 'rhino', 'covid', 'adeno'], bonus: { type: 'firstDaily', n: 20 } },
+    { id: 'sti', name: 'Sexually transmitted', why: 'The sexual health clinic regulars.', members: ['gono', 'ctrach', 'twirl', 'trich', 'hsv2', 'hpv', 'mgen', 'hduc'], bonus: { type: 'streakAgar', n: 5 } },
+    { id: 'gi', name: 'Food and water bugs', why: 'Diarrhea from what you ate or drank.', members: ['shig', 'salm', 'campy', 'yent', 'comma', 'vpara', 'noro', 'crypto'], bonus: { type: 'newFind', n: 5 } },
+    { id: 'filaria', name: 'Filarial worms', why: 'Thread-like worms spread by insect bites.', members: ['wuch', 'oncho', 'loa'], bonus: { type: 'dropTwo' } },
+    { id: 'fluke', name: 'Flukes', why: 'Flatworms of the liver, lungs and veins.', members: ['clono', 'fasciola', 'schisto', 'parago'], bonus: { type: 'slots', n: 8 } },
+    { id: 'tape', name: 'Tapeworms', why: 'From pork, beef, fish, dogs and foxes.', members: ['taenia', 'tsag', 'diphyllo', 'hnana', 'echig', 'echim'], bonus: { type: 'levelUp', n: 5 } },
+    { id: 'vaccine', name: 'Vaccine-preventable', why: 'Infections the routine childhood vaccines protect against.', members: ['measles', 'mumps', 'rubella', 'polio', 'pox', 'cdip', 'bpert', 'ctet', 'hemi'], bonus: { type: 'perfect', n: 15 } },
+    { id: 'bioterror', name: 'Category A agents', why: 'The CDC\u2019s highest-priority bioterrorism agents.', members: ['boxcar', 'bubo', 'francis', 'cbot', 'variola', 'ebola'], bonus: { type: 'goldCheap', n: 8 } },
   ].filter(s => s.members.every(id => DEX_BY_ID[id]));
 
   const bonusText = b => ({
@@ -40,6 +51,16 @@ window.LabSets = (() => {
     spawn: () => `A new mission every ${b.min} minutes instead of 2 hours`,
     rare: () => `\u2605\u2605\u2605 and \u2605\u2605\u2605\u2605 microbes ${b.pct}% more likely on every plate`,
     freeGold: () => 'Your free daily plate is always a Golden plate',
+    refund: () => `Each plate you buy has a ${b.pct}% chance to be free`,
+    life: () => `Missions stay open ${b.h} hours instead of 12`,
+    firstDaily: () => `+${b.n} agar for your first right answer each day`,
+    streakAgar: () => `+${b.n} more agar on every 5-in-a-row bonus`,
+    newFind: () => `+${b.n} agar every time you find a new microbe`,
+    dropTwo: () => 'Specialty plate drops come in pairs',
+    slots: () => `Up to ${b.n} missions open at once instead of 6`,
+    levelUp: () => `+${b.n} agar every time a microbe levels up`,
+    perfect: () => `+${b.n} agar for every perfect-fit mission`,
+    goldCheap: () => `The Golden plate costs ${b.n} less`,
   }[b.type] || (() => ''))();
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   const S = api => { const s = api.st; s.x.sets = s.x.sets || { day: '', saver: '', seen: [] }; return s.x.sets; };
@@ -72,10 +93,15 @@ window.LabSets = (() => {
   const ext = {
     id: 'sets', label: 'Sets',
     view,
-    plateCost: (api, cost) => { const off = sum(api, 'cheap', 'n'); return off ? Math.max(5, cost - off) : cost; },
+    plateCost: (api, cost, pl) => { const off = sum(api, 'cheap', 'n') + (pl && pl.id === 'gold' ? sum(api, 'goldCheap', 'n') : 0); return off ? Math.max(5, cost - off) : cost; },
+    refundChance: (api, p) => p + sum(api, 'refund', 'pct') / 100,
+    dropCount: (api, n) => (ofType(api, 'dropTwo').length ? Math.max(n, 2) : n),
+    grantAgar: (api, n, res) => n + (res.isNew ? sum(api, 'newFind', 'n') : 0) + (!res.isNew && res.after > res.before ? sum(api, 'levelUp', 'n') : 0),
     tenCount: (api, n) => n + ofType(api, 'ten').length,
-    agarBonus: (api, v, info) => {
+    agarBonus: (api, v, info, streak) => {
       ofType(api, info.ok ? 'right' : 'wrong').forEach(set => { v.n += set.bonus.n; v.why.push(`${set.name} +${set.bonus.n}`); });
+      if (info.ok && streak && streak % 5 === 0) ofType(api, 'streakAgar').forEach(set => { v.n += set.bonus.n; v.why.push(`${set.name} +${set.bonus.n}`); });
+      if (info.ok && ofType(api, 'firstDaily').length) { const s = S(api); if (s.first !== today()) { s.first = today(); ofType(api, 'firstDaily').forEach(set => { v.n += set.bonus.n; v.why.push(`${set.name} +${set.bonus.n}`); }); } }
       return v;
     },
     keepStreak: (api, v) => {
@@ -109,5 +135,8 @@ window.LabSets = (() => {
     },
   };
   window.LabExtras = (window.LabExtras || []).concat([ext]);
-  return { SETS, missionMult, missionSpeed, spawnEvery, bonusText };
+  const missionLife = (api, base) => { const f = ofType(api, 'life'); return f.length ? Math.max(base, f[0].bonus.h * 3600e3) : base; };
+  const maxOpen = (api, base) => Math.max(base, ...ofType(api, 'slots').map(set => set.bonus.n));
+  const perfectBonus = api => sum(api, 'perfect', 'n');
+  return { SETS, missionMult, missionSpeed, spawnEvery, bonusText, missionLife, maxOpen, perfectBonus };
 })();

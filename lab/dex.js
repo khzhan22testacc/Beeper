@@ -110,7 +110,9 @@ function dexArt(m, { level = 1, mood = 'happy', silhouette = false, cls = '' } =
   let s = `<defs><clipPath id="${uid}c">${shapes}</clipPath>${list.map((sh, i) => `<clipPath id="${uid}c${i}">${sh}</clipPath>`).join('')}<filter id="${uid}f" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="${seed % 97}"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
   if (shiny) s += '<circle cx="60" cy="62" r="56" fill="#FFF3C9" opacity=".6"/><circle cx="60" cy="62" r="44" fill="#FFF3C9" opacity=".6"/>';
   s += silhouette ? '<g>' : `<g filter="url(#${uid}f)">`;
+  const pr = typeof PROP !== 'undefined' && !silhouette ? PROP[m.id] : null;
   if (level >= 3 && d.accBack) s += d.accBack(p);
+  if (pr && pr.at === 'back') s += pr.f(p, d);
   if (d.back) s += d.back;
   // Painter's order: each part gets its fill, its own spots, then its outline, so front parts cover back ones.
   list.forEach((sh, i) => {
@@ -122,12 +124,15 @@ function dexArt(m, { level = 1, mood = 'happy', silhouette = false, cls = '' } =
   s += `<g clip-path="url(#${uid}c)"><ellipse cx="${shx}" cy="${shy}" rx="${(box[2] - box[0]) * 0.15}" ry="${(box[3] - box[1]) * 0.065}" fill="#fff" opacity=".55" transform="rotate(-28 ${shx} ${shy})"/></g>`;
   if (d.front) s += d.front;
   s += dxFace(fx, fy, fs, mood);
-  if (d.ticks !== false && (d.ticks || seed % 2)) s += K.ticks(d.ticks ? d.ticks[0] : 98, d.ticks ? d.ticks[1] : 20, dxShade(b, -0.15));
-  if (level >= 3 && d.acc) { const [t, ax, ay, as, extra] = d.acc; s += ACC[t](ax, ay, as, extra); }
-  if (m.r === 4) s += ACC.crown(d.crown ? d.crown[0] : fx, d.crown ? d.crown[1] : fy - 22 * fs, 0.9);
+  if (pr && pr.at !== 'back') s += pr.f(p, d);
+  if (d.ticks !== false && !(pr && pr.corner) && (d.ticks || seed % 2)) s += K.ticks(d.ticks ? d.ticks[0] : 98, d.ticks ? d.ticks[1] : 20, dxShade(b, -0.15));
+  let acc = d.acc;
+  if (pr && acc && (pr.acc || (pr.head && !['glasses', 'goggles', 'scarf'].includes(acc[0])))) acc = pr.acc === 'glasses' ? ['glasses', fx, fy - 2 * fs, fs] : ['scarf', fx, fy + 15 * fs, fs * 1.1];
+  if (level >= 3 && acc) { const [t, ax, ay, as, extra] = acc; s += ACC[t](ax, ay, as, extra); }
+  if (m.r === 4) s += ACC.crown(d.crown ? d.crown[0] : fx + (pr && pr.head ? 20 * fs : 0), d.crown ? d.crown[1] : fy - 22 * fs, 0.9);
   s += '</g>';
   if (shiny) s += dxSparkle(10, 14, 7) + dxSparkle(110, 104, 6) + dxSparkle(12, 104, 4, '#fff') + dxSparkle(108, 40, 4, '#fff');
-  return `<svg class="mic ${cls} ${silhouette ? 'sil' : ''}" viewBox="0 0 120 120" role="img" aria-label="${silhouette ? 'Not found yet' : `${m.nick}, ${m.name}`}">${s}</svg>`;
+  return `<svg class="mic ${cls} ${silhouette ? 'sil' : `mv-${moveOf(m)}`}" viewBox="0 0 120 120" role="img" aria-label="${silhouette ? 'Not found yet' : `${m.nick}, ${m.name}`}">${s}</svg>`;
 }
 
 // Drawings for each species (v3 style). Each returns body shapes, face spot and extras.
@@ -1841,6 +1846,97 @@ S('zika', 'Zeek', 'Zika virus', 3, 'vicosa', 'travel', '|vir|rna|skin cns|preg|v
   'I\u2019m usually mild, but in pregnancy I can cause microcephaly.',
   'Treatment is supportive; pregnant travellers are advised to avoid areas with me.',
   'I\u2019m named after the Zika forest in Uganda, where I was found in 1947.']);
+
+// ---- Round 8 (Kevin, Dec 28): a signature prop for look-alikes, tied to each one's best-known fact. ----
+// at: 'back' draws behind the body, otherwise in front after the face. head: sits on top of the head, so the
+// level-3 accessory moves to a scarf instead of a hat.
+const PR = {
+  top: d => d.face[1] - 22 * d.face[2],
+  ears(d, kind, col, inner) {
+    const [fx] = d.face, s = d.face[2], y = PR.top(d) + 6 * s, dx = 12 * s;
+    if (kind === 'rabbit') return [-1, 1].map(k => `<g transform="rotate(${k * 14} ${fx + k * dx} ${y})"><ellipse cx="${fx + k * dx}" cy="${y - 16 * s}" rx="${5.5 * s}" ry="${16 * s}" fill="${col}" stroke="${dxShade(col, -0.32)}" stroke-width="1.8"/><ellipse cx="${fx + k * dx}" cy="${y - 15 * s}" rx="${2.6 * s}" ry="${11 * s}" fill="${inner}"/></g>`).join('');
+    if (kind === 'cat') return [-1, 1].map(k => `<path d="M${fx + k * (dx - 7 * s)} ${y + 2 * s} L ${fx + k * (dx + 2 * s)} ${y - 15 * s} L ${fx + k * (dx + 8 * s)} ${y + 3 * s} Z" fill="${col}" stroke="${dxShade(col, -0.32)}" stroke-width="1.8" stroke-linejoin="round"/><path d="M${fx + k * (dx - 3 * s)} ${y + 1 * s} L ${fx + k * (dx + 2 * s)} ${y - 9 * s} L ${fx + k * (dx + 5 * s)} ${y + 1 * s} Z" fill="${inner}"/>`).join('');
+    // cow: floppy sideways ears
+    return [-1, 1].map(k => `<ellipse cx="${fx + k * (dx + 10 * s)}" cy="${y + 2 * s}" rx="${9 * s}" ry="${4.5 * s}" transform="rotate(${k * 20} ${fx + k * (dx + 10 * s)} ${y + 2 * s})" fill="${col}" stroke="${dxShade(col, -0.32)}" stroke-width="1.8"/><ellipse cx="${fx + k * (dx + 10 * s)}" cy="${y + 2 * s}" rx="${5 * s}" ry="${2.2 * s}" transform="rotate(${k * 20} ${fx + k * (dx + 10 * s)} ${y + 2 * s})" fill="${inner}"/>`).join('');
+  },
+  badge(x, y, txt, fill, ink = '#3B3346') { return `<g transform="translate(${x} ${y})"><circle r="10" fill="${fill}" stroke="${dxShade(fill, -0.35)}" stroke-width="1.8"/><text y="4.6" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-weight="800" font-size="13" fill="${ink}">${txt}</text></g>`; },
+  dots(d, n, col, r = 2.4, seed = 3) { const [x0, y0, x1, y1] = d.box || [20, 20, 100, 100], rnd = dxRand(seed), [fx, fy, fs] = d.face; let s = ''; for (let i = 0, t = 0; i < n && t < 80; t++) { const x = x0 + 6 + rnd() * (x1 - x0 - 12), y = y0 + 6 + rnd() * (y1 - y0 - 12); if (Math.hypot(x - fx, y - fy) < 15 * fs) continue; s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * (0.7 + rnd() * 0.6)).toFixed(1)}" fill="${col}" stroke="${dxShade(col, -0.3)}" stroke-width=".8"/>`; i++; } return s; },
+  cheeks(d, col, rx = 7, ry = 5, op = 0.8) { const [fx, fy, s] = d.face; return [-1, 1].map(k => `<ellipse cx="${fx + k * 13 * s}" cy="${fy + 5 * s}" rx="${rx * s}" ry="${ry * s}" fill="${col}" opacity="${op}"/>`).join(''); },
+  feather(x, y, rot, a, b) { return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 0 C -7 -8, -6 -22, 0 -30 C 6 -22, 7 -8, 0 0 Z" fill="${a}" stroke="${dxShade(a, -0.35)}" stroke-width="1.5"/><path d="M0 -4 C -3 -12, -3 -20, 0 -26" stroke="${b}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0 2 L 0 -28" stroke="${dxShade(a, -0.4)}" stroke-width="1"/></g>`; },
+  bug(x, y, s, col, legs = 6) { let l = ''; for (let i = 0; i < legs / 2; i++) { const yy = -2 + i * 2.6; l += `<path d="M-4 ${yy} l -5 ${-1 + i * 1.5}" /><path d="M4 ${yy} l 5 ${-1 + i * 1.5}"/>`; } return `<g transform="translate(${x} ${y}) scale(${s})"><g stroke="${dxShade(col, -0.4)}" stroke-width="1.2" stroke-linecap="round">${l}</g><ellipse rx="5" ry="6.5" fill="${col}" stroke="${dxShade(col, -0.4)}" stroke-width="1.2"/><circle cy="-7.5" r="2.8" fill="${col}" stroke="${dxShade(col, -0.4)}" stroke-width="1.2"/></g>`; },
+};
+const PROP = {
+  // Rods and coccobacilli
+  francis: { head: true, f: (p, d) => PR.ears(d, 'rabbit', p.b, '#F9C7D3') },
+  brucella: { head: true, f: (p, d) => { const [fx] = d.face, s = d.face[2], y = PR.top(d) + 6 * s; return [-1, 1].map(k => `<path d="M${fx + k * 8 * s} ${y} C ${fx + k * 10 * s} ${y - 14 * s}, ${fx + k * 24 * s} ${y - 16 * s}, ${fx + k * 26 * s} ${y - 6 * s}" stroke="#B9A07A" stroke-width="${5 * s}" fill="none" stroke-linecap="round"/><path d="M${fx + k * 8 * s} ${y} C ${fx + k * 10 * s} ${y - 14 * s}, ${fx + k * 24 * s} ${y - 16 * s}, ${fx + k * 26 * s} ${y - 6 * s}" stroke="#E8DCC4" stroke-width="${2.6 * s}" fill="none" stroke-linecap="round"/>`).join(''); } },
+  bhens: { head: true, f: (p, d) => PR.ears(d, 'cat', '#9A8B82', '#F9C7D3') },
+  bquin: { f: (p, d) => PR.bug(100, 26, 1.1, '#C9B79C') },
+  pasty: { f: () => `<g transform="translate(98 94)" fill="#8A6A5A">${[[-6, -7], [-2, -10], [2, -10], [6, -7]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.3" ry="3"/>`).join('')}<path d="M-6 0 C -6 -6, 6 -6, 6 0 C 6 4, -6 4, -6 0 Z"/></g>` },
+  capno: { f: (p, d) => { const [fx, fy, s] = d.face; const y = fy + 15 * s; return `<path d="M${fx - 18 * s} ${y - 2 * s} Q ${fx} ${y + 6 * s} ${fx + 18 * s} ${y - 2 * s}" stroke="#D9534F" stroke-width="${5 * s}" fill="none" stroke-linecap="round"/><circle cx="${fx}" cy="${y + 6 * s}" r="${4 * s}" fill="#F7CF5A" stroke="#C49A2A" stroke-width="1.4"/>`; } },
+  kking: { f: (p, d) => { const [fx, fy, s] = d.face; const y = fy + 9 * s; return `<path d="M${fx - 11 * s} ${y} Q ${fx} ${y + 4 * s} ${fx + 11 * s} ${y} L ${fx + 8 * s} ${y + 13 * s} Q ${fx} ${y + 18 * s} ${fx - 8 * s} ${y + 13 * s} Z" fill="#fff" stroke="#9AB6D9" stroke-width="1.6"/><path d="M${fx} ${y + 11 * s} l -2.6 -2.6 a 1.7 1.7 0 0 1 2.6 -2.2 a 1.7 1.7 0 0 1 2.6 2.2 z" fill="#F58FA8"/>`; } },
+  prot: { at: 'back', f: (p, d) => [30, 42, 54].map((r, i) => `<circle cx="60" cy="63" r="${r}" fill="none" stroke="${p.d}" stroke-width="1.6" opacity="${0.5 - i * 0.13}" stroke-dasharray="5 4"/>`).join('') },
+  pvulg: { at: 'back', f: (p, d) => [30, 42, 54].map((r, i) => `<ellipse cx="60" cy="63" rx="${r + 4}" ry="${r - 6}" fill="none" stroke="${p.d}" stroke-width="1.6" opacity="${0.5 - i * 0.13}" stroke-dasharray="3 5"/>`).join('') },
+  serratia: { f: () => [[16, 30, 5], [104, 96, 4], [22, 100, 3.5], [100, 30, 3]].map(([x, y, r]) => `<path d="M${x} ${y - r * 1.8} Q ${x + r} ${y - r * 0.4} ${x} ${y + r} Q ${x - r} ${y - r * 0.4} ${x} ${y - r * 1.8} Z" fill="#E0414F" stroke="#A82634" stroke-width="1"/>`).join('') },
+  salty: { head: true, f: (p, d) => { const [fx] = d.face, s = d.face[2], y = PR.top(d) + 9 * s; return `<path d="M${fx - 20 * s} ${y} Q ${fx} ${y - 22 * s} ${fx + 20 * s} ${y} Z" fill="#FFF7E8" stroke="#D9B98C" stroke-width="1.6"/><path d="M${fx - 20 * s} ${y} q -4 8 -2 14 M${fx + 20 * s} ${y} q 4 8 2 14" stroke="#F2A0B5" stroke-width="2.4" fill="none" stroke-linecap="round"/>` + PR.dots(d, 4, '#F7A6B8', 1.8, 11); } },
+  yent: { f: () => `<g transform="translate(101 25)" stroke="#7FB8E6" stroke-width="2.2" stroke-linecap="round">${[0, 60, 120].map(a => `<g transform="rotate(${a})"><line x1="0" y1="-9" x2="0" y2="9"/><path d="M-3 -6 L 0 -3.5 L 3 -6 M-3 6 L 0 3.5 L 3 6" fill="none"/></g>`).join('')}</g>` },
+  // Lives only inside cells
+  cpsit: { head: true, f: (p, d) => PR.feather(d.face[0] + 6, PR.top(d) + 12, 18, '#5CC08A', '#E8505B') },
+  coxiel: { head: true, f: (p, d) => PR.ears(d, 'cow', '#F4EDE4', '#F7B8C4') + `<ellipse cx="${d.face[0] + 18}" cy="${d.face[1] + 16}" rx="7" ry="5" fill="#5A4A44" opacity=".55"/>` },
+  rick: { f: (p, d) => PR.bug(100, 28, 1, '#8C5A3C', 8) + PR.dots(d, 6, '#E8505B', 2, 5) },
+  ehrli: { f: () => ACC.star(100, 26, 1) },
+  ctrach: { f: (p, d) => { const [fx, fy, s] = d.face; return `<path d="M${fx - 22 * s} ${fy - 10 * s} L ${fx + 18 * s} ${fy - 8 * s}" stroke="#3B3346" stroke-width="1.6"/><ellipse cx="${fx + 7 * s}" cy="${fy - 1.5 * s}" rx="${5.5 * s}" ry="${5 * s}" fill="#3B3346"/>`; } },
+  cpneu: { f: (p, d) => ACC.scarf(d.face[0], d.face[1] + 15 * d.face[2], d.face[2] * 1.1) },
+  // Viruses
+  hepa: { f: () => PR.badge(98, 24, 'A', '#F7CF5A') }, hepb: { f: () => PR.badge(98, 24, 'B', '#9AD1F5') },
+  hepc: { f: () => PR.badge(98, 24, 'C', '#B9E3A0') }, hepd: { f: () => PR.badge(98, 24, 'D', '#E3B9F5') }, hepe: { f: () => PR.badge(98, 24, 'E', '#F5B99A') },
+  ebv: { f: () => `<g transform="translate(100 96) rotate(-15)"><path d="M-8 0 Q -4 -6 0 -2 Q 4 -6 8 0 Q 4 6 0 5 Q -4 6 -8 0 Z" fill="#F0607A" stroke="#B83A52" stroke-width="1.3"/><path d="M-8 0 Q 0 2 8 0" stroke="#B83A52" stroke-width="1" fill="none"/></g>` },
+  hsv: { f: (p, d) => { const [fx, fy, s] = d.face; return [[9, 6, 2.4], [11.5, 8.5, 1.8], [8, 9.5, 1.6]].map(([x, y, r]) => `<circle cx="${fx + x * s}" cy="${fy + y * s}" r="${r * s}" fill="#F7D6DB" stroke="#E0607A" stroke-width="1"/>`).join(''); } },
+  pox: { f: () => `<path d="M18 46 Q 60 70 102 46" stroke="#F4A6B4" stroke-width="9" fill="none" opacity=".55" stroke-linecap="round"/>` + [24, 36, 48, 60, 72, 84, 96].map((x, i) => `<circle cx="${x}" cy="${46 + Math.sin((x - 18) / 84 * Math.PI) * 12}" r="${2.6 + (i % 2)}" fill="#FFF3F5" stroke="#E0607A" stroke-width="1.2"/>`).join('') },
+  measles: { f: (p, d) => PR.dots(d, 9, '#E8505B', 2.4, 7) },
+  mumps: { f: (p, d) => PR.cheeks(d, '#F7B6C6', 10, 7, 0.95) },
+  parvo: { f: (p, d) => PR.cheeks(d, '#E8384F', 8, 6, 0.75) },
+  rhino: { f: () => `<g transform="translate(20 96) rotate(-12)"><path d="M-10 -8 L 8 -10 L 10 8 L -8 10 Z" fill="#fff" stroke="#B8C4CF" stroke-width="1.5"/><path d="M-6 -9 Q -2 -16 2 -9" stroke="#B8C4CF" stroke-width="1.5" fill="#fff"/></g>` },
+  rsv: { at: 'back', f: p => `<circle cx="22" cy="40" r="14" fill="${p.b}" stroke="${p.d}" stroke-width="2"/><circle cx="98" cy="40" r="12" fill="${p.b}" stroke="${p.d}" stroke-width="2"/>` + dxFace(22, 41, 0.42, 'sleepy') + dxFace(98, 41, 0.38, 'joy') },
+  hpv: { f: (p, d) => { const [x0, y0, x1] = d.box; return [0.25, 0.4, 0.6, 0.75].map((t, i) => `<circle cx="${x0 + (x1 - x0) * t}" cy="${y0 + 8 + (i % 2) * 3}" r="${4 + (i % 2)}" fill="${p.s}" stroke="${p.d}" stroke-width="1.4"/>`).join(''); } },
+  mollus: { f: (p, d) => `<circle cx="60" cy="44" r="6" fill="${p.l}" stroke="${p.d}" stroke-width="1.6"/><circle cx="60" cy="44" r="2" fill="${p.d}"/>` },
+  dengue: { at: 'back', f: () => PR.wings() }, yfv: { at: 'back', f: () => PR.wings() }, zika: { at: 'back', f: () => PR.wings() },
+  bkv: { f: () => `<g transform="translate(99 26)"><path d="M-6 -9 C 4 -12, 10 -4, 8 4 C 6 11, -4 12, -7 6 C -9 2, -2 1, -2 -2 C -2 -5, -10 -6, -6 -9 Z" fill="#E9967A" stroke="#B5634A" stroke-width="1.6"/></g>` },
+  // Mycobacteria
+  cordy: { at: 'back', f: p => K.wave(8, 102, 104, 5, 6, dxShade(p.b, -0.25), 3.2) + K.wave(8, 102, 104, 5, 6, p.l, 1.4) },
+  mlep: { f: (p, d) => { const [x0, y0, x1, y1] = d.box, cx = (x0 + x1) / 2, w = (x1 - x0) / 2; return [0, 1, 2, 3].map(i => `<path d="M${cx - w * (0.85 - i * 0.04)} ${y0 + 12 + i * 5} Q ${cx} ${y0 - 4 + i * 5} ${cx + w * (0.85 - i * 0.04)} ${y0 + 12 + i * 5}" stroke="#A58A6E" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>`).join(''); } },
+  mmar: { at: 'back', f: (p, d) => { const [x0, y0, x1] = d.box, cx = (x0 + x1) / 2; return `<path d="M${cx - 10} ${y0 + 4} Q ${cx} ${y0 - 14} ${cx + 12} ${y0 + 4} Z" fill="#7FC4E8" stroke="#4E8FB5" stroke-width="1.6"/><path d="M${x0 + 2} ${63} L ${x0 - 12} ${50} L ${x0 - 10} ${63} L ${x0 - 12} ${76} Z" fill="#7FC4E8" stroke="#4E8FB5" stroke-width="1.6"/>`; } },
+  mavium: { f: () => PR.feather(102, 46, 25, '#C9D3DD', '#8A99A8') },
+  // Candida
+  cauris: { f: () => `<g transform="translate(100 30)"><path d="M-4 -10 C 8 -12, 10 2, 4 6 C 1 8, 2 12, -2 12 C -6 12, -8 8, -6 4 C -10 0, -12 -8, -4 -10 Z" fill="#F7C9B0" stroke="#C48A6A" stroke-width="1.6"/><path d="M-2 -5 C 3 -6, 4 0, 0 2" stroke="#C48A6A" stroke-width="1.4" fill="none"/></g>` },
+  sacch: { head: true, f: (p, d) => { const [fx] = d.face, s = d.face[2], y = PR.top(d) + 6 * s; return `<rect x="${fx - 12 * s}" y="${y - 6 * s}" width="${24 * s}" height="${8 * s}" rx="2" fill="#fff" stroke="#B8C4CF" stroke-width="1.5"/>` + [-8, 0, 8].map(k => `<circle cx="${fx + k * s}" cy="${y - 11 * s}" r="${7 * s}" fill="#fff" stroke="#B8C4CF" stroke-width="1.5"/>`).join('') + `<rect x="${fx - 11 * s}" y="${y - 8 * s}" width="${22 * s}" height="5" fill="#fff"/>`; } },
+  ckru: { f: () => `<g transform="translate(100 28)"><path d="M0 -11 L 9 -7 C 9 3, 5 8, 0 11 C -5 8, -9 3, -9 -7 Z" fill="#9AB6D9" stroke="#5F7FA8" stroke-width="1.6"/><path d="M-3.5 0 L -1 3 L 4 -3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></g>` },
+};
+PR.wings = () => [-1, 1].map(k => `<ellipse cx="${60 + k * 30}" cy="30" rx="22" ry="10" transform="rotate(${k * -25} ${60 + k * 30} 30)" fill="#E6F2FA" opacity=".85" stroke="#9AB6CC" stroke-width="1.4"/>`).join('');
+PROP.cpneu.acc = 'glasses';
+['bquin', 'yent', 'rick', 'ehrli', 'hepa', 'hepb', 'hepc', 'hepd', 'hepe', 'bkv', 'cauris', 'ckru'].forEach(id => { PROP[id].corner = true; });
+
+// ---- Round 8 (Kevin, Dec 28): idle moves that suit each microbe, not just one bounce for all. ----
+// By shape and kind first (spirochetes corkscrew, vibrios dart, yeasts bud, viruses drift...), then a clinical
+// trait where one fits: tetanus goes rigid, botulism and polio go floppy, pertussis coughs, malaria has rigors,
+// herpesviruses hide and peek out (latency), rotavirus rolls like a wheel, Giardia falls like a leaf.
+const MOVE_ID = {
+  chilly: 'tumble', noro: 'tumble', prot: 'swarm', pvulg: 'swarm', ctet: 'rigid', cbot: 'flop', polio: 'flop', evd68: 'flop',
+  bpert: 'cough', paraflu: 'cough', cdip: 'cough', perf: 'puff', spore: 'shiver', bullet: 'jerk', trich: 'jerk', leafy: 'leaf',
+  enta: 'ooze', acanth: 'ooze', balam: 'ooze', naegleria: 'swim', hsv: 'peek', hsv2: 'peek', cmv: 'peek', ebv: 'peek', hhv6: 'peek',
+  hhv8: 'peek', pox: 'peek', retro: 'peek', rota: 'roll', ringo: 'rigor', pvivax: 'rigor', povale: 'rigor', pmal: 'rigor',
+  pknow: 'rigor', babesia: 'rigor', bubo: 'hop', rtyph: 'hop', francis: 'hop', brucella: 'hop', kitty: 'pounce', bhens: 'pounce',
+  mmar: 'swim', anisakis: 'swim', diphyllo: 'swim', vpara: 'swim', rhino: 'sneeze', corky: 'corkscrew', mucy: 'squish', kpc: 'squish',
+  dengue: 'flutter', zika: 'flutter', yfv: 'flutter', chik: 'flutter', wnv: 'flutter', jev: 'flutter', eee: 'flutter', lacrosse: 'flutter',
+};
+const MOVE_SH = { cocci: 'jiggle', rods: 'scoot', coccobacilli: 'jiggle', curved: 'dart', spiral: 'corkscrew', intra: 'peek', acidfast: 'slow',
+  nowall: 'squish', branch: 'sway', yeast: 'bud', mould: 'sway', dimorphic: 'squish', worm: 'slither', protozoan: 'swim', mite: 'scuttle', insect: 'scuttle' };
+function moveOf(m) {
+  if (MOVE_ID[m.id]) return MOVE_ID[m.id];
+  const t = window.LabTraits && LabTraits.tr ? (() => { try { return LabTraits.tr(m.id); } catch (e) { return null; } })() : null;
+  if (!t) return 'jiggle';
+  if (t.k === 'vir') return 'drift';
+  return MOVE_SH[t.sh] || (t.k === 'fun' ? 'bud' : t.k === 'par' ? 'peek' : 'jiggle');
+}
 
 const DEX_LEVELS = [1, 3, 6, 10, 15];
 const DEX_LEVEL_NAMES = ['Meet me', 'Under the microscope', 'On the wards', 'How I\u2019m treated', 'Claim to fame'];

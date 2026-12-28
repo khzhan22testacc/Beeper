@@ -232,9 +232,71 @@ body .fx { z-index: 50; }
 /* ---- Microbes dance a little (Dec 28) ---- */
 @keyframes mic-dance { 0%, 100% { transform: translateY(0) rotate(0) scale(1, 1); } 20% { transform: translateY(-3px) rotate(-4deg) scale(.98, 1.03); } 40% { transform: translateY(0) rotate(0) scale(1.03, .97); } 60% { transform: translateY(-3px) rotate(4deg) scale(.98, 1.03); } 80% { transform: translateY(0) rotate(0) scale(1.02, .98); } }
 :is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic, .ms-opt .mic, .ms-mic .mic, .v2-homebuddy .mic, .pl-mini.open .pop-in .mic, .sw-slide .mic-big .mic { animation: mic-dance 2.6s ease-in-out infinite; transform-origin: 50% 85%; }
-:is(.dex-cell, .v3-mem, .set-mem, .ms-opt, .pl-mini):nth-child(2n) .mic { animation-duration: 3.1s; animation-delay: -1.1s; }
+:is(.dex-cell, .v3-mem, .set-mem, .ms-opt, .pl-mini):nth-child(2n) .mic { animation-delay: -1.1s; }
 :is(.dex-cell, .v3-mem, .set-mem, .ms-opt, .pl-mini):nth-child(3n) .mic { animation-delay: -.6s; }
-:is(.dex-cell, .v3-mem, .set-mem, .ms-opt, .pl-mini):nth-child(5n) .mic { animation-duration: 2.2s; animation-delay: -1.7s; }
+:is(.dex-cell, .v3-mem, .set-mem, .ms-opt, .pl-mini):nth-child(5n) .mic { animation-delay: -1.7s; }
+
+/* Round 8: idle moves by shape and clinical trait (see moveOf in dex.js), in the same places as the dance above. */
+@keyframes mv-jiggle { 0%,100%{transform:scale(1,1)}15%{transform:scale(1.06,.94)}30%{transform:scale(.95,1.05)}45%{transform:scale(1.03,.97)}60%{transform:scale(1,1)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-jiggle, .ms-opt .mic.mv-jiggle, .ms-mic .mic.mv-jiggle, .v2-homebuddy .mic.mv-jiggle, .pl-mini.open .pop-in .mic.mv-jiggle, .sw-slide .mic.mv-jiggle-big .mic.mv-jiggle { animation-name: mv-jiggle; animation-duration: 1.6s; }
+@keyframes mv-scoot { 0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-3deg)}50%{transform:translateX(0) rotate(0)}75%{transform:translateX(3px) rotate(3deg)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-scoot, .ms-opt .mic.mv-scoot, .ms-mic .mic.mv-scoot, .v2-homebuddy .mic.mv-scoot, .pl-mini.open .pop-in .mic.mv-scoot, .sw-slide .mic.mv-scoot-big .mic.mv-scoot { animation-name: mv-scoot; animation-duration: 2.4s; }
+@keyframes mv-corkscrew { 0%,100%{transform:rotate(-9deg) skewX(8deg)}50%{transform:rotate(9deg) skewX(-8deg)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-corkscrew, .ms-opt .mic.mv-corkscrew, .ms-mic .mic.mv-corkscrew, .v2-homebuddy .mic.mv-corkscrew, .pl-mini.open .pop-in .mic.mv-corkscrew, .sw-slide .mic.mv-corkscrew-big .mic.mv-corkscrew { animation-name: mv-corkscrew; animation-duration: 1s; }
+@keyframes mv-dart { 0%,58%,100%{transform:translateX(0)}64%{transform:translateX(7px) rotate(4deg)}70%{transform:translateX(-5px) rotate(-3deg)}78%{transform:translateX(2px)}86%{transform:translateX(0)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-dart, .ms-opt .mic.mv-dart, .ms-mic .mic.mv-dart, .v2-homebuddy .mic.mv-dart, .pl-mini.open .pop-in .mic.mv-dart, .sw-slide .mic.mv-dart-big .mic.mv-dart { animation-name: mv-dart; animation-duration: 2.8s; }
+@keyframes mv-swim { 0%,100%{transform:translateX(-4px) rotate(-6deg)}50%{transform:translateX(4px) rotate(6deg)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-swim, .ms-opt .mic.mv-swim, .ms-mic .mic.mv-swim, .v2-homebuddy .mic.mv-swim, .pl-mini.open .pop-in .mic.mv-swim, .sw-slide .mic.mv-swim-big .mic.mv-swim { animation-name: mv-swim; animation-duration: 2.2s; }
+@keyframes mv-jerk { 0%,20%,50%,100%{transform:translate(0,0) rotate(0)}8%{transform:translate(2px,-2px) rotate(7deg)}12%{transform:translate(-2px,1px) rotate(-7deg)}16%{transform:translate(1px,0) rotate(3deg)}54%{transform:translate(-2px,-1px) rotate(-8deg)}58%{transform:translate(1px,0) rotate(4deg)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-jerk, .ms-opt .mic.mv-jerk, .ms-mic .mic.mv-jerk, .v2-homebuddy .mic.mv-jerk, .pl-mini.open .pop-in .mic.mv-jerk, .sw-slide .mic.mv-jerk-big .mic.mv-jerk { animation-name: mv-jerk; animation-duration: 2s; }
+@keyframes mv-leaf { 0%,100%{transform:translate(-4px,-3px) rotate(-14deg)}50%{transform:translate(4px,2px) rotate(14deg)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-leaf, .ms-opt .mic.mv-leaf, .ms-mic .mic.mv-leaf, .v2-homebuddy .mic.mv-leaf, .pl-mini.open .pop-in .mic.mv-leaf, .sw-slide .mic.mv-leaf-big .mic.mv-leaf { animation-name: mv-leaf; animation-duration: 3.2s; }
+@keyframes mv-ooze { 0%,100%{transform:translateX(-2px) scale(1.07,.93)}50%{transform:translateX(2px) scale(.94,1.06)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-ooze, .ms-opt .mic.mv-ooze, .ms-mic .mic.mv-ooze, .v2-homebuddy .mic.mv-ooze, .pl-mini.open .pop-in .mic.mv-ooze, .sw-slide .mic.mv-ooze-big .mic.mv-ooze { animation-name: mv-ooze; animation-duration: 3.4s; }
+@keyframes mv-slither { 0%,100%{transform:translateX(-3px) skewX(-10deg)}50%{transform:translateX(3px) skewX(10deg)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-slither, .ms-opt .mic.mv-slither, .ms-mic .mic.mv-slither, .v2-homebuddy .mic.mv-slither, .pl-mini.open .pop-in .mic.mv-slither, .sw-slide .mic.mv-slither-big .mic.mv-slither { animation-name: mv-slither; animation-duration: 1.8s; }
+@keyframes mv-scuttle { 0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-3px) rotate(-2deg)}40%{transform:translateX(-1px)}60%{transform:translateX(3px) rotate(2deg)}80%{transform:translateX(1px)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-scuttle, .ms-opt .mic.mv-scuttle, .ms-mic .mic.mv-scuttle, .v2-homebuddy .mic.mv-scuttle, .pl-mini.open .pop-in .mic.mv-scuttle, .sw-slide .mic.mv-scuttle-big .mic.mv-scuttle { animation-name: mv-scuttle; animation-duration: .9s; }
+@keyframes mv-bud { 0%,100%{transform:scale(1)}40%{transform:scale(1.07)}55%{transform:scale(.97)}70%{transform:scale(1.02)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-bud, .ms-opt .mic.mv-bud, .ms-mic .mic.mv-bud, .v2-homebuddy .mic.mv-bud, .pl-mini.open .pop-in .mic.mv-bud, .sw-slide .mic.mv-bud-big .mic.mv-bud { animation-name: mv-bud; animation-duration: 2.6s; }
+@keyframes mv-sway { 0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-sway, .ms-opt .mic.mv-sway, .ms-mic .mic.mv-sway, .v2-homebuddy .mic.mv-sway, .pl-mini.open .pop-in .mic.mv-sway, .sw-slide .mic.mv-sway-big .mic.mv-sway { animation-name: mv-sway; animation-duration: 3.6s; }
+@keyframes mv-drift { 0%,100%{transform:translateY(-4px) rotate(-6deg)}50%{transform:translateY(2px) rotate(6deg)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-drift, .ms-opt .mic.mv-drift, .ms-mic .mic.mv-drift, .v2-homebuddy .mic.mv-drift, .pl-mini.open .pop-in .mic.mv-drift, .sw-slide .mic.mv-drift-big .mic.mv-drift { animation-name: mv-drift; animation-duration: 3.8s; }
+@keyframes mv-peek { 0%,62%,100%{transform:translateY(0) scale(1)}74%,82%{transform:translateY(10px) scale(.6)}92%{transform:translateY(-3px) scale(1.04)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-peek, .ms-opt .mic.mv-peek, .ms-mic .mic.mv-peek, .v2-homebuddy .mic.mv-peek, .pl-mini.open .pop-in .mic.mv-peek, .sw-slide .mic.mv-peek-big .mic.mv-peek { animation-name: mv-peek; animation-duration: 4.6s; }
+@keyframes mv-slow { 0%,100%{transform:translateY(0)}50%{transform:translateY(-2px) rotate(1deg)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-slow, .ms-opt .mic.mv-slow, .ms-mic .mic.mv-slow, .v2-homebuddy .mic.mv-slow, .pl-mini.open .pop-in .mic.mv-slow, .sw-slide .mic.mv-slow-big .mic.mv-slow { animation-name: mv-slow; animation-duration: 5.6s; }
+@keyframes mv-squish { 0%,100%{transform:scale(1.09,.91)}50%{transform:scale(.92,1.08)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-squish, .ms-opt .mic.mv-squish, .ms-mic .mic.mv-squish, .v2-homebuddy .mic.mv-squish, .pl-mini.open .pop-in .mic.mv-squish, .sw-slide .mic.mv-squish-big .mic.mv-squish { animation-name: mv-squish; animation-duration: 2.2s; }
+@keyframes mv-tumble { 0%,62%{transform:rotate(0)}82%{transform:rotate(220deg) translateY(-3px)}100%{transform:rotate(360deg)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-tumble, .ms-opt .mic.mv-tumble, .ms-mic .mic.mv-tumble, .v2-homebuddy .mic.mv-tumble, .pl-mini.open .pop-in .mic.mv-tumble, .sw-slide .mic.mv-tumble-big .mic.mv-tumble { animation-name: mv-tumble; animation-duration: 4.2s; }
+@keyframes mv-swarm { 0%,100%{transform:scale(1) translate(0,0)}25%{transform:scale(1.07) translate(-2px,1px)}50%{transform:scale(1.02) translate(1px,-1px)}75%{transform:scale(1.08) translate(2px,1px)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-swarm, .ms-opt .mic.mv-swarm, .ms-mic .mic.mv-swarm, .v2-homebuddy .mic.mv-swarm, .pl-mini.open .pop-in .mic.mv-swarm, .sw-slide .mic.mv-swarm-big .mic.mv-swarm { animation-name: mv-swarm; animation-duration: 2s; }
+@keyframes mv-rigid { 0%,74%,100%{transform:rotate(0) scale(1,1)}76%{transform:rotate(-3deg) scale(1.03,.97)}78%{transform:rotate(3deg) scale(1.03,.97)}80%{transform:rotate(-2deg) scale(1.02,.98)}84%{transform:rotate(0) scale(1,1)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-rigid, .ms-opt .mic.mv-rigid, .ms-mic .mic.mv-rigid, .v2-homebuddy .mic.mv-rigid, .pl-mini.open .pop-in .mic.mv-rigid, .sw-slide .mic.mv-rigid-big .mic.mv-rigid { animation-name: mv-rigid; animation-duration: 3.2s; }
+@keyframes mv-flop { 0%,100%{transform:rotate(0) translateY(0) scale(1,1)}35%,60%{transform:rotate(9deg) translateY(4px) scale(1.03,.92)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-flop, .ms-opt .mic.mv-flop, .ms-mic .mic.mv-flop, .v2-homebuddy .mic.mv-flop, .pl-mini.open .pop-in .mic.mv-flop, .sw-slide .mic.mv-flop-big .mic.mv-flop { animation-name: mv-flop; animation-duration: 4.4s; }
+@keyframes mv-cough { 0%,40%,100%{transform:translateY(0) scale(1,1)}5%{transform:translateY(-5px) scale(.97,1.03)}10%{transform:translateY(0) scale(1.04,.96)}15%{transform:translateY(-5px) scale(.97,1.03)}20%{transform:translateY(0) scale(1.04,.96)}26%{transform:translateY(-7px) scale(.96,1.04)}33%{transform:translateY(0) scale(1.05,.95)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-cough, .ms-opt .mic.mv-cough, .ms-mic .mic.mv-cough, .v2-homebuddy .mic.mv-cough, .pl-mini.open .pop-in .mic.mv-cough, .sw-slide .mic.mv-cough-big .mic.mv-cough { animation-name: mv-cough; animation-duration: 3s; }
+@keyframes mv-puff { 0%,100%{transform:scale(1)}45%{transform:scale(1.12)}60%{transform:scale(1.1)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-puff, .ms-opt .mic.mv-puff, .ms-mic .mic.mv-puff, .v2-homebuddy .mic.mv-puff, .pl-mini.open .pop-in .mic.mv-puff, .sw-slide .mic.mv-puff-big .mic.mv-puff { animation-name: mv-puff; animation-duration: 3s; }
+@keyframes mv-shiver { 0%,30%,100%{transform:translateX(0)}4%,12%,20%{transform:translateX(-1.5px)}8%,16%,24%{transform:translateX(1.5px)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-shiver, .ms-opt .mic.mv-shiver, .ms-mic .mic.mv-shiver, .v2-homebuddy .mic.mv-shiver, .pl-mini.open .pop-in .mic.mv-shiver, .sw-slide .mic.mv-shiver-big .mic.mv-shiver { animation-name: mv-shiver; animation-duration: 2.6s; }
+@keyframes mv-rigor { 0%,58%,100%{transform:translate(0,0) rotate(0)}61%,67%,73%,79%{transform:translate(-2px,0) rotate(-3deg)}64%,70%,76%{transform:translate(2px,0) rotate(3deg)}84%{transform:translate(0,0) rotate(0)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-rigor, .ms-opt .mic.mv-rigor, .ms-mic .mic.mv-rigor, .v2-homebuddy .mic.mv-rigor, .pl-mini.open .pop-in .mic.mv-rigor, .sw-slide .mic.mv-rigor-big .mic.mv-rigor { animation-name: mv-rigor; animation-duration: 3.8s; }
+@keyframes mv-hop { 0%,60%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.06,.92)}30%{transform:translateY(-11px) scale(.95,1.06)}50%{transform:translateY(0) scale(1.06,.93)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-hop, .ms-opt .mic.mv-hop, .ms-mic .mic.mv-hop, .v2-homebuddy .mic.mv-hop, .pl-mini.open .pop-in .mic.mv-hop, .sw-slide .mic.mv-hop-big .mic.mv-hop { animation-name: mv-hop; animation-duration: 1.7s; }
+@keyframes mv-flutter { 0%,100%{transform:translateY(-5px)}50%{transform:translateY(-1px)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-flutter, .ms-opt .mic.mv-flutter, .ms-mic .mic.mv-flutter, .v2-homebuddy .mic.mv-flutter, .pl-mini.open .pop-in .mic.mv-flutter, .sw-slide .mic.mv-flutter-big .mic.mv-flutter { animation-name: mv-flutter; animation-duration: .7s; }
+@keyframes mv-pounce { 0%,30%,100%{transform:translate(0,0) rotate(0) scale(1,1)}45%{transform:translate(0,2px) scale(1.07,.88)}58%{transform:translate(5px,-10px) rotate(8deg) scale(.96,1.05)}72%{transform:translate(0,0) scale(1.04,.95)}82%{transform:scale(1,1)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-pounce, .ms-opt .mic.mv-pounce, .ms-mic .mic.mv-pounce, .v2-homebuddy .mic.mv-pounce, .pl-mini.open .pop-in .mic.mv-pounce, .sw-slide .mic.mv-pounce-big .mic.mv-pounce { animation-name: mv-pounce; animation-duration: 3.2s; }
+@keyframes mv-roll { 0%,100%{transform:translateX(-6px) rotate(-70deg)}50%{transform:translateX(6px) rotate(70deg)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-roll, .ms-opt .mic.mv-roll, .ms-mic .mic.mv-roll, .v2-homebuddy .mic.mv-roll, .pl-mini.open .pop-in .mic.mv-roll, .sw-slide .mic.mv-roll-big .mic.mv-roll { animation-name: mv-roll; animation-duration: 2.8s; }
+@keyframes mv-sneeze { 0%,55%,100%{transform:rotate(0) translateX(0) scale(1)}68%{transform:rotate(-9deg) translateX(-2px) scale(1.04)}74%{transform:rotate(11deg) translateX(4px) scale(.96)}84%{transform:rotate(0) translateX(0) scale(1)} }
+:is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-sneeze, .ms-opt .mic.mv-sneeze, .ms-mic .mic.mv-sneeze, .v2-homebuddy .mic.mv-sneeze, .pl-mini.open .pop-in .mic.mv-sneeze, .sw-slide .mic.mv-sneeze-big .mic.mv-sneeze { animation-name: mv-sneeze; animation-duration: 3.6s; }
+.mic.mv-tumble, .mic.mv-roll { transform-origin: 50% 52% !important; }
+.mic.mv-sway, .mic.mv-flop, .mic.mv-peek { transform-origin: 50% 100% !important; }
 @media (prefers-reduced-motion: reduce) {
   .pl-dish.wiggle, .pl-dish.lift, .rv-flash, .rv .mic-big::before, .rv .mic-big .mic, .pl-mini.deal, .pl-mini.flip, .mic { animation: none !important; }
   .pl-dish.lift { opacity: 0; }

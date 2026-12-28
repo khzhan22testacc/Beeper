@@ -216,7 +216,7 @@ window.LabExtras = (() => {
     for (const id of order) {
       if (open.includes(id)) continue;
       const crit = makeCrit(id);
-      if (crit) { s.list.push({ id: ++s.n, target: id, crit, born, ends: born + LIFE, sent: null }); return; }
+      if (crit) { s.list.push({ id: ++s.n, target: id, crit, born, ends: born + (window.LabSets && LabSets.missionLife ? LabSets.missionLife(api, LIFE) : LIFE), sent: null }); return; }
     }
   }
   // Bring the board up to date: drop expired missions, add one per 2 hours since the last.
@@ -228,7 +228,7 @@ window.LabExtras = (() => {
     while (t - s.last >= every(api) && guard++ < 12) {
       s.last += every(api);
       s.list = s.list.filter(m => m.sent || m.ends > t);
-      if (s.list.filter(m => !m.sent).length < MAX_OPEN) spawn(api, s.last);
+      if (s.list.filter(m => !m.sent).length < (window.LabSets && LabSets.maxOpen ? LabSets.maxOpen(api, MAX_OPEN) : MAX_OPEN)) spawn(api, s.last);
       changed = true;
     }
     const before = s.list.length;
@@ -246,7 +246,7 @@ window.LabExtras = (() => {
     const t = now(api), open = s.list.filter(m => !m.sent).sort((a, b) => a.ends - b.ends), out = s.list.filter(m => m.sent);
     const next = s.last + every(api) - t;
     return `<section class="card"><h2>Missions <span class="small muted" style="font-weight:400">\u00b7 ${s.done} done \u00b7 ${s.perfect || 0} perfect fit${s.perfect === 1 ? '' : 's'}</span></h2>
-      <p class="small muted" style="margin:0">A new mission comes in every ${hm(every(api))} and stays for 12 hours. A microbe you send is away for ${hm(Math.round(AWAY * (window.LabSets ? LabSets.missionSpeed(api) : 1)))}. Send the microbe that fits best. Each mission has at least one perfect fit, and the closer you get, the more agar it brings back.</p>
+      <p class="small muted" style="margin:0">A new mission comes in every ${hm(every(api))} and stays for ${hm(window.LabSets && LabSets.missionLife ? LabSets.missionLife(api, LIFE) : LIFE)}. A microbe you send is away for ${hm(Math.round(AWAY * (window.LabSets ? LabSets.missionSpeed(api) : 1)))}. Send the microbe that fits best. Each mission has at least one perfect fit, and the closer you get, the more agar it brings back.</p>
       <p class="small muted" style="margin:6px 0 0">Next mission in ${hm(next)}.</p></section>
     ${out.length ? `<section class="card"><h2>Out on missions</h2>${out.map(m => {
       const mic = DEX_BY_ID[m.sent.mid], back = m.sent.back <= t;
@@ -331,7 +331,7 @@ window.LabExtras = (() => {
         const fit = fitOf(pick.id, m.crit), perfect = m.crit.every(c => meets(pick.id, c) === 1);
         const lvBonus = 1 + 0.1 * (api.lv(pick.id) - 1);
         const setMult = window.LabSets ? LabSets.missionMult(api) : 1;
-        const agar = Math.max(fit > 0 ? 2 : 1, Math.round((m.crit.length * 8 * Math.pow(fit, 1.5) + (perfect ? 10 : 0)) * lvBonus * setMult));
+        const agar = Math.max(fit > 0 ? 2 : 1, Math.round((m.crit.length * 8 * Math.pow(fit, 1.5) + (perfect ? 10 : 0)) * lvBonus * setMult) + (perfect && window.LabSets && LabSets.perfectBonus ? LabSets.perfectBonus(api) : 0));
         const t = now(api), dur = Math.round(AWAY * (window.LabSets ? LabSets.missionSpeed(api) : 1));
         m.sent = { mid: pick.id, at: t, back: t + dur, fit, perfect, agar, collected: false };
         await api.save();
