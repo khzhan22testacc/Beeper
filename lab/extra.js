@@ -243,7 +243,7 @@ window.LabExtras = (() => {
     const s = x(api); if (tick(api)) api.save();
     const t = now(api), open = s.list.filter(m => !m.sent).sort((a, b) => a.ends - b.ends), out = s.list.filter(m => m.sent);
     const next = s.last + every(api) - t;
-    return `<section class="card"><h2>Missions <span class="small muted" style="font-weight:400">\u00b7 ${s.done} done</span></h2>
+    return `<section class="card"><h2>Missions <span class="small muted" style="font-weight:400">\u00b7 ${s.done} done \u00b7 ${s.perfect || 0} perfect fit${s.perfect === 1 ? '' : 's'}</span></h2>
       <p class="small muted" style="margin:0">A new mission comes in every ${hm(every(api))} and stays for 12 hours. A microbe you send is away for ${hm(Math.round(AWAY * (window.LabSets ? LabSets.missionSpeed(api) : 1)))}. Send the microbe that fits best. Each mission has at least one perfect fit, and the closer you get, the more agar it brings back.</p>
       <p class="small muted" style="margin:6px 0 0">Next mission in ${hm(next)}.</p></section>
     ${out.length ? `<section class="card"><h2>Out on missions</h2>${out.map(m => {
@@ -298,7 +298,7 @@ window.LabExtras = (() => {
   }
   const keepScroll = () => { const g = document.querySelector('#labModal .ms-grid'); if (g) pick.scroll = g.scrollTop; };
 
-  window.LabTraits = { tr, kindOf, KINDS };
+  window.LabTraits = { tr, kindOf, KINDS, perfectCount: api => x(api).perfect || 0, doneCount: api => x(api).done || 0 };
   return [{
     id: 'missions', label: 'Missions',
     view,
@@ -347,7 +347,7 @@ window.LabExtras = (() => {
       labMsCollect: async el => {
         const api = BeeperLab.api, s = x(api), m = s.list.find(k => k.id === +el.dataset.v);
         if (!m || !m.sent || m.sent.collected || m.sent.back > now(api)) return;
-        api.st.agar += m.sent.agar; s.done += 1;
+        api.st.agar += m.sent.agar; s.done += 1; if (m.sent.perfect) s.perfect = (s.perfect || 0) + 1;
         s.list = s.list.filter(k => k !== m);
         await api.save(); api.render(); toast(`+${m.sent.agar} agar from ${DEX_BY_ID[m.sent.mid].nick}`);
       },
