@@ -257,7 +257,7 @@ const NEW_SPECIES = {
       'Beta-lactams don\u2019t work on me. A macrolide, doxycycline or a respiratory fluoroquinolone does.',
       'In children and young adults I can trigger a rash with mouth and eye sores, called MIRM.',
     ] },
-  pox: { nick: 'Pox', name: 'Varicella-zoster virus', lines: ['Itchy hello!', 'Napping in a ganglion.', 'Belt of blisters.'],
+  pox: { nick: 'Shingle', name: 'Varicella-zoster virus', lines: ['Itchy hello!', 'Napping in a ganglion.', 'Belt of blisters.'],
     facts: [
       'I cause chickenpox, then hide in sensory ganglia for life.',
       'PCR of a blister is how I\u2019m diagnosed now; an old Tzanck smear showed multinucleated giant cells.',
@@ -871,6 +871,10 @@ const AUTO = {
   rbc: (p, r) => ({ body: [K.c(60, 64, 46)], face: [64, 62, 0.62], box: [14, 18, 106, 110], spots: 0, front: `<circle cx="62" cy="60" r="20" fill="none" stroke="#7B58AE" stroke-width="7"/><circle cx="62" cy="60" r="20" fill="none" stroke="#B89AE6" stroke-width="4"/><circle cx="77" cy="45" r="6" fill="#7B58AE"/>` + (r() > .5 ? [[30, 50], [36, 82], [88, 86], [92, 52], [60, 98]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#E1607A"/>`).join('') : '') }),
   babesia: (p, r) => ({ body: [K.c(60, 64, 46)], face: [60, 92, 0.5], box: [14, 18, 106, 110], spots: 0, front: [[46, 48, -40], [74, 48, 40], [46, 72, 40], [74, 72, -40]].map(([x, y, a]) => `<ellipse cx="${x}" cy="${y}" rx="10" ry="6" transform="rotate(${a} ${x} ${y})" fill="none" stroke="#7B58AE" stroke-width="4"/>`).join('') }),
   worm: (p, r) => { const c = []; for (let i = 0; i < 7; i++) { const t = i / 6; c.push([14 + t * 80, 80 - Math.sin(t * Math.PI * 1.4) * 22, 8 + t * 6]); } const L = c[6]; return { body: c.map(([x, y, q]) => K.c(x, y, q)), face: [L[0], L[1], 0.6], box: [6, 40, 108, 96], spots: 3 }; },
+  // Round 7: worms and tapeworms that vary with the seed, so the new ones don't all look alike.
+  nema: (p, r) => { const n = 6 + Math.floor(r() * 4), amp = 10 + r() * 18, fr = 0.8 + r() * 1.6, ph = r() * Math.PI, sgn = r() > .5 ? 1 : -1, sp = 82 / (n - 1), c = []; for (let i = 0; i < n; i++) { const t = i / (n - 1); c.push([14 + t * 82, 66 + sgn * Math.sin(ph + t * Math.PI * fr) * amp, sp * (0.62 + t * 0.55) + 1]); } const L = c[n - 1]; return { body: c.map(([x, y, q]) => K.c(x, y, q)), face: [L[0], L[1] + 1, 0.55], box: [4, 30, 112, 100], spots: 2 }; },
+  thread: (p, r) => { const amp = 8 + r() * 14, n = 2 + Math.floor(r() * 3), y = 56 + r() * 14, th = 6 + r() * 4, hd = 10 + r() * 4; return { body: [K.c(102, y, hd)], face: [102, y + 1, hd / 24], box: [88, y - hd, 116, y + hd], spots: 0, back: K.wave(4, y + 4, 90, amp, n, p.d, th + 3) + K.wave(4, y + 4, 90, amp, n, p.b, th) }; },
+  tape2: (p, r) => { const n = 4 + Math.floor(r() * 4), bend = (r() - 0.5) * 0.9, segs = []; for (let i = 0; i < n; i++) { const t = i / (n - 1), x = 22 + t * 76, y = 84 - t * 58 + Math.sin(t * Math.PI) * bend * 40, w = 24 - t * 10, h = 26 - t * 12; segs.push(K.rod(x - w / 2, y - h / 2, w, h).replace(/rx="[0-9.]+"/, 'rx="4"')); } const hx = 104, hy = 20 + Math.sin(Math.PI) * bend * 40; return { body: segs.concat([K.c(hx, hy, 10)]), face: [hx, hy + 1, 0.42], box: [8, 8, 116, 100], spots: 2 }; },
   tape: (p, r) => ({ body: [[94, 30, 18, 16], [72, 40, 20, 20], [50, 52, 22, 24], [28, 66, 24, 28]].map(([x, y, w, h]) => K.rod(x - w / 2, y - h / 2, w, h).replace(/rx="[0-9.]+"/, 'rx="5"')).concat([K.c(104, 22, 11)]), face: [104, 23, 0.45], box: [14, 12, 116, 82], spots: 2 }),
   fluke: (p, r) => ({ body: [K.path('M60 14 C 96 20, 98 88, 60 108 C 22 88, 24 20, 60 14 Z')], face: [60, 44, 1.0], box: [26, 14, 94, 108], front: '<circle cx="60" cy="76" r="7" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/><circle cx="60" cy="24" r="5" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/>' }),
   mite: (p, r) => ({ body: [K.e(60, 64, 34, 28)], face: [60, 64, 1], box: [26, 36, 94, 92], back: [[-1, 46, 170], [-1, 58, 185], [1, 46, 10], [1, 58, -5], [-1, 74, 200], [1, 74, -20], [-1, 84, 215], [1, 84, -35]].map(([sd, y, a]) => `<path d="M${60 + sd * 28} ${y} l ${Math.cos(a * Math.PI / 180) * 18} ${Math.sin(a * Math.PI / 180) * 18}" stroke="${p.d}" stroke-width="4" stroke-linecap="round"/>`).join('') }),
@@ -1082,7 +1086,7 @@ S('rhodo', 'Pony', 'Rhodococcus equi', 4, 'cocco', 'afb', 'pos|bac|coccobacilli|
   'I cause cavitating pneumonia in people with advanced HIV or on transplant drugs.',
   'Combinations like vancomycin, a macrolide and rifampin treat me, often for months.',
   'I\u2019m a major cause of pneumonia in foals.']);
-S('eggerth', 'Lenny', 'Eggerthella lenta', 2, 'rod', 'anaer', 'pos|bac|rods|gut blood|||??SSR', 'Slow and steady.', [
+S('eggerth', 'Slowpoke', 'Eggerthella lenta', 2, 'rod', 'anaer', 'pos|bac|rods|gut blood|||??SSR', 'Slow and steady.', [
   'I\u2019m an anaerobic gram-positive rod from the gut.',
   'I grow slowly, which is what lenta means.',
   'I cause bacteremia from abdominal infections, often in older adults.',
@@ -1095,7 +1099,7 @@ S('trophery', 'Whip', 'Tropheryma whipplei', 4, 'rod', 'pcr', 'pos|bac|rods|gut 
   'Ceftriaxone for 2 weeks, then about a year of TMP-SMX or doxycycline with hydroxychloroquine, treat me.',
   'George Whipple described me in 1907 and later won a Nobel Prize for work on anemia.']);
 // Gram-negative bacteria
-S('aggregat', 'Hacek', 'Aggregatibacter actinomycetemcomitans', 3, 'cocco', 'choc', 'neg|bac|coccobacilli|heart blood mouth||oral|?SRRR', 'The A in HACEK.', [
+S('aggregat', 'Clumpy', 'Aggregatibacter actinomycetemcomitans', 3, 'cocco', 'choc', 'neg|bac|coccobacilli|heart blood mouth||oral|?SRRR', 'The A in HACEK.', [
   'I\u2019m the A in HACEK, a group of mouth bacteria that cause endocarditis.',
   'I\u2019m a small gram-negative coccobacillus that grows slowly and likes extra CO2.',
   'I cause aggressive gum disease and slow endocarditis with big vegetations.',
@@ -1433,7 +1437,7 @@ S('clus', 'Lusi', 'Candida lusitaniae (Clavispora lusitaniae)', 3, 'yeast', 'sab
   'I cause candidemia in people with cancer and other serious illness.',
   'I can become resistant to amphotericin B, but fluconazole usually works.',
   'My name comes from Lusitania, the Roman name for Portugal.']);
-S('cpara', 'Parry', 'Candida parapsilosis', 1, 'yeast', 'sab', '|fun|yeast|blood||hospital|RRRRS', 'Lines are my jam.', [
+S('cpara', 'Liney', 'Candida parapsilosis', 1, 'yeast', 'sab', '|fun|yeast|blood||hospital|RRRRS', 'Lines are my jam.', [
   'I live on skin and spread on healthcare workers\u2019 hands.',
   'I\u2019m a yeast that makes biofilm on lines.',
   'I\u2019m a common cause of candidemia in newborns and patients with central lines and TPN.',
@@ -1493,7 +1497,7 @@ S('talaro', 'Ratty', 'Talaromyces marneffei', 4, 'pilot', 'sab', '|fun|dimorphic
   'I cause fever and skin bumps with a dip in the middle in people with advanced HIV.',
   'Amphotericin B, then itraconazole, treat me.',
   'I used to be called Penicillium marneffei.']);
-S('tinea', 'Ringy', 'Trichophyton (tinea)', 1, 'derm', 'sab', '|fun|mould|skin|||RRRR?', 'Not a worm!', [
+S('tinea', 'Tinny', 'Trichophyton (tinea)', 1, 'derm', 'sab', '|fun|mould|skin|||RRRR?', 'Not a worm!', [
   'I live on skin, hair and nails, and I spread on gym floors and shared towels.',
   'I\u2019m a mould that digests keratin.',
   'I cause ringworm, athlete\u2019s foot and nail infections.',
@@ -1615,7 +1619,7 @@ S('adeno', 'Addy', 'Adenovirus', 1, 'vicosa', 'cell', '|vir|dna|lung eye gut thr
   'I cause colds, pink eye, sore throats and diarrhea, and serious disease after transplant.',
   'Cidofovir is used for severe infections in transplant patients.',
   'Military recruits get an oral vaccine against two of my types.']);
-S('bkv', 'Kidney', 'BK virus', 2, 'vtiny', 'pcr', '|vir|dna|urine|tcell||RRRRR', 'Kidneys are cozy.', [
+S('bkv', 'Becky', 'BK virus', 2, 'vtiny', 'pcr', '|vir|dna|urine|tcell||RRRRR', 'Kidneys are cozy.', [
   'Most people catch me in childhood, and I hide in the kidneys for life.',
   'I\u2019m a small DNA polyomavirus.',
   'After kidney transplant I cause nephropathy, and after stem cell transplant, bleeding from the bladder.',
@@ -1633,7 +1637,7 @@ S('covid', 'Covey', 'SARS-CoV-2 (COVID-19)', 1, 'vcrown', 'pcr', '|vir|rna|lung|
   'I cause pneumonia, blood clots and long COVID.',
   'Nirmatrelvir-ritonavir treats high-risk patients early; dexamethasone helps those on oxygen.',
   'I caused a pandemic that began in late 2019.']);
-S('coxs', 'Coxy', 'Coxsackievirus', 1, 'vtiny', 'cell', '|vir|rna|skin heart throat cns||fecal air|RRRRR', 'Hands, feet, mouth.', [
+S('coxs', 'Handy', 'Coxsackievirus', 1, 'vtiny', 'cell', '|vir|rna|skin heart throat cns||fecal air|RRRRR', 'Hands, feet, mouth.', [
   'I spread through feces, saliva and droplets, mostly in summer and fall.',
   'I\u2019m a small RNA enterovirus.',
   'I cause hand, foot and mouth disease, herpangina, myocarditis and pericarditis.',
@@ -1735,7 +1739,7 @@ S('jev', 'Paddy', 'Japanese encephalitis virus', 4, 'vicosa', 'travel', '|vir|rn
   'Most infections are silent, but encephalitis from me is often fatal or leaves lasting damage.',
   'A vaccine prevents me; treatment is supportive.',
   'I\u2019m the leading cause of vaccine-preventable encephalitis in Asia.']);
-S('jcpoly', 'Whitey', 'JC virus', 3, 'vtiny', 'pcr', '|vir|dna|cns|tcell||RRRRR', 'White matter muncher.', [
+S('jcpoly', 'Pemmy', 'JC virus', 3, 'vtiny', 'pcr', '|vir|dna|cns|tcell||RRRRR', 'White matter muncher.', [
   'Most adults carry me silently from childhood.',
   'I\u2019m a small DNA polyomavirus.',
   'With weak immunity, I cause PML, which destroys the brain\u2019s white matter.',
@@ -1840,6 +1844,476 @@ S('zika', 'Zeek', 'Zika virus', 3, 'vicosa', 'travel', '|vir|rna|skin cns|preg|v
 
 const DEX_LEVELS = [1, 3, 6, 10, 15];
 const DEX_LEVEL_NAMES = ['Meet me', 'Under the microscope', 'On the wards', 'How I\u2019m treated', 'Claim to fame'];
+// ---- Round 7 (Kevin, Dec 28): the missing microbes from the additions doc, each checked online first
+// (Wikipedia and PubMed Central reviews for the facts; EUCAST Expected Resistant Phenotypes v1.2 and those sources
+// for the drug panel). T(id, ..., rx, lives): rx is the 14-drug (bacteria) or 4-drug (fungi) panel, lives the habitat.
+const BIG_RX = {}, BIG_LIVES = {};
+function T7(id, nick, name, r, tpl, plate, traits, line, facts, rx, lives) {
+  S(id, nick, name, r, tpl, plate, traits, line, facts);
+  if (rx) BIG_RX[id] = rx;
+  if (lives) BIG_LIVES[id] = lives;
+}
+// Bacteria
+T7('shig', 'Shiggy', 'Shigella', 2, 'rod', 'mac', 'neg|bac|rods|gut||food fecal|', 'Tiny dose, big trouble.', [
+  "I’m a gram-negative rod found naturally only in people and gorillas.",
+  "S. dysenteriae makes Shiga toxin, which can cause hemolytic uremic syndrome.",
+  "I invade the colon lining and cause dysentery: fever, cramps and bloody, mucusy stool.",
+  "Resistance is common, so ciprofloxacin, azithromycin or pivmecillinam are chosen by local testing.",
+  "Fewer than 100 of me can make you sick, so I pass easily from person to person."], '???SSRRR????R?');
+T7('esbl', 'Esbie', 'Escherichia coli (ESBL)', 3, 'rod', 'mac', 'neg|bac|rods|urine blood gut||hospital|', 'Ceftriaxone? No thanks.', [
+  "I’m E. coli carrying an extended-spectrum beta-lactamase (ESBL).",
+  "My enzyme breaks down penicillins and third-generation cephalosporins like ceftriaxone.",
+  "CTX-M is the most common ESBL, and I now cause many UTIs that start in the community.",
+  "Carbapenems usually still work, and they’re the drug of choice for serious infections.",
+  "Tazobactam blocks my enzyme in the lab, but pip-tazo did worse than carbapenems in serious infections."], 'RRR?SRRR???RR?', 'gut');
+T7('kpc', 'Carby', 'Klebsiella pneumoniae (KPC)', 4, 'caprod', 'mac', 'neg|bac|rods|lung urine blood||hospital|', 'Meropenem bounces off me.', [
+  "I’m Klebsiella pneumoniae carrying KPC, a carbapenemase.",
+  "My enzyme breaks down carbapenems like meropenem, and the other beta-lactams too.",
+  "I spread in hospitals and long-term care homes, and my infections carry a high mortality.",
+  "Options are few: colistin, tigecycline and newer beta-lactamase inhibitor combinations.",
+  "My gene rides on a plasmid, so I can share it with other gut bacteria."], 'RRRRRRRR???RR?', 'gut');
+T7('gard', 'Cluey', 'Gardnerella vaginalis', 1, 'cocco', 'choc', '|bac|coccobacilli|genital|||', 'Pink or purple? Yes.', [
+  "I live in the vaginal flora and I’m a key marker of bacterial vaginosis.",
+  "I’m gram-variable: my thin wall can stain pink or purple.",
+  "Bacterial vaginosis also gives a positive whiff test and a raised vaginal pH.",
+  "Metronidazole or clindamycin treat bacterial vaginosis.",
+  "Clue cells are vaginal cells coated in bacteria like me."], '???????S????S?', 'genital');
+T7('aeromo', 'Leechy', 'Aeromonas hydrophila', 3, 'rod', 'mac', 'neg|bac|rods|skin gut blood||water|', 'Fresh water, fresh wounds.', [
+  "I’m a gram-negative rod from fresh and brackish water.",
+  "I cause wound infections after freshwater injuries, and sometimes myonecrosis.",
+  "I also cause gastroenteritis, mostly in young children and people with weak immunity.",
+  "I resist ampicillin and many cephalosporins, but fluoroquinolones usually work.",
+  "I live in the gut of medicinal leeches, so leech therapy comes with antibiotic prophylaxis."], 'R????RRRS??RR?');
+T7('vpara', 'Sushi', 'Vibrio parahaemolyticus', 2, 'curved', 'mac', 'neg|bac|curved|gut skin||water food|', 'Hold the raw oysters.', [
+  "I’m a curved gram-negative rod that lives in seawater and estuaries.",
+  "The Kanagawa phenomenon is the hemolysis my toxin genes make on Wagatsuma agar.",
+  "I cause watery or bloody diarrhea that mostly settles on its own.",
+  "A CARB beta-lactamase makes me naturally resistant to penicillins like ampicillin.",
+  "Raw or undercooked seafood, especially oysters, is how I usually reach you."], 'R?S?SRRRS?S?R?');
+T7('mbovis', 'Dairy', 'Mycobacterium bovis (and BCG)', 3, 'acidfast', 'afb', '|bac|acidfast|lung gut||animal food|', 'Got milk? Pasteurize it.', [
+  "I’m a cousin of M. tuberculosis that infects cattle, deer, possums and other animals.",
+  "I spread through breath, sputum, urine, feces and pus.",
+  "People usually catch me from unpasteurized milk.",
+  "I’m naturally resistant to pyrazinamide, so my TB is treated with isoniazid and rifampin for 9 months.",
+  "The BCG vaccine is a weakened strain of me, made by passaging it over and over."], 'RRRRRRRR?RRRRR');
+T7('orientia', 'Chiggy', 'Orientia tsutsugamushi', 3, 'intra', 'pcr', '|bac|intra|skin blood lung||vector animal|', 'Check for an eschar.', [
+  "I’m an obligate intracellular bacterium that causes scrub typhus.",
+  "Chigger larvae of Leptotrombidium mites spread me when they bite.",
+  "I often leave an eschar, a black scab where the chigger bit.",
+  "I lack normal peptidoglycan, so beta-lactams fail; doxycycline or azithromycin work.",
+  "I’m endemic in the Tsutsugamushi Triangle across Asia and the Pacific."], 'RRRRRRRR?RSSRR');
+T7('brf', 'Relappy', 'Relapsing fever Borrelia (B. recurrentis, B. hermsii)', 3, 'spiral', 'special', '|bac|spiral|blood cns||vector|', 'Back again!', [
+  "I’m the Borrelia behind relapsing fever: B. recurrentis and tick-borne species like B. hermsii.",
+  "You can often see me as spirochetes on a blood smear.",
+  "Untreated, my fevers come and go in cycles over weeks.",
+  "Tetracyclines treat me, but killing me fast can set off a Jarisch-Herxheimer reaction.",
+  "Body lice spread B. recurrentis in epidemics; soft ticks spread the others, including in the western US."], 'SRS??RRRRRS??R');
+T7('cstri', 'Stripes', 'Corynebacterium striatum', 2, 'club', 'cna', 'pos|bac|rods|blood bone heart lung||hospital|', 'Not just a contaminant.', [
+  "I’m a club-shaped gram-positive rod that lives on skin and in the nose.",
+  "I’m an opportunist: most of my infections are in people with devices or weak immunity.",
+  "I infect prosthetic joints, heart valves and catheters, and I cause bacteremia and osteomyelitis.",
+  "Vancomycin and linezolid still work against me.",
+  "About half of my isolates are multidrug-resistant, and most resist penicillin."], 'R????S?R??????', 'skin nose');
+T7('csord', 'Sordy', 'Clostridium sordellii (Paeniclostridium sordellii)', 4, 'rod', 'anaer', 'pos|bac|rods|genital blood skin|preg||', 'No fever, big trouble.', [
+  "I’m an anaerobic spore-forming rod, now renamed Paeniclostridium sordellii.",
+  "My lethal toxin, TcsL, causes a sudden toxic shock with capillary leak.",
+  "My clues are no fever, a very high white count and hemoconcentration.",
+  "I’m usually treated by beta-lactams and clindamycin, but I resist aminoglycosides and sulfonamides.",
+  "I strike healthy people after childbirth, medical abortion, injection drug use or trauma."], 'S??SSS?S?RS?SR');
+// Fungi
+T7('fusar', 'Fusie', 'Fusarium', 3, 'mould', 'sab', '|fun|mould|eye skin blood|neutro||', 'Micafungin can’t touch me.', [
+  "I’m a mould that infects nails and corneas in healthy people.",
+  "Fusarium solani and F. oxysporum are among my most common species.",
+  "With neutropenia I can spread through the bloodstream and the whole body.",
+  "Amphotericin B is usually my most active drug, and voriconazole works on some strains.",
+  "I’m intrinsically resistant to echinocandins like micafungin, and fluconazole does little."], 'R?R?');
+T7('scedo', 'Diver', 'Scedosporium and Lomentospora', 4, 'mould', 'sab', '|fun|mould|lung cns bone||soil water|', 'Swallowed some pond?', [
+  "I’m a mould from soil, and near-drowning is my classic way into the lungs and brain.",
+  "I infect people with weak immunity, and healthy people after injuries.",
+  "I resist amphotericin B and fluconazole, and echinocandins work poorly.",
+  "Voriconazole is first-line for Scedosporium.",
+  "My cousin Lomentospora prolificans resists most antifungals."], 'R??R');
+T7('aterr', 'Terry', 'Aspergillus terreus', 3, 'mould', 'sab', '|fun|mould|lung|neutro|soil|', 'Amphotericin? Nope.', [
+  "I’m an Aspergillus from warm soil, compost and grain.",
+  "I cause lung infections in people with weak immunity.",
+  "I’m nearly resistant to amphotericin B, unlike most Aspergillus.",
+  "Voriconazole and the other mould-active azoles work against me.",
+  "Lovastatin, the first statin, was first found in me."], 'RS?R');
+// Parasites
+T7('pinworm', 'Pinny', 'Enterobius vermicularis (pinworm)', 1, 'nema', 'para', '|par|worm|gut||fecal|', 'Itchy at night?', [
+  "I’m the pinworm, most common in school-aged children.",
+  "A sticky-tape test on the skin there picks up my eggs.",
+  "My main symptom is itching around the anus at night.",
+  "My eggs get swallowed, so the whole household is treated, with two doses of mebendazole or albendazole two weeks apart.",
+  "My eggs were found in a Utah coprolite almost 10,000 years old."], '', 'gut');
+T7('hookworm', 'Necky', 'Hookworm (Necator, Ancylostoma)', 2, 'nema', 'para', '|par|worm|gut lung skin||soil|', 'Shoes on, please.', [
+  "I’m the hookworm: Necator americanus and Ancylostoma duodenale.",
+  "My larvae live in soil, dig in through bare feet, pass through the lungs and settle in the gut.",
+  "I feed on blood, so I cause iron-deficiency anemia.",
+  "Albendazole or mebendazole treat me, with iron if anemia needs it.",
+  "Animal hookworm larvae cause cutaneous larva migrans, an itchy creeping rash."]);
+T7('whipworm', 'Barrel', 'Trichuris trichiura (whipworm)', 2, 'nema', 'para', '|par|worm|gut||soil fecal|', 'Barrel-shaped eggs!', [
+  "I’m Trichuris trichiura, the whipworm.",
+  "My eggs are barrel-shaped with a plug at each end.",
+  "Heavy infections cause bloody diarrhea, anemia and rectal prolapse.",
+  "Albendazole or mebendazole treat me.",
+  "My eggs come from soil fouled by human feces, so young children are most exposed."]);
+T7('toxocara', 'Puppy', 'Toxocara', 2, 'nema', 'para', '|par|worm|liver lung eye||animal soil fecal|', 'Wash after the sandbox.', [
+  "I’m the dog roundworm, Toxocara canis, with a cat cousin, T. cati.",
+  "People swallow my eggs from soil, sandboxes or pet feces; puppies spread me most.",
+  "Visceral larva migrans is my larvae wandering through organs like the liver and lungs.",
+  "Eosinophilia is common, serology makes the diagnosis and albendazole treats me.",
+  "Ocular larva migrans is when I reach the eye."]);
+T7('trichin', 'Grizzly', 'Trichinella spiralis', 3, 'nema', 'para', '|par|worm|gut muscle||food animal|', 'Cook the bear meat.', [
+  "I’m a roundworm in undercooked pork and wild game like bear.",
+  "I start with diarrhea and belly pain, then my larvae move into muscle.",
+  "I encyst in muscle and cause pain, fever and puffy eyes.",
+  "Albendazole or mebendazole treat me, sometimes with steroids.",
+  "Splinter hemorrhages, eosinophilia and a high CK are my clues."]);
+T7('anisakis', 'Sashimi', 'Anisakis', 2, 'nema', 'para', '|par|worm|stomach gut||food|', 'Freeze your fish.', [
+  "I’m a roundworm whose larvae live in fish and squid.",
+  "People catch me from raw or undercooked seafood like sashimi.",
+  "I cause sudden stomach pain and vomiting, and sometimes hives or anaphylaxis.",
+  "A gastroscopy can spot me and pull me out.",
+  "Cooking fish above 60 °C or freezing it kills me; marinating doesn’t."]);
+T7('clono', 'Ducty', 'Clonorchis and Opisthorchis (liver flukes)', 3, 'fluke', 'para', '|par|worm|liver||food water|', 'Bile ducts are cozy.', [
+  "I’m the Chinese liver fluke, Clonorchis sinensis, with cousins in Opisthorchis.",
+  "People catch me from undercooked, smoked or pickled freshwater fish.",
+  "I live in the bile ducts and raise the risk of cholangiocarcinoma.",
+  "Praziquantel treats me.",
+  "I’m endemic in East Asia, including Korea and southern China."]);
+T7('fasciola', 'Cressy', 'Fasciola hepatica', 3, 'fluke', 'para', '|par|worm|liver||food animal water|', 'Rinse your watercress.', [
+  "I’m the sheep liver fluke.",
+  "Sheep and cattle are my main hosts.",
+  "I wander through the liver first, then settle in the bile ducts, with eosinophilia.",
+  "Triclabendazole treats me; praziquantel doesn’t.",
+  "People catch me from watercress and other water plants."]);
+T7('diphyllo', 'Pike', 'Diphyllobothrium latum (fish tapeworm)', 3, 'tape2', 'para', '|par|worm|gut||food water|', 'I’m very long.', [
+  "I’m the fish tapeworm.",
+  "People catch me from raw or undercooked freshwater fish.",
+  "I can steal vitamin B12 and cause megaloblastic anemia.",
+  "One dose of praziquantel treats me.",
+  "I usually grow 4 to 15 m long, and up to 25 m."]);
+T7('wuch', 'Swelly', 'Wuchereria bancrofti', 3, 'thread', 'para', '|par|worm|lymph genital blood lung||vector|', 'Night shift only.', [
+  "I cause about 90% of lymphatic filariasis, and mosquitoes spread my larvae.",
+  "My microfilariae circulate at night, so blood smears are drawn at night.",
+  "My adult worms block lymph vessels and cause limb swelling and hydrocele.",
+  "Doxycycline works by killing the Wolbachia bacteria that live inside me.",
+  "Tropical pulmonary eosinophilia, with a night-time cough, is another way I show up."]);
+T7('oncho', 'Rivers', 'Onchocerca volvulus', 3, 'thread', 'para', '|par|worm|skin eye||vector|', 'Blackflies brought me.', [
+  "I’m the cause of river blindness.",
+  "Skin snips in saline show my microfilariae.",
+  "I cause intense itching, skin nodules and, over time, blindness.",
+  "Ivermectin kills my larvae; the discovery of avermectins won the 2015 Nobel Prize.",
+  "Blackflies that breed near rivers spread me."]);
+T7('loa', 'Peeky', 'Loa loa (eye worm)', 3, 'thread', 'para', '|par|worm|eye skin||vector|', 'Peekaboo, across your eye.', [
+  "I’m the African eye worm.",
+  "My microfilariae are in the blood by day, so smears are drawn around midday.",
+  "I cause Calabar swellings and sometimes crawl across the eye.",
+  "With a heavy load, ivermectin can cause serious brain effects, so treatment needs care.",
+  "Chrysops deer flies spread me in Central and West African rainforests."]);
+T7('angio', 'Slugger', 'Angiostrongylus cantonensis (rat lungworm)', 4, 'nema', 'para', '|par|worm|cns||food animal|', 'Wash the lettuce.', [
+  "I’m the rat lungworm.",
+  "Adults live in rats’ lung arteries; snails and slugs are my middle hosts.",
+  "I cause eosinophilic meningitis.",
+  "Treatment is often steroids, sometimes with albendazole.",
+  "People catch me from raw snails or slug-slimed produce in Southeast Asia and the Pacific, including Hawaii."]);
+T7('cystoiso', 'Belle', 'Cystoisospora belli', 3, 'cyst', 'para', '|par|protozoan|gut|tcell|food water|', 'Acid-fast and proud.', [
+  "I’m a single-celled gut parasite.",
+  "I can cause eosinophilia, and an acid-fast stain shows my oocysts.",
+  "I cause diarrhea and belly pain, mostly in people with AIDS.",
+  "TMP-SMX is my treatment of choice.",
+  "Contaminated food or water spreads me."]);
+T7('tbrucei', 'Snooze', 'Trypanosoma brucei', 3, 'trypo', 'para', '|par|protozoan|blood cns||vector|', 'Zzz…', [
+  "I’m the cause of African sleeping sickness.",
+  "T. b. gambiense causes most cases, in West and Central Africa; rhodesiense is in the east and south.",
+  "Later I reach the brain and scramble sleep.",
+  "Fexinidazole, a pill, now treats many cases.",
+  "Tsetse flies spread me."]);
+T7('pmal', 'Quartie', 'Plasmodium malariae', 3, 'rbc', 'para', '|par|protozoan|blood||vector|', 'Every third day.', [
+  "I cause a milder malaria that can stay in the blood for years, sometimes a lifetime.",
+  "My band forms stretch across red cells on a smear.",
+  "My fevers come every 3 days (quartan), with my 72-hour cycle.",
+  "Chloroquine still works on me.",
+  "I’ve been linked to nephrotic syndrome."]);
+T7('pknow', 'Macky', 'Plasmodium knowlesi', 4, 'rbc', 'para', '|par|protozoan|blood||vector animal|', 'Monkey business.', [
+  "I’m the monkey malaria: long-tailed and pig-tailed macaques are my usual hosts, and Anopheles mosquitoes bring me to people.",
+  "I’m often mistaken for P. malariae under the microscope.",
+  "My 24-hour cycle can build very high parasite counts fast.",
+  "Artemisinin combinations or chloroquine treat me, and IV artesunate treats severe cases.",
+  "I’m the top cause of human malaria in Malaysia, especially Borneo."]);
+// Viruses
+T7('hhv6', 'Roseo', 'Human herpesvirus 6', 2, 'venv', 'pcr', '|vir|dna|skin cns|tcell||', 'Fever first, rash later.', [
+  "Nearly everyone has me.",
+  "HHV-6B causes roseola: days of high fever, then a rash, sometimes with febrile seizures.",
+  "After a transplant I can wake up and cause encephalitis.",
+  "No drug targets me, but CMV antivirals like ganciclovir and foscarnet have helped.",
+  "My genome can tuck itself into the ends of human chromosomes."], '', 'people');
+T7('polio', 'Paley', 'Poliovirus', 3, 'vtiny', 'cell', '|vir|rna|cns gut||fecal|', 'Almost gone!', [
+  "I’m a small RNA enterovirus spread by the fecal-oral route.",
+  "About 95% of my infections are silent.",
+  "Fewer than 1% cause paralysis, by destroying motor neurons.",
+  "The live oral vaccine can rarely cause vaccine-derived polio.",
+  "Wild types 2 and 3 are gone; type 1 is still found in Pakistan and Afghanistan."], '', 'gut people');
+T7('rota', 'Wheelie', 'Rotavirus', 1, 'vicosa', 'pcr', '|vir|rna|gut||fecal|', 'Rolling along!', [
+  "I’m a wheel-shaped, double-stranded RNA virus.",
+  "I cause diarrhea and dehydration in young children.",
+  "I spread by the fecal-oral route.",
+  "An early vaccine was pulled in 1999 over intussusception; newer ones from 2006 are safe.",
+  "My name comes from rota, Latin for wheel."]);
+T7('hmpv', 'Meta', 'Human metapneumovirus', 1, 'venv', 'pcr', '|vir|rna|lung||air|', 'RSV’s cousin.', [
+  "I’m a cousin of RSV.",
+  "I cause anything from colds to pneumonia.",
+  "Premature babies, adults over 65 and people with weak immunity get the sickest.",
+  "There’s no proven antiviral, so care is supportive.",
+  "I was discovered in the Netherlands in 2001."]);
+T7('eee', 'Swampy', 'Eastern equine encephalitis virus', 4, 'vicosa', 'travel', '|vir|rna|cns||vector animal|', 'From the swamp.', [
+  "I’m an alphavirus.",
+  "I circulate between wild birds and Culiseta mosquitoes in freshwater swamps.",
+  "About 30% or more of people with my encephalitis die.",
+  "There’s no antiviral, and the only vaccine is for horses.",
+  "Horses and people are dead-end hosts."]);
+T7('flub', 'Bea', 'Influenza B virus', 1, 'vspike', 'cell', '|vir|rna|lung||air|', 'Flu, but B.', [
+  "I’m influenza B.",
+  "Unlike influenza A, I infect few hosts: people, seals, ferrets and pigs.",
+  "My narrow host range may be why I’ve never caused a pandemic.",
+  "I mutate 2 to 3 times more slowly than influenza A.",
+  "My B/Yamagata lineage may have gone extinct around 2020."]);
+// Nice to have: bacteria
+T7('strepto', 'Nibbles', 'Streptobacillus moniliformis', 3, 'rod', 'choc', 'neg|bac|rods|blood skin bone||animal bite food|', 'Squeak!', [
+  "I’m a gram-negative rod that forms chains, and rats carry me in their noses and throats.",
+  "I cause rat-bite fever after a bite or scratch.",
+  "I bring sudden high fever, a rash on the hands and feet, and joint pain that moves around.",
+  "Penicillin treats me, with doxycycline as a backup.",
+  "From contaminated milk or water I cause Haverhill fever."], 'S?S???RR??S???');
+T7('rprow', 'Lousy', 'Rickettsia prowazekii', 3, 'intra', 'pcr', '|bac|intra|skin blood||vector animal|', 'Lice are my taxi.', [
+  "I’m the cause of epidemic typhus.",
+  "My rash starts on the trunk and spreads out, sparing the face, palms and soles.",
+  "Body lice spread me when their feces get scratched into bites; in the US, flying squirrels carry me too.",
+  "Doxycycline treats me.",
+  "I can come back years later as Brill-Zinsser disease."], 'RRRRRRRR?RS?RR');
+T7('ypstb', 'Appy', 'Yersinia pseudotuberculosis', 2, 'rod', 'mac', 'neg|bac|rods|gut||food animal|', 'Not your appendix.', [
+  "I’m a gram-negative rod carried by mammals and birds, and people catch me from contaminated food.",
+  "I can mimic appendicitis.",
+  "I also cause Far East scarlet-like fever.",
+  "Most infections pass in 1 to 3 weeks; antibiotics like ampicillin or an aminoglycoside are for complicated cases.",
+  "Yersinia pestis, the plague bacterium, evolved from me fairly recently."], 'SSSSSRRR???RRS');
+T7('plesio', 'Plessy', 'Plesiomonas shigelloides', 2, 'rod', 'mac', 'neg|bac|rods|gut||water food|', 'Oxidase positive!', [
+  "I live in fresh water, freshwater fish and shellfish.",
+  "I’m a gram-negative rod, and unlike my gut cousins I’m oxidase positive.",
+  "I’m linked to diarrhea after seafood or contaminated water.",
+  "I’m naturally resistant to ampicillin.",
+  "I’m sometimes found in healthy people, so I don’t always cause illness."], 'R?SSSRRR???RR?');
+T7('cfetus', 'Veiny', 'Campylobacter fetus', 3, 'curved', 'special', 'neg|bac|curved|blood gut|preg|animal food|', 'Into the blood I go.', [
+  "I’m an S-shaped gram-negative rod from cattle and sheep.",
+  "My S-layer shields me from complement.",
+  "In people I cause gastroenteritis and sometimes sepsis, mostly in older, pregnant or immunocompromised people.",
+  "I’m naturally resistant to trimethoprim, and fluoroquinolone resistance is rising.",
+  "In animals I cause infertility and abortion."], '????SRRR?R?SRS');
+T7('koxy', 'Oxy', 'Klebsiella oxytoca', 2, 'rod', 'mac', 'neg|bac|rods|gut blood||hospital|', 'Indole positive!', [
+  "I’m a gram-negative rod from the gut.",
+  "I make indole, which tells me apart from K. pneumoniae.",
+  "I cause hospital outbreaks, including in ICUs.",
+  "I’m naturally resistant to ampicillin.",
+  "I’m linked to hemorrhagic colitis after antibiotics."], 'R?SSSRRR???RRS', 'gut');
+T7('curea', 'Stoney', 'Corynebacterium urealyticum', 3, 'club', 'cna', 'pos|bac|rods|urine stones|||', 'Urease on!', [
+  "I’m a gram-positive rod that infects the urinary tract.",
+  "I make urease, which turns urine alkaline.",
+  "Acute cystitis is my most common infection.",
+  "Over 90% of my isolates are multidrug-resistant, but vancomycin works.",
+  "Alkaline urine lets struvite stones form."], '?????S?R??????');
+T7('leucon', 'Kraut', 'Leuconostoc', 2, 'chain', 'cna', 'pos|bac|cocci|blood||food|', 'Born vancomycin-proof.', [
+  "I’m a gram-positive coccus that forms chains.",
+  "I turn sugar into slimy dextran.",
+  "I can cause bacteremia, and lab kits often can’t identify me.",
+  "I’m born resistant to vancomycin.",
+  "I’m found on cabbage and in sauerkraut, kefir and kombucha."], '?????R?R??????');
+T7('pedio', 'Hoppy', 'Pediococcus', 2, 'tetrad', 'cna', 'pos|bac|cocci|blood||food|', 'Cheers!', [
+  "I’m a gram-positive coccus in pairs and tetrads.",
+  "I make only lactic acid from sugar.",
+  "I ferment cabbage and silage, and I’m added to sausages as a probiotic.",
+  "Like Leuconostoc, I’m naturally resistant to vancomycin.",
+  "Brewers know me as a beer and wine spoiler, though lambic brewers want me."], '?????R?R??????');
+T7('rothia', 'Mucky', 'Rothia mucilaginosa', 2, 'cluster', 'cna', 'pos|bac|cocci|blood heart|neutro|oral|', 'From the mouth, with love.', [
+  "I live in the mouth and throat.",
+  "I’m an encapsulated gram-positive coccus in clusters, tetrads or pairs.",
+  "I cause bacteremia and endocarditis, especially in neutropenic cancer patients.",
+  "TMP-SMX and vancomycin still work against me.",
+  "I resist fluoroquinolones."], '?????S?RRS????', 'mouth');
+T7('achromo', 'Achy', 'Achromobacter xylosoxidans', 3, 'rod', 'mac', 'neg|bac|rods|lung blood|cf|water|', 'Aminoglycosides? Pass.', [
+  "I’m a gram-negative rod from moist places.",
+  "I settle in the airways of people with cystic fibrosis.",
+  "I can also cause bacteremia.",
+  "Pip-tazo, meropenem or TMP-SMX may work, depending on the strain.",
+  "I’m naturally resistant to aminoglycosides, aztreonam, ertapenem and most cephalosporins."], '?RR??RRR???RRR');
+T7('elizab', 'Lizzie', 'Elizabethkingia meningoseptica', 3, 'rod', 'blood', 'neg|bac|rods|cns lung blood||water soil hospital|', 'Carbapenems? Cute.', [
+  "I’m a gram-negative rod from water, soil and hospitals, where I spread through fluids and catheters.",
+  "I cause meningitis in newborns.",
+  "In adults with weak immunity I cause pneumonia and bacteremia.",
+  "Odd for a gram-negative, rifampin, minocycline or TMP-SMX can work.",
+  "I resist beta-lactams, carbapenems included, and aminoglycosides. I’m named for Elizabeth O. King."], 'RRR?R??R?????R');
+T7('mfort', 'Lucky', 'Mycobacterium fortuitum', 2, 'acidfast', 'afb', '|bac|acidfast|skin bone||water hospital|', 'Fast for a mycobacterium.', [
+  "I’m a fast-growing mycobacterium; my colonies show up in 3 to 4 days.",
+  "I live in soil, dust, lakes and tap water.",
+  "I infect surgical wounds, catheters, implants and breast augmentation sites.",
+  "Macrolides, quinolones, some tetracyclines and sulfonamides often work on me.",
+  "Fortuitum is Latin for “by chance”."], 'RRRR?RRRSS??R?');
+T7('mchel', 'Inky', 'Mycobacterium chelonae', 3, 'acidfast', 'afb', '|bac|acidfast|skin bone||water|', 'Nice tattoo.', [
+  "I’m a fast-growing mycobacterium found in tap water and sewage.",
+  "I cause skin, soft tissue and bone infections after injuries or surgery.",
+  "I’ve caused outbreaks from contaminated tattoo ink.",
+  "I’ve caused mastitis after nipple piercing.",
+  "I’m a leading cause of tuberculosis in fish."], 'RRRR?RRRRRRSR?');
+T7('mulcer', 'Buruli', 'Mycobacterium ulcerans', 4, 'acidfast', 'afb', '|bac|acidfast|skin||animal|', 'It doesn’t hurt. That’s the problem.', [
+  "I’m the cause of Buruli ulcer.",
+  "My toxin, mycolactone, kills tissue and dulls the immune system, so my ulcers don’t hurt.",
+  "In Australia, possums and mosquitoes may help spread me.",
+  "Rifampicin plus clarithromycin treats me.",
+  "I’m found in West Africa and coastal Australia, where I’m called the Bairnsdale ulcer."], 'RRRRRRRR?RRSRR');
+T7('mhaem', 'Hemey', 'Mycobacterium haemophilum', 3, 'acidfast', 'afb', '|bac|acidfast|skin bone lymph|tcell||', 'Iron, please.', [
+  "I cause skin nodules and ulcers, mostly in people with weak immunity; about half have AIDS.",
+  "I need iron (hemin) to grow, and I like it cool, around 25 to 35 °C.",
+  "I can also cause abscesses and bone infections.",
+  "Clarithromycin, ciprofloxacin and a rifamycin together look promising.",
+  "In children I can cause swollen neck lymph nodes."], 'RRRRRRRRS??SRR');
+T7('mxen', 'Taps', 'Mycobacterium xenopi', 3, 'acidfast', 'afb', '|bac|acidfast|lung||water hospital|', 'Hot water, anyone?', [
+  "I’m a slow-growing mycobacterium that lives in taps and hospital hot water tanks.",
+  "I mostly infect people with weak immunity or chronic illness.",
+  "My lung disease often has upper-lobe cavities that look like TB.",
+  "A macrolide, rifampin and ethambutol, often with moxifloxacin, treat me.",
+  "I was first found in a Xenopus toad, which gave me my name."], 'RRRRRRRR?RRSRR');
+// Nice to have: fungi
+T7('altern', 'Clubby', 'Alternaria', 2, 'mould', 'sab', '|fun|mould|skin||soil water|', 'Achoo!', [
+  "I’m a dark (dematiaceous) mould with about 600 species.",
+  "My club-shaped spores sit alone or in chains.",
+  "I cause opportunistic infections in people with weak immunity.",
+  "I live in soil, water, air, indoors and on plants, where I cause crop disease.",
+  "I’m a big cause of mould allergies and can trigger asthma."], 'R???');
+T7('exoph', 'Sauna', 'Exophiala dermatitidis', 3, 'yeast', 'sab', '|fun|yeast|lung cns skin|cf||', 'Steam room regular.', [
+  "I’m a black yeast that loves heat.",
+  "I’m rare in nature but thrive in saunas, steam baths and dishwashers.",
+  "I colonize the lungs of people with cystic fibrosis.",
+  "Many antifungals fail; voriconazole, itraconazole or amphotericin B have helped some patients.",
+  "In East Asia I’ve caused deadly brain infections in young, healthy people."], '????');
+T7('trichos', 'Piedra', 'Trichosporon', 3, 'pseudo', 'sab', '|fun|yeast|blood skin|||', 'Echinocandins? No.', [
+  "I cause white piedra, soft nodules on hair shafts.",
+  "I’m a yeast whose hyphae break into box-shaped arthroconidia.",
+  "In people with weak immunity I cause invasive trichosporonosis.",
+  "I’m intrinsically resistant to echinocandins like micafungin.",
+  "My name comes from the Greek for hair."], '??R?');
+T7('rhodot', 'Pinky', 'Rhodotorula', 2, 'yeast', 'sab', '|fun|yeast|blood||hospital|', 'Pretty in pink.', [
+  "I live in air, water, soil, milk and fruit juice.",
+  "I’m a red yeast: carotenoid pigments colour my colonies orange to red.",
+  "I cause fungemia, mostly in people with central lines or weak immunity.",
+  "Treatment is removing the line plus an antifungal.",
+  "I’m intrinsically resistant to echinocandins and some azoles, but amphotericin B works."], 'R?RS');
+T7('micros', 'Whiskers', 'Microsporum canis', 2, 'derm', 'sab', '|fun|mould|skin||animal|', 'Glows green!', [
+  "I’m a ringworm fungus whose natural host is the cat.",
+  "Hair I infect glows bright green under a Wood’s lamp.",
+  "I cause tinea capitis and tinea corporis.",
+  "Griseofulvin or terbinafine treat severe cases.",
+  "I also infect dogs, and children catch me from pets."], '??R?');
+T7('epider', 'Jock', 'Epidermophyton floccosum', 2, 'derm', 'sab', '|fun|mould|skin|||', 'Never your hair.', [
+  "I’m a ringworm fungus that mostly infects people.",
+  "I have smooth, club-shaped macroconidia and no microconidia.",
+  "I cause athlete’s foot and jock itch.",
+  "Topical antifungals like terbinafine usually treat me.",
+  "I infect skin and nails, but never hair."], '??R?', 'skin');
+T7('emergo', 'Emmy', 'Emergomyces africanus', 4, 'yeast', 'sab', '|fun|dimorphic|skin lung blood|tcell|soil|', 'New on the scene.', [
+  "I’m a dimorphic fungus first described in 2013.",
+  "My skin lesions range from bumps and plaques to ulcers.",
+  "I cause disseminated disease almost only in people with advanced HIV, in southern Africa.",
+  "I’m treated like disseminated histoplasmosis: amphotericin B, then a mould-active azole.",
+  "I was first called an Emmonsia-like fungus."], '??RS');
+// Nice to have: parasites
+T7('tsag', 'Beefy', 'Taenia saginata (beef tapeworm)', 2, 'tape2', 'para', '|par|worm|gut||food animal|', 'Well done, please.', [
+  "I’m the beef tapeworm.",
+  "People catch me from raw or undercooked beef.",
+  "I grow 4 to 10 m long, and most people with me feel nothing.",
+  "Unlike T. solium, I don’t cause cysticercosis; praziquantel treats me.",
+  "My moving segments can pass in stool or show up on the thighs."]);
+T7('hnana', 'Dwarfy', 'Hymenolepis nana (dwarf tapeworm)', 2, 'tape2', 'para', '|par|worm|gut||fecal|', 'Small but complete.', [
+  "I’m the dwarf tapeworm.",
+  "I can finish my whole life cycle in one person, with no middle host.",
+  "Children aged 4 to 10 get me most.",
+  "One dose of praziquantel treats me.",
+  "I’m one of the most common human tapeworms."]);
+T7('balam', 'Mandy', 'Balamuthia mandrillaris', 4, 'amoeba', 'para', '|par|protozoan|cns skin||soil|', 'From the soil, to the brain.', [
+  "I’m a free-living amoeba from soil.",
+  "I can enter through a wound and make a slow-healing skin sore before reaching the brain.",
+  "I cause granulomatous amoebic encephalitis, which is usually fatal.",
+  "A few people have survived with early treatment, and nitroxoline looks promising.",
+  "I was first found in 1986 in the brain of a mandrill at the San Diego Wild Animal Park."]);
+T7('microsp', 'Harpoon', 'Microsporidia', 3, 'cyst', 'para', '|par||gut|tcell||', 'Pew! Polar tube.', [
+  "I’m a group of tiny spore-forming parasites, now classed as fungi.",
+  "Enterocytozoon bieneusi and Encephalitozoon intestinalis are my main human species.",
+  "I cause chronic diarrhea and wasting in people with HIV.",
+  "Albendazole and fumagillin are my treatments.",
+  "I fire a polar tube like a harpoon to inject myself into a cell."]);
+T7('lice', 'Nitty', 'Pediculus humanus (body louse)', 1, 'mite', 'para', '|par|insect|skin|||', 'Wash your clothes hot.', [
+  "I’m the body louse.",
+  "I live in clothing seams and lay my eggs there.",
+  "I spread where people are crowded without washing: prisons, refugee camps, and among people without homes.",
+  "Washing clothes and bedding at 50 °C or more, then hot drying, gets rid of me.",
+  "Unlike head lice, I spread epidemic typhus, trench fever and relapsing fever."]);
+// Nice to have: viruses
+T7('h5n1', 'Clucky', 'Avian influenza A(H5N1)', 3, 'vspike', 'travel', '|vir|rna|lung||animal|', 'Bawk!', [
+  "I’m bird flu, influenza A(H5N1).",
+  "I spread among wild birds and poultry, and I’ve infected over 40 kinds of mammals.",
+  "Human cases are rare but often severe, and I barely spread between people.",
+  "Oseltamivir and zanamivir are the recommended antivirals.",
+  "Since 2024 I’ve infected dairy cattle in the US."]);
+T7('mers', 'Camel', 'MERS coronavirus', 4, 'vcrown', 'travel', '|vir|rna|lung||animal hospital|', 'Desert crown.', [
+  "I’m the coronavirus behind Middle East respiratory syndrome.",
+  "I probably came from bats, but people catch me from dromedary camels, mostly on the Arabian Peninsula.",
+  "About a third of people diagnosed with me die.",
+  "There’s no specific treatment or vaccine, so care is supportive.",
+  "In 2015 I spread through hospitals in South Korea."]);
+T7('nipah', 'Pteri', 'Nipah virus', 4, 'venv', 'travel', '|vir|rna|cns lung||animal|', 'Fruit bats, beware.', [
+  "I’m a henipavirus.",
+  "Pteropus fruit bats are my natural home.",
+  "I cause encephalitis and lung disease, and 40 to 75% of people with me die.",
+  "I can spread between people, and there’s no approved drug or vaccine.",
+  "I spilled over through pigs in Malaysia in 1998 and through date palm sap in Bangladesh."]);
+T7('variola', 'Major', 'Variola virus (smallpox)', 4, 'vbrick', 'pcr', '|vir|dna|skin|||', 'Retired, 1980.', [
+  "I’m the virus behind smallpox, and I only ever infected people.",
+  "My rash spots were all at the same stage and reached the palms and soles, unlike chickenpox.",
+  "The last natural case was in 1977, and I was declared eradicated in 1980.",
+  "Tecovirimat and brincidofovir are approved to treat me; Jenner’s cowpox vaccine was the first vaccine.",
+  "I’m kept in only two labs: the CDC in Atlanta and VECTOR in Russia."], '', 'people');
+T7('tbev', 'Ticko', 'Tick-borne encephalitis virus', 3, 'vicosa', 'travel', '|vir|rna|cns||vector food|', 'Two waves.', [
+  "I’m a flavivirus.",
+  "Ixodes ticks spread me across Europe and Asia.",
+  "My illness comes in two waves: flu-like first, then meningitis or encephalitis.",
+  "There’s a good vaccine, but no antiviral.",
+  "I can also spread through unpasteurized goat milk."]);
+T7('lacrosse', 'Chippy', 'La Crosse virus', 3, 'vround', 'travel', '|vir|rna|cns||vector animal|', 'Tree-hole mosquito!', [
+  "I’m an orthobunyavirus.",
+  "The tree-hole mosquito Aedes triseriatus spreads me.",
+  "Chipmunks and tree squirrels are my wild hosts.",
+  "I mostly make children sick, in the US Midwest and Appalachia, with seizures in bad cases.",
+  "Under 1% of people with my encephalitis die. I’m named after La Crosse, Wisconsin."]);
+T7('cchf', 'Hyalo', 'Crimean-Congo hemorrhagic fever virus', 4, 'vround', 'travel', '|vir|rna|blood||vector animal blood|', 'Watch for Hyalomma.', [
+  "I’m a nairovirus.",
+  "Hyalomma ticks spread me in Africa, the Balkans, the Middle East and Asia.",
+  "I also spread through livestock blood at slaughter and through blood in clinics.",
+  "Care is mainly supportive; ribavirin is often used, but its benefit is unclear.",
+  "I cause fever and bleeding, and 10 to 40% of people with me die."]);
+T7('lcmv', 'Hammy', 'Lymphocytic choriomeningitis virus', 3, 'vround', 'pcr', '|vir|rna|cns|preg|animal|', 'Mind the hamster.', [
+  "I’m an arenavirus.",
+  "House mice are my natural home, and pet hamsters have spread me too.",
+  "People breathe me in from rodent urine, droppings or saliva; organ transplants have spread me as well.",
+  "My illness comes in two phases and can turn into aseptic meningitis.",
+  "In pregnancy I can cause miscarriage, hydrocephalus or scarring of the retina."]);
+T7('evd68', 'Wheezy', 'Enterovirus D68', 2, 'vtiny', 'pcr', '|vir|rna|lung cns||air|', 'I like it cool.', [
+  "I’m an enterovirus, but I hate acid and grow best where it’s cool, like a rhinovirus.",
+  "I mostly cause respiratory illness.",
+  "In 2014 I made many US children very sick, especially those with asthma.",
+  "There’s no targeted treatment, so care is symptomatic.",
+  "I’m linked to acute flaccid myelitis, a polio-like paralysis."]);
+
+// A few round 7 look-alikes that drew the same colour: give them their own.
+[['oncho', 205], ['loa', 45], ['trichin', 5]].forEach(([id, h]) => { const e = ROSTER3.find(x => x[0] === id); if (e) { e[2] = dxHsl(h, 62, 81); e[3] = dxHsl((h + 150) % 360, 66, 80); } });
 const DEX = ROSTER3.map(([id, r, pal, shiny, tags]) => {
   const info = NEW_SPECIES[id] || OLD_SPECIES[id];
   return { id, r, pal, shiny, tags: tags.split(' '), nick: info.nick, name: info.name, lines: info.lines, facts: info.facts, draw: DRAW[id] };

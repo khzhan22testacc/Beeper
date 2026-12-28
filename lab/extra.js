@@ -76,6 +76,7 @@ window.LabExtras = (() => {
   // Antibacterials that do work on some fungi and parasites (index into DRUGS).
   const RX_OTHER = { pcp: { 9: 'S', 12: '?' }, leafy: { 7: 'S' }, enta: { 7: 'S' }, trich: { 7: 'S' }, cyclo: { 9: 'S' }, kitty: { 9: 'S', 12: 'S', 11: '?' },
     babesia: { 11: 'S', 12: 'S' }, ringo: { 10: '?', 12: '?' }, pvivax: { 10: '?' }, povale: { 10: '?' } };
+  if (typeof BIG_RX !== 'undefined') Object.assign(RXD, BIG_RX); // round 7 microbes
   const rxOf = (id, k) => {
     const a = (k === 'bac' ? RXD[id] + 'RRRR' : k === 'fun' ? 'R'.repeat(NB) + RXD[id] : 'R'.repeat(DRUGS.length)).split('');
     Object.entries(RX_OTHER[id] || {}).forEach(([i, v]) => { a[i] = v; });
@@ -105,6 +106,7 @@ window.LabExtras = (() => {
     lancey: 'nose people', chainy: 'nose skin people', hemi: 'nose people', bean: 'nose people', cdip: 'nose people',
     morax: 'nose people', salty: 'gut people', enta: 'people', hepa: 'people',
   };
+  if (typeof BIG_LIVES !== 'undefined') Object.assign(LIVES, BIG_LIVES);
   const ENV = ['water', 'soil', 'animal'];
   const tr = id => {
     const [g, k, sh, site, host, src, rx] = T[id], from = src ? src.split(' ') : [];
@@ -115,8 +117,8 @@ window.LabExtras = (() => {
   const LABEL = {
     g: { pos: 'Gram-positive', neg: 'Gram-negative' },
     k: { vir: 'A virus', fun: 'A fungus', par: 'A parasite' },
-    sh: { cocci: 'Cocci', intra: 'Lives only inside cells', acidfast: 'Acid-fast', branch: 'Branching filaments', worm: 'A worm', protozoan: 'A single-celled parasite', mite: 'A mite', dna: 'A DNA virus', rna: 'An RNA virus', rods: 'Rods', coccobacilli: 'Coccobacilli', curved: 'Curved rods', spiral: 'A spirochete', yeast: 'A yeast', mould: 'A mould', dimorphic: 'Dimorphic: mould outside, yeast inside', nowall: 'No cell wall' },
-    site: { lung: 'Likes to infect the lungs', skin: 'Likes to infect skin & soft tissue', urine: 'Likes to infect the urinary tract', gut: 'Likes to infect the gut', blood: 'Likes to infect the bloodstream', cns: 'Likes to infect the brain & meninges', heart: 'Likes to infect heart valves', bone: 'Likes to infect bone & joint', genital: 'Likes to infect the genital tract', liver: 'Likes to infect the liver', eye: 'Likes to infect the eye', throat: 'Likes to infect the throat', stomach: 'Likes to infect the stomach', sinus: 'Likes to infect the sinuses', stones: 'Likes to make kidney stones', mouth: 'Likes to infect the mouth', spleen: 'Likes to infect the spleen' },
+    sh: { cocci: 'Cocci', intra: 'Lives only inside cells', acidfast: 'Acid-fast', branch: 'Branching filaments', worm: 'A worm', protozoan: 'A single-celled parasite', mite: 'A mite', dna: 'A DNA virus', rna: 'An RNA virus', rods: 'Rods', coccobacilli: 'Coccobacilli', curved: 'Curved rods', spiral: 'A spirochete', yeast: 'A yeast', mould: 'A mould', dimorphic: 'Dimorphic: mould outside, yeast inside', nowall: 'No cell wall', insect: 'An insect' },
+    site: { lung: 'Likes to infect the lungs', skin: 'Likes to infect skin & soft tissue', urine: 'Likes to infect the urinary tract', gut: 'Likes to infect the gut', blood: 'Likes to infect the bloodstream', cns: 'Likes to infect the brain & meninges', heart: 'Likes to infect heart valves', bone: 'Likes to infect bone & joint', genital: 'Likes to infect the genital tract', liver: 'Likes to infect the liver', eye: 'Likes to infect the eye', throat: 'Likes to infect the throat', stomach: 'Likes to infect the stomach', sinus: 'Likes to infect the sinuses', stones: 'Likes to make kidney stones', mouth: 'Likes to infect the mouth', spleen: 'Likes to infect the spleen', muscle: 'Likes to infect muscle', lymph: 'Likes to infect lymph nodes & vessels' },
     lives: { gut: 'Lives in the gut', skin: 'Lives on the skin', nose: 'Lives in the nose & throat', mouth: 'Lives in the mouth', genital: 'Lives in the genital tract', soil: 'Lives in soil', water: 'Lives in water', animal: 'Lives on animals', people: 'Only lives in people' },
     host: { asplenia: 'Likes asplenics', tcell: 'Likes low T cells', neutro: 'Likes neutropenia', dka: 'Likes diabetic ketoacidosis', preg: 'Likes pregnancy', cf: 'Likes cystic fibrosis' },
     src: { food: 'Food-borne', vector: 'Spread by ticks, fleas or mosquitoes', sex: 'Sexually transmitted', hospital: 'Hospital bug', air: 'Spreads through the air', contam: 'Common blood culture contaminant', blood: 'Blood-borne', bite: 'Spread by bites', fecal: 'Fecal-oral' },
