@@ -1,11 +1,11 @@
 'use strict';
-// Direction D payoff: missions. A new mission appears every 2 hours and stays for 24 hours (up to 6 open).
+// Direction D payoff: missions. A new mission appears every 2 hours and stays for 12 hours (up to 6 open); a microbe sent out is away for 3 hours.
 // Each mission lists 3 to 5 criteria drawn from one microbe's traits (gram stain, shape, site, weak spot in
 // the host, source, an antibiotic the patient is already on), chosen so that one microbe fits them all, or
 // at most 3 close cousins that share every trait. Send one of yours: the better it fits, the more agar it brings back.
 
 window.LabExtras = (() => {
-  const H = 3600e3, SPAWN_EVERY = 2 * H, LIFE = 24 * H, MAX_OPEN = 6;
+  const H = 3600e3, SPAWN_EVERY = 2 * H, LIFE = 12 * H, AWAY = 3 * H, MAX_OPEN = 6; // Kevin, Dec 28: every 2 h, away 3 h, expire after 12 h
   // Traits. g: gram stain, k: kind, sh: shape, site, host, src, rx: amoxicillin, ceftriaxone, vancomycin,
   // metronidazole, fluconazole, each R (it survives the drug), S (the drug treats it) or ? (it depends).
   const T = {
@@ -244,7 +244,7 @@ window.LabExtras = (() => {
     const t = now(api), open = s.list.filter(m => !m.sent).sort((a, b) => a.ends - b.ends), out = s.list.filter(m => m.sent);
     const next = s.last + every(api) - t;
     return `<section class="card"><h2>Missions <span class="small muted" style="font-weight:400">\u00b7 ${s.done} done</span></h2>
-      <p class="small muted" style="margin:0">A new mission comes in every ${hm(every(api))} and stays for a day. Send the microbe that fits best. Each mission has at least one perfect fit, and the closer you get, the more agar it brings back.</p>
+      <p class="small muted" style="margin:0">A new mission comes in every ${hm(every(api))} and stays for 12 hours. A microbe you send is away for ${hm(Math.round(AWAY * (window.LabSets ? LabSets.missionSpeed(api) : 1)))}. Send the microbe that fits best. Each mission has at least one perfect fit, and the closer you get, the more agar it brings back.</p>
       <p class="small muted" style="margin:6px 0 0">Next mission in ${hm(next)}.</p></section>
     ${out.length ? `<section class="card"><h2>Out on missions</h2>${out.map(m => {
       const mic = DEX_BY_ID[m.sent.mid], back = m.sent.back <= t;
@@ -330,7 +330,7 @@ window.LabExtras = (() => {
         const lvBonus = 1 + 0.1 * (api.lv(pick.id) - 1);
         const setMult = window.LabSets ? LabSets.missionMult(api) : 1;
         const agar = Math.max(fit > 0 ? 2 : 1, Math.round((m.crit.length * 8 * Math.pow(fit, 1.5) + (perfect ? 10 : 0)) * lvBonus * setMult));
-        const t = now(api), dur = Math.round((H + m.crit.length * 15 * 60e3) * (window.LabSets ? LabSets.missionSpeed(api) : 1));
+        const t = now(api), dur = Math.round(AWAY * (window.LabSets ? LabSets.missionSpeed(api) : 1));
         m.sent = { mid: pick.id, at: t, back: t + dur, fit, perfect, agar, collected: false };
         await api.save();
         const mic = DEX_BY_ID[pick.id], best = DEX_BY_ID[m.target];
