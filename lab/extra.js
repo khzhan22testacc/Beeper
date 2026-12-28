@@ -189,15 +189,43 @@ window.LabExtras = (() => {
 
   // Choosing and sending
   let pick = null;
+  // Picker filters (Kevin, Dec 28): search by nickname or scientific name, filter by kind, and sort by or show
+  // scientific names. The kind and name choice stay between missions.
+  const KINDS = [['all', 'All'], ['pos', 'Gram +'], ['neg', 'Gram \u2212'], ['atyp', 'Other bacteria'], ['vir', 'Viruses'], ['fun', 'Fungi'], ['par', 'Parasites']];
+  const kindOf = id => { const t = tr(id); return t.k !== 'bac' ? t.k : t.g || 'atyp'; };
+  const prefs = api => { const s = x(api); s.pf = s.pf || { kind: 'all', sci: false }; return s.pf; };
+  function applySearch() {
+    const q = (pick.q || '').trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll('#labModal .ms-opt').forEach(b => {
+      const hit = !q || b.dataset.n.includes(q);
+      b.hidden = !hit; if (hit) shown++;
+    });
+    const none = document.querySelector('#labModal .ms-none');
+    if (none) none.hidden = shown > 0;
+  }
   function pickModal(api) {
-    const s = x(api), m = s.list.find(k => k.id === pick.mid), busy = away(api);
-    const mine = api.owned().filter(o => !busy.has(o.id));
+    const s = x(api), m = s.list.find(k => k.id === pick.mid), busy = away(api), pf = prefs(api);
+    const free = api.owned().filter(o => !busy.has(o.id));
+    const counts = {}; free.forEach(o => { const k = kindOf(o.id); counts[k] = (counts[k] || 0) + 1; });
+    const mine = free.filter(o => pf.kind === 'all' || kindOf(o.id) === pf.kind)
+      .sort((a, b) => (pf.sci ? a.name : a.nick).localeCompare(pf.sci ? b.name : b.nick));
     labModal(`<div class="mic-detail" style="text-align:left"><div class="mic-nick">${titleOf(m.crit)}</div><div class="ms-chips" style="margin:8px 0">${m.crit.map(c => chip(c)).join('')}</div>
       <p class="small" style="margin:0 0 6px">Who goes? ${busy.size ? `${busy.size} of yours ${busy.size > 1 ? 'are' : 'is'} out on other missions.` : ''}</p>
-      <div class="ms-grid">${mine.map(o => `<button class="ms-opt ${pick.id === o.id ? 'on' : ''}" data-action="labMsChoose" data-v="${o.id}">${dexSVG(o, { level: api.lv(o.id), mood: pick.id === o.id ? 'joy' : 'happy' })}<span class="small">${o.nick}</span></button>`).join('')}</div></div>
+      <div class="ms-find"><input type="search" class="ms-q" placeholder="Search by name" aria-label="Search your microbes by name" value="${(pick.q || '').replace(/"/g, '&quot;')}" autocomplete="off">
+        <button class="ms-sci-tog ${pf.sci ? 'on' : ''}" data-action="labMsSci" aria-pressed="${pf.sci}">${pf.sci ? 'Scientific names' : 'Nicknames'}</button></div>
+      <div class="ms-kinds">${KINDS.filter(([k]) => k === 'all' || counts[k]).map(([k, l]) => `<button class="ms-kind ${pf.kind === k ? 'on' : ''}" data-action="labMsKind" data-v="${k}">${l}</button>`).join('')}</div>
+      <div class="ms-grid ${pf.sci ? 'sci' : ''}">${mine.map(o => `<button class="ms-opt ${pick.id === o.id ? 'on' : ''}" data-action="labMsChoose" data-v="${o.id}" data-n="${(o.nick + ' ' + o.name).toLowerCase().replace(/"/g, '')}">${dexSVG(o, { level: api.lv(o.id), mood: pick.id === o.id ? 'joy' : 'happy' })}<span class="small">${pf.sci ? `<i>${o.name}</i>` : o.nick}</span></button>`).join('')}</div>
+      <p class="small muted ms-none" hidden>No microbes match that.</p></div>
       <div class="btn-row" style="margin-top:14px"><button class="btn" data-action="labMsSend" ${pick.id ? '' : 'disabled'}>${pick.id ? `Send ${DEX_BY_ID[pick.id].nick}` : 'Pick a microbe'}</button><button class="btn ghost" data-action="labClose">Cancel</button></div>`, pick.shown ? 'pl-modal ms-still' : 'pl-modal');
     pick.shown = true;
+    const q = document.querySelector('#labModal .ms-q');
+    if (q) q.addEventListener('input', () => { pick.q = q.value; applySearch(); });
+    applySearch();
+    const grid = document.querySelector('#labModal .ms-grid');
+    if (grid && pick.scroll) grid.scrollTop = pick.scroll;
   }
+  const keepScroll = () => { const g = document.querySelector('#labModal .ms-grid'); if (g) pick.scroll = g.scrollTop; };
 
   return [{
     id: 'missions', label: 'Missions',
@@ -216,7 +244,9 @@ window.LabExtras = (() => {
     },
     actions: {
       labMsPick: el => { pick = { mid: +el.dataset.v, id: '' }; pickModal(BeeperLab.api); },
-      labMsChoose: el => { pick.id = pick.id === el.dataset.v ? '' : el.dataset.v; pickModal(BeeperLab.api); },
+      labMsChoose: el => { keepScroll(); pick.id = pick.id === el.dataset.v ? '' : el.dataset.v; pickModal(BeeperLab.api); },
+      labMsKind: async el => { const api = BeeperLab.api; prefs(api).kind = el.dataset.v; pick.scroll = 0; await api.save(); pickModal(api); },
+      labMsSci: async () => { const api = BeeperLab.api, pf = prefs(api); pf.sci = !pf.sci; pick.scroll = 0; await api.save(); pickModal(api); },
       labMsSend: async () => {
         const api = BeeperLab.api, s = x(api), m = s.list.find(k => k.id === pick.mid);
         if (!m || m.sent || !pick.id) return;

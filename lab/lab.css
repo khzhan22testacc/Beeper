@@ -150,3 +150,14 @@
 .sw-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
 .sw-dot { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: rgba(242,245,239,.35); }
 .sw-dot.on { background: #F2F5EF; }
+
+/* Mission picker: search, kind filter, nickname or scientific name */
+.ms-find { display: flex; gap: 6px; margin: 0 0 6px; }
+.ms-q { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.ms-sci-tog, .ms-kind { font: inherit; font-size: 13px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); white-space: nowrap; }
+.ms-sci-tog.on, .ms-kind.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.ms-kinds { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; margin-bottom: 4px; }
+.ms-kinds::-webkit-scrollbar { display: none; }
+.ms-grid.sci { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.ms-grid.sci .small { font-size: 11px; overflow-wrap: anywhere; }
+.ms-opt[hidden] { display: none; }
