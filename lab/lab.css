@@ -72,3 +72,8 @@
 .pl-mini { position: relative; aspect-ratio: 1; padding: 0; border: 0; background: none; border-radius: 50%; box-shadow: 0 0 0 3px var(--glow), 0 0 16px var(--glow); }
 .pl-mini.open { border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 3px var(--glow); padding: 4px; }
 .pl-mini .plate, .pl-mini .mic { width: 100%; height: 100%; }
+/* Layout fixes after a real-browser check */
+.pl-bank .btn { flex-direction: column; gap: 2px; }
+.pl-ten { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pl-mini { min-width: 0; }
+.lab-modal { background: rgba(12, 17, 16, .92); }
