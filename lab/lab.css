@@ -118,3 +118,27 @@
 /* Text inside the light card of a modal stays dark enough to read. */
 .lab-modal .mic-detail .small { color: var(--muted); }
 .lab-modal .mic-detail { color: var(--ink); }
+/* Direction C: lab games */
+.gm-card { border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg); padding: 10px 12px; margin-top: 10px; }
+.gm-top { display: flex; gap: 10px; align-items: center; }
+.gm-mic { width: 64px; flex: none; display: inline-block; }
+.gm-opts { display: grid; gap: 8px; margin-top: 12px; }
+.gm-opts.two { grid-template-columns: 1fr 1fr; }
+.gm-opt { padding: 10px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; text-align: left; line-height: 1.25; }
+.gm-opts.two .gm-opt { text-align: center; }
+.gm-opt.gm-pos { border-color: #A98BD8; } .gm-opt.gm-neg { border-color: #E89AB8; }
+.gm-opt.right, .gm-pick.right { border-color: #23704F; background: #DAEDE1; }
+.gm-opt.wrong, .gm-pick.wrong { border-color: #A93D2A; background: #F5DFD8; }
+.gm-opt.dim, .gm-pick.dim { opacity: .5; }
+.gm-opt:disabled, .gm-pick:disabled { color: var(--ink); }
+.gm-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gm-pick { display: flex; gap: 6px; align-items: center; text-align: left; padding: 6px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; line-height: 1.2; }
+.gm-pick .gm-mic { width: 46px; }
+.gm-pick .small { color: var(--ink) !important; }
+.gm-slide { width: 120px; margin: 8px auto 4px; padding: 10px; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 55%, #E9E4F3); border: 2px solid var(--line); }
+.gm-slide .gm-mic { width: 100%; }
+.gm-why { margin: 12px 0 0; font-size: .95em; }
+.gm-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+.gm-mini { width: 40px; border-radius: 10px; border: 2px solid transparent; }
+.gm-mini.right { border-color: #23704F; } .gm-mini.wrong { border-color: #A93D2A; }
+.gm-page { text-align: left; background: rgba(199,146,234,.14); border-radius: 10px; padding: 8px 10px; margin: 10px 0 0; }
