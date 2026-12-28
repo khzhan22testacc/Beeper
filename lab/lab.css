@@ -115,3 +115,17 @@
 .pl-ten { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .pl-mini { min-width: 0; }
 .lab-modal { background: rgba(12, 17, 16, .92); }
+/* Direction B: research projects */
+.pj-card { border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg); padding: 10px 12px; margin-top: 10px; }
+.pj-card.active { border-color: #9CC4E8; }
+.pj-card.ready { border-color: #E6C36A; background: rgba(242,193,78,.12); }
+.pj-head { display: flex; justify-content: space-between; gap: 8px; }
+.pj-team { display: flex; gap: 6px; margin-top: 6px; }
+.pj-mic { width: 52px; display: inline-block; }
+.pj-need { margin-top: 10px; }
+.pj-opts { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.pj-opt { flex: none; width: 72px; display: flex; flex-direction: column; align-items: center; padding: 4px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); line-height: 1.15; }
+.pj-opt .mic { width: 50px; }
+.pj-opt.on { border-color: #5DA9E9; box-shadow: 0 0 0 3px rgba(93,169,233,.35); }
+.pj-opt:disabled { opacity: .35; }
+.pj-page { text-align: left; background: rgba(93,169,233,.12); border-radius: 10px; padding: 8px 10px; margin: 10px 0 0; }
