@@ -629,7 +629,8 @@ function dexNextNeed(copies) { const lv = dexLevel(copies); return lv >= DEX_LEV
 const dexSVG = dexArt;
 
 // Plates: each one grows a different set of microbes and has its own odds.
-const RARITY_WEIGHT = { 1: 60, 2: 28, 3: 10, 4: 2 };
+// Weight of one microbe of each rarity. Rarer always means less likely, on every plate.
+const RARITY_WEIGHT = { 1: 10, 2: 4, 3: 1.5, 4: 0.5 };
 const PLATES = [
   { id: 'blood', medium: 'blood', name: 'Blood agar', cost: 10, note: 'Grows most bacteria.', members: ['goldie', 'epi', 'lancey', 'chainy', 'fae', 'cole', 'mucy', 'pyo', 'spore', 'chilly', 'boxcar'] },
   { id: 'choc', medium: 'choc', name: 'Chocolate agar', cost: 10, note: 'For fussy bacteria that need extra nutrients.', members: ['hemi', 'lancey', 'goldie', 'chainy', 'bean'] },
@@ -637,13 +638,12 @@ const PLATES = [
   { id: 'sab', medium: 'sab', name: 'Sabouraud agar', cost: 10, note: 'Acidic agar for fungi.', members: ['bud', 'fuzz', 'halo'] },
   { id: 'cell', medium: 'cell', name: 'Cell culture', cost: 12, note: 'Viruses only grow inside living cells.', members: ['spike', 'pox', 'retro', 'bullet'] },
   { id: 'special', medium: 'smear', name: 'Special stains & media', cost: 15, note: 'For microbes that won\u2019t grow on routine plates: acid-fast stains, smears, BCYE agar and more.', members: ['corky', 'leafy', 'wobbly', 'tower', 'cordy', 'twirl', 'ticky', 'ringo', 'kitty'] },
-  { id: 'gold', medium: 'gold', name: 'Golden plate', cost: 30, note: 'Any microbe, with much better odds of rare ones.', members: ROSTER3.map(r => r[0]), weights: { 1: 30, 2: 35, 3: 27, 4: 8 } },
+  { id: 'gold', medium: 'gold', name: 'Golden plate', cost: 30, note: 'Any microbe, with much better odds of rare ones.', members: ROSTER3.map(r => r[0]), weights: { 1: 4, 2: 4, 3: 4, 4: 3 } },
 ];
 const PLATE_BY_ID = Object.fromEntries(PLATES.map(p => [p.id, p]));
-// Chance of each microbe on a plate: the rarity's weight, split evenly among the plate's microbes of that rarity.
+// Chance of each microbe on a plate: its rarity's weight over the plate's total.
 function plateRates(plate, weights = plate.weights || RARITY_WEIGHT) {
   const ms = plate.members.map(id => DEX_BY_ID[id]);
-  const rs = [...new Set(ms.map(m => m.r))];
-  const total = rs.reduce((t, r) => t + weights[r], 0);
-  return ms.map(m => ({ m, p: weights[m.r] / total / ms.filter(x => x.r === m.r).length }));
+  const total = ms.reduce((t, m) => t + weights[m.r], 0);
+  return ms.map(m => ({ m, p: weights[m.r] / total }));
 }
