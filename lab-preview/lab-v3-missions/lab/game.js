@@ -149,6 +149,26 @@ window.BeeperLab = (() => {
       <div class="pl-ten">${results.map((x, i) => `<button class="pl-mini" data-action="labLiftOne" data-v="${i}" style="--glow:${RARITY_GLOW[x.m.r]}" aria-label="Plate ${i + 1}">${plateSVG({ medium: pl.medium, colonies: colonyField(i * 13 + 5, 6, [x.m.pal, '#fff']) })}</button>`).join('')}</div>
       <div class="v2-sum"></div><div class="btn-row" style="margin-top:16px"><button class="btn" data-action="labLiftAll">Open all</button></div>`, 'pl-modal');
   }
+  // Swipe through the microbes from a 10-pack, one card at a time.
+  function openSwipe(start) {
+    const back = pending, n = back.length;
+    labModal(`<p class="small sw-count" aria-live="polite">${start + 1} of ${n} · swipe for more</p>
+      <div class="sw-track">${back.map(x => `<div class="sw-slide">${card(x.m, resultNote(x))}</div>`).join('')}</div>
+      <div class="sw-dots">${back.map((x, i) => `<button class="sw-dot ${i === start ? 'on' : ''}" data-action="labSwipeTo" data-v="${i}" aria-label="Microbe ${i + 1}"></button>`).join('')}</div>
+      <div class="btn-row" style="margin-top:12px"><button class="btn ghost" data-action="labBackTen">Back to plates</button><button class="btn" data-action="labClose">Done</button></div>`, 'pl-modal sw-modal');
+    pending = back;
+    const tr = document.querySelector('#labModal .sw-track');
+    if (!tr) return;
+    tr.scrollLeft = start * tr.clientWidth;
+    let at = start;
+    tr.addEventListener('scroll', () => {
+      const i = Math.max(0, Math.min(n - 1, Math.round(tr.scrollLeft / tr.clientWidth)));
+      if (i === at) return;
+      at = i;
+      const c = document.querySelector('#labModal .sw-count'); if (c) c.textContent = `${i + 1} of ${n}${i < n - 1 ? ' \u00b7 swipe for more' : ''}`;
+      document.querySelectorAll('#labModal .sw-dot').forEach((d, k) => d.classList.toggle('on', k === i));
+    }, { passive: true });
+  }
   function liftOne(i) {
     const x = pending[i], el = document.querySelector(`#labModal .pl-mini[data-v="${i}"]`);
     if (!el || el.classList.contains('open')) return;
@@ -159,9 +179,9 @@ window.BeeperLab = (() => {
     if (!document.querySelector('#labModal .pl-mini:not(.open)')) {
       const ups = pending.filter(r => !r.isNew && r.after > r.before), news = pending.filter(r => r.isNew);
       const sum = document.querySelector('#labModal .v2-sum');
-      if (sum) sum.innerHTML = `<p class="small">${news.length} new \u00b7 ${ups.length} level-up${ups.length === 1 ? '' : 's'}${ups.length ? `: ${ups.map(r => `${r.m.nick} Lv ${r.after}`).join(', ')}` : ''}. Tap one to read about it.</p>`;
+      if (sum) sum.innerHTML = `<p class="small">${news.length} new \u00b7 ${ups.length} level-up${ups.length === 1 ? '' : 's'}${ups.length ? `: ${ups.map(r => `${r.m.nick} Lv ${r.after}`).join(', ')}` : ''}. Tap one, or swipe through them all.</p>`;
       const row = document.querySelector('#labModal .btn-row');
-      if (row) row.innerHTML = '<button class="btn" data-action="labClose">Done</button>';
+      if (row) row.innerHTML = '<button class="btn" data-action="labShowPending" data-v="0">Swipe through</button><button class="btn ghost" data-action="labClose">Done</button>';
     }
   }
 
@@ -176,7 +196,13 @@ window.BeeperLab = (() => {
   // ---------- Actions ----------
   const baseActions = {
     labTab: el => { tab = el.dataset.v; render(); },
-    labPlate: el => { plateId = el.dataset.v; render(); },
+    labPlate: el => {
+      // Keep the plate strip where it was scrolled; a re-render would snap it back to the left.
+      const strip = document.querySelector('.v3-plates'), x = strip ? strip.scrollLeft : 0, y = window.scrollY;
+      plateId = el.dataset.v; render();
+      const again = document.querySelector('.v3-plates'); if (again) again.scrollLeft = x;
+      window.scrollTo(0, y);
+    },
     labPull1: async () => {
       const pl = PLATE_BY_ID[plateId], cost = costOf(pl);
       if (st.agar < cost) return toast('Not enough agar yet. Do a few more questions!');
@@ -201,11 +227,8 @@ window.BeeperLab = (() => {
     labLift: el => { el.classList.remove('wiggle'); el.classList.add('lift'); setTimeout(() => showResult(pending[0]), 450); },
     labLiftOne: el => liftOne(Number(el.dataset.v)),
     labLiftAll: () => pending.forEach((_, i) => setTimeout(() => liftOne(i), i * 110)),
-    labShowPending: el => {
-      const x = pending[Number(el.dataset.v)], back = pending;
-      labModal(`<div class="pop-in">${card(x.m, resultNote(x))}</div><div class="btn-row" style="margin-top:14px"><button class="btn" data-action="labBackTen">Back to plates</button></div>`, 'pl-modal');
-      pending = back;
-    },
+    labShowPending: el => openSwipe(Number(el.dataset.v) || 0),
+    labSwipeTo: el => { const tr = document.querySelector('#labModal .sw-track'); if (tr) tr.scrollTo({ left: Number(el.dataset.v) * tr.clientWidth, behavior: 'smooth' }); },
     labBackTen: () => { const back = pending; openTen(back, PLATE_BY_ID[plateId]); back.forEach((_, i) => liftOne(i)); },
     labClose: () => { labCloseModal(); render(); },
     labShow: async el => {
