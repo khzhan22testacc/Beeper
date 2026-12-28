@@ -183,7 +183,8 @@
 /* Compact microbe sheet (Dec 28): fits the screen, scrolls inside, Close always in view */
 .mp-modal { align-items: center; }
 .mp-modal .lab-modal-in { margin: 0; }
-.mp-sheet { position: relative; display: flex; flex-direction: column; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
+.mp-modal { padding: 16px 12px; }
+.mp-sheet { position: relative; display: flex; flex-direction: column; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
 .mp-body { overflow-y: auto; min-height: 0; border-radius: 16px; }
 .mp-body .v2-big { width: 120px; }
 .mp-body .mic-big { margin-bottom: 2px; }
@@ -191,7 +192,9 @@
 .mp-body .v2-facts { max-height: none; overflow: visible; margin-top: 8px; }
 .mp-body .v2-fact { padding: 6px 2px; font-size: .88rem; }
 .mp-body .v2-fact.more::before, .mp-body .v2-fact.more b::before { content: none; }
-.mp-foot { margin-top: 10px; flex: none; }
+.mp-foot { margin-top: 8px; flex: none; }
+.mp-foot .btn { padding-top: 8px; padding-bottom: 8px; }
+.v3-free .btn { white-space: nowrap; }
 .mp-x { position: absolute; top: 6px; right: 6px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(30,42,39,.75); color: #fff; font-size: 22px; line-height: 34px; padding: 0; }
 /* Daily free plate, free plate badges and specialty drops (Dec 28) */
 .v3-free { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: rgba(93,169,233,.14); }
