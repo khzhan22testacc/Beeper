@@ -84,13 +84,26 @@ window.LabExtras = (() => {
   // Where each microbe normally lives (Kevin, Dec 28: keep "lives in" apart from "likes to infect"). Body sites here;
   // soil, water and animals come from the source column, and "mouth flora" becomes lives in the mouth.
   const LIVES = {
-    goldie: 'skin nose', mrsa: 'skin nose', epi: 'skin', slug: 'skin', ssap: 'genital', cole: 'gut', lancey: 'nose', chainy: 'nose skin',
-    gbs: 'gut genital', fae: 'gut', vre: 'gut', egall: 'gut', bud: 'gut mouth genital', hemi: 'nose', bean: 'nose', morax: 'nose',
-    kking: 'nose', hpara: 'nose', cdip: 'nose', sdys: 'nose skin', mucy: 'gut', spore: 'gut', corky: 'gut', perf: 'gut', csept: 'gut',
+    goldie: 'skin nose', mrsa: 'skin nose', epi: 'skin', slug: 'skin', ssap: 'genital', cole: 'gut',
+    gbs: 'gut genital', fae: 'gut', vre: 'gut', egall: 'gut', bud: 'gut mouth genital',
+    kking: 'nose', hpara: 'nose', sdys: 'nose skin', mucy: 'gut', spore: 'gut', corky: 'gut', perf: 'gut', csept: 'gut',
     acne: 'skin', cjei: 'skin', prot: 'gut', pvulg: 'gut', citro: 'gut', enterob: 'gut', kaero: 'gut', morga: 'gut', provid: 'gut',
-    hafnia: 'gut', salty: 'gut', bfrag: 'gut', eggerth: 'gut', sgall: 'gut', lacto: 'gut genital mouth', fine: 'skin gut', pepto: 'gut',
+    hafnia: 'gut', bfrag: 'gut', eggerth: 'gut', sgall: 'gut', lacto: 'gut genital mouth', fine: 'skin gut', pepto: 'gut',
     sang: 'gut', cauris: 'skin', cpara: 'skin', malass: 'skin', tinea: 'skin', cglab: 'gut genital', ckru: 'gut', clus: 'gut',
-    ctrop: 'gut', cdub: '', sacch: 'gut', scabies: 'skin', trich: 'genital', chilly: 'soil', tower: '', urea: 'genital', mhom: 'genital',
+    ctrop: 'gut', cdub: 'mouth', sacch: 'gut', scabies: 'skin', trich: 'genital people', chilly: 'soil', tower: '', urea: 'genital', mhom: 'genital',
+    // Dec 28 sweep (Kevin asked to fill "none listed"): human-only reservoirs get "people"; habitats from Wikipedia and
+    // standard references. Left blank where the natural home is unknown or mixed: acin, aero, arcano, cpneu, covid.
+    wobbly: 'people', pox: 'people', cordy: 'people', twirl: 'people', ringo: 'people', povale: 'people', pvivax: 'people',
+    retro: 'people', gono: 'people', pcp: 'people', cmv: 'people', hsv: 'mouth people', hsv2: 'genital people',
+    bbacil: 'people', bquin: 'people', bpert: 'people', hduc: 'people', kgran: 'people', ctrach: 'people', mgen: 'genital people',
+    babesia: 'animal', leish: 'animal', trypano: 'animal', chik: 'animal', dengue: 'animal', yfv: 'animal', zika: 'animal',
+    adeno: 'nose gut people', bkv: 'people', jcpoly: 'people', coxs: 'gut people', entero: 'gut people', ebv: 'mouth people',
+    hhv8: 'mouth people', hpv: 'skin genital people', hepb: 'people', hepc: 'people', hepd: 'people', htlv: 'people',
+    measles: 'people', mollus: 'skin people', mumps: 'people', paraflu: 'people', rhino: 'people', rsv: 'people',
+    rubella: 'people', parvo: 'people',
+    // Human-only microbes that already had a habitat.
+    lancey: 'nose people', chainy: 'nose skin people', hemi: 'nose people', bean: 'nose people', cdip: 'nose people',
+    morax: 'nose people', salty: 'gut people', enta: 'people', hepa: 'people',
   };
   const ENV = ['water', 'soil', 'animal'];
   const tr = id => {
@@ -104,7 +117,7 @@ window.LabExtras = (() => {
     k: { vir: 'A virus', fun: 'A fungus', par: 'A parasite' },
     sh: { cocci: 'Cocci', intra: 'Lives only inside cells', acidfast: 'Acid-fast', branch: 'Branching filaments', worm: 'A worm', protozoan: 'A single-celled parasite', mite: 'A mite', dna: 'A DNA virus', rna: 'An RNA virus', rods: 'Rods', coccobacilli: 'Coccobacilli', curved: 'Curved rods', spiral: 'A spirochete', yeast: 'A yeast', mould: 'A mould', dimorphic: 'Dimorphic: mould outside, yeast inside', nowall: 'No cell wall' },
     site: { lung: 'Likes to infect the lungs', skin: 'Likes to infect skin & soft tissue', urine: 'Likes to infect the urinary tract', gut: 'Likes to infect the gut', blood: 'Likes to infect the bloodstream', cns: 'Likes to infect the brain & meninges', heart: 'Likes to infect heart valves', bone: 'Likes to infect bone & joint', genital: 'Likes to infect the genital tract', liver: 'Likes to infect the liver', eye: 'Likes to infect the eye', throat: 'Likes to infect the throat', stomach: 'Likes to infect the stomach', sinus: 'Likes to infect the sinuses', stones: 'Likes to make kidney stones', mouth: 'Likes to infect the mouth', spleen: 'Likes to infect the spleen' },
-    lives: { gut: 'Lives in the gut', skin: 'Lives on the skin', nose: 'Lives in the nose & throat', mouth: 'Lives in the mouth', genital: 'Lives in the genital tract', soil: 'Lives in soil', water: 'Lives in water', animal: 'Lives on animals' },
+    lives: { gut: 'Lives in the gut', skin: 'Lives on the skin', nose: 'Lives in the nose & throat', mouth: 'Lives in the mouth', genital: 'Lives in the genital tract', soil: 'Lives in soil', water: 'Lives in water', animal: 'Lives on animals', people: 'Only lives in people' },
     host: { asplenia: 'Likes asplenics', tcell: 'Likes low T cells', neutro: 'Likes neutropenia', dka: 'Likes diabetic ketoacidosis', preg: 'Likes pregnancy', cf: 'Likes cystic fibrosis' },
     src: { food: 'Food-borne', vector: 'Spread by ticks, fleas or mosquitoes', sex: 'Sexually transmitted', hospital: 'Hospital bug', air: 'Spreads through the air', contam: 'Common blood culture contaminant', blood: 'Blood-borne', bite: 'Spread by bites', fecal: 'Fecal-oral' },
   };
@@ -283,7 +296,9 @@ window.LabExtras = (() => {
       const t = tr(m.id), sh = v => LABEL.site[v].replace(/^Likes to (infect|make) (the )?/, ''), lc = v => v.charAt(0).toLowerCase() + v.slice(1);
       const head = [t.g ? LABEL.g[t.g] : t.k !== 'bac' ? LABEL.k[t.k] : '', t.sh ? LABEL.sh[t.sh] : ''].filter(Boolean).join(' \u00b7 ');
       const rows = [head];
-      if (t.lives.length) rows.push(`Lives ${t.lives.map(v => LABEL.lives[v].replace(/^Lives /, '')).join(', ')}`);
+      const lv = t.lives.filter(v => v !== 'people');
+      if (lv.length) rows.push(`Lives ${lv.map(v => LABEL.lives[v].replace(/^Lives /, '')).join(', ')}`);
+      if (t.lives.includes('people')) rows.push(LABEL.lives.people);
       rows.push(`Likes to infect: ${t.site.map(sh).join(', ')}`);
       if (t.host.length) rows.push(t.host.map(v => LABEL.host[v]).join(', '));
       if (t.src.length) rows.push(t.src.map(v => LABEL.src[v]).join(', '));
