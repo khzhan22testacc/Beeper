@@ -289,8 +289,12 @@ function microbeOfRarity(r, from = MICROBES) {
 }
 function rarityBadge(r) { return `<span class="rar ${RARITY[r].cls}">${RARITY[r].stars} ${RARITY[r].name}</span>`; }
 // Full-screen layer for reveals; closes on Escape, on leaving the Lab or with labCloseModal().
+// Phone back (Kevin, Dec 28): opening a layer adds one history step (app.js navPush), so Android back
+// closes the layer instead of leaving the Lab. Closing it with a button takes that step back off.
+let labModalNav = false, labIgnorePop = 0;
 function labModal(html, cls = '') {
-  labCloseModal();
+  const had = !!document.getElementById('labModal');
+  labRemoveModal();
   const el = document.createElement('div');
   el.id = 'labModal';
   el.className = 'lab-modal ' + cls;
@@ -298,9 +302,15 @@ function labModal(html, cls = '') {
   el.setAttribute('aria-modal', 'true');
   el.innerHTML = `<div class="lab-modal-in">${html}</div>`;
   document.body.appendChild(el);
+  if (!had && !labModalNav && typeof navPush === 'function' && typeof state !== 'undefined' && state.view === 'lab') { navPush(); labModalNav = true; }
   return el;
 }
-function labCloseModal() { const el = document.getElementById('labModal'); if (el) el.remove(); }
+function labRemoveModal() { const el = document.getElementById('labModal'); if (el) el.remove(); }
+function labCloseModal() {
+  const had = !!document.getElementById('labModal');
+  labRemoveModal();
+  if (had && labModalNav) { labModalNav = false; if (typeof navBack === 'function' && typeof navDepth === 'number' && navDepth > 0) { labIgnorePop += 1; navBack(1); } }
+}
 document.addEventListener('keydown', e => { if (e.key === 'Escape') labCloseModal(); });
 function labBurst(el, color) {
   if (!el || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
