@@ -110,3 +110,8 @@
 .bm-pick.done { border-color: #E6C36A; }
 .bm-res { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { .bm-site.armed .bm-ring { animation: none; } }
+/* Layout fixes after a real-browser check */
+.pl-bank .btn { flex-direction: column; gap: 2px; }
+.pl-ten { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pl-mini { min-width: 0; }
+.lab-modal { background: rgba(12, 17, 16, .92); }
