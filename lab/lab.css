@@ -90,3 +90,28 @@
 .v2-fact.locked b::before { content: "\1F512  "; }
 .dex-new.up { background: #C792EA; }
 .mic.sil { filter: brightness(0) opacity(.18); }
+/* v3: plates, level bar, quiz buddy */
+.v3-agar { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.v3-plates { display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 4px; scroll-snap-type: x mandatory; }
+.v3-plate { flex: none; width: 84px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg); font-size: .8rem; font-weight: 700; line-height: 1.15; text-align: center; }
+.v3-plate .plate { width: 56px; height: 56px; }
+.v3-plate.on { border-color: var(--btn); box-shadow: 0 0 0 2px var(--btn); }
+.v3-members { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
+.v3-mem { display: flex; flex-direction: column; align-items: center; padding: 4px 2px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); }
+.v3-mem .mic { width: 48px; }
+.v3-mem.r2 { border-color: #9CC4E8; } .v3-mem.r3 { border-color: #C9A6EA; } .v3-mem.r4 { border-color: #E6C36A; }
+.v3-mem.locked .mic { filter: brightness(0) opacity(.18); }
+.v3-lvbar { height: 8px; border-radius: 999px; background: var(--bg); border: 1.5px solid var(--line); overflow: hidden; margin: 10px 20px 0; }
+.v3-lvbar span { display: block; height: 100%; background: #C792EA; }
+.qb { width: 64px; display: flex; justify-content: flex-end; }
+.qb .mic { width: 46px; height: 46px; }
+.qb.hop .mic { animation: qb-hop .6s cubic-bezier(.2,1.6,.4,1); }
+.qb.droop .mic { animation: qb-droop .7s ease-in-out; }
+@keyframes qb-hop { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-12px) scale(1.15); } 100% { transform: translateY(0) scale(1); } }
+@keyframes qb-droop { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-10deg) translateY(3px); } 60% { transform: rotate(8deg) translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .qb .mic { animation: none !important; } }
+/* Layout fixes after a real-browser check */
+.pl-bank .btn { flex-direction: column; gap: 2px; }
+.pl-ten { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pl-mini { min-width: 0; }
+.lab-modal { background: rgba(12, 17, 16, .92); }
