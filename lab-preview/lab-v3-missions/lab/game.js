@@ -43,7 +43,9 @@ window.BeeperLab = (() => {
     st.copies[m.id] = had + 1;
     if (!had && !st.fresh.includes(m.id)) st.fresh.push(m.id);
     if (!st.buddy) st.buddy = m.id;
-    return { m, isNew: !had, before, after: lv(m.id), overflow, src };
+    const res = { m, isNew: !had, before, after: lv(m.id), overflow, src };
+    res.bonusAgar = hook('grantAgar', 0, res); if (res.bonusAgar) st.agar += res.bonusAgar; // set bonuses for new finds and level-ups
+    return res;
   }
   function pullOne(pl) {
     const m = roll(pl);
@@ -53,11 +55,12 @@ window.BeeperLab = (() => {
     return grant(m);
   }
   function resultNote(res) {
-    if (res.isNew) return '<p class="v2-tag new">New microbe! Fact 1 unlocked.</p>';
+    const plus = res.bonusAgar ? `<p class="v2-tag">Set bonus: +${res.bonusAgar} agar.</p>` : '';
+    if (res.isNew) return '<p class="v2-tag new">New microbe! Fact 1 unlocked.</p>' + plus;
     if (res.overflow) return `<p class="v2-tag">Already maxed, so it turned into ${res.overflow} agar.</p>`;
     if (res.after > res.before) {
       const extra = res.after === 3 ? ' and an accessory' : res.after === 5 ? ' and its shiny look' : '';
-      return `<p class="v2-tag up">Level up! Lv ${res.after}: \u201c${DEX_LEVEL_NAMES[res.after - 1]}\u201d${extra} unlocked.</p><p class="v2-newfact">${res.m.facts[res.after - 1]}</p>`;
+      return `<p class="v2-tag up">Level up! Lv ${res.after}: \u201c${DEX_LEVEL_NAMES[res.after - 1]}\u201d${extra} unlocked.</p><p class="v2-newfact">${res.m.facts[res.after - 1]}</p>` + plus;
     }
     const c = st.copies[res.m.id], next = dexNextNeed(c);
     return `<p class="v2-tag">Copy ${c}. ${next ? `${next - c} more for Lv ${res.after + 1}.` : ''}</p>`;
@@ -269,10 +272,13 @@ window.BeeperLab = (() => {
     },
     labPull1: async () => {
       const pl = PLATE_BY_ID[plateId], cost = costOf(pl);
+      let paid = false;
       if (tix(pl.id)) st.tickets[pl.id] -= 1;
       else if (st.agar < cost) return toast('Not enough agar yet. Do a few more questions!');
-      else st.agar -= cost;
-      const res = pullOne(pl); await save(); render(); openSingle(res, pl);
+      else { st.agar -= cost; paid = true; }
+      const res = pullOne(pl);
+      if (paid && Math.random() < hook('refundChance', 0)) { st.agar += cost; toast(`Lucky! That plate was free (+${cost} agar back).`); }
+      await save(); render(); openSingle(res, pl);
     },
     labPull10: async () => {
       const pl = PLATE_BY_ID[plateId], cost = costOf(pl) * 9;
@@ -288,6 +294,8 @@ window.BeeperLab = (() => {
         results.push(grant(labPick(rates.filter(x => x.m.r >= 3), x => x.p).m));
         st.since[pl.id] = 0;
       }
+      const free = results.filter(() => Math.random() < hook('refundChance', 0)).length;
+      if (free) { st.agar += free * costOf(pl); toast(`Lucky! ${free} of those plates ${free === 1 ? 'was' : 'were'} free (+${free * costOf(pl)} agar back).`); }
       await save(); render(); openTen(results, pl);
     },
     labLift: el => { el.classList.remove('wiggle'); el.classList.add('lift'); setTimeout(() => showResult(pending[0]), 520); },
@@ -337,8 +345,8 @@ window.BeeperLab = (() => {
       let drop = '';
       const sys = (info.item && info.item.q && info.item.q.system) || 'Other';
       if (Math.random() < hook('dropChance', DROP_CHANCE)) {
-        const pl = dropFor(sys); st.tickets = st.tickets || {}; st.tickets[pl.id] = (st.tickets[pl.id] || 0) + 1;
-        drop = ` \u00b7 ${sys} dropped a free ${pl.name}!`;
+        const pl = dropFor(sys); st.tickets = st.tickets || {}; const k = hook('dropCount', 1); st.tickets[pl.id] = (st.tickets[pl.id] || 0) + k;
+        drop = k > 1 ? ` \u00b7 ${sys} dropped ${k} free ${pl.name} plates!` : ` \u00b7 ${sys} dropped a free ${pl.name}!`;
       }
       extras().forEach(e => e.onAnswer && e.onAnswer(api, info));
       save();

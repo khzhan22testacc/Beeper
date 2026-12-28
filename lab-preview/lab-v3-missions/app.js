@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION = '4.6.7-lab.v3-missions-r7';
+const APP_VERSION = '4.6.8-lab.v3-missions-r8';
 const NOTE_MAX_WORDS = 200;
 
 // Shared banks: the app checks this list on launch and pulls any bank that changed.
