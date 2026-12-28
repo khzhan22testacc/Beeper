@@ -114,6 +114,7 @@ window.BeeperLab = (() => {
     const since = st.since[pl.id] || 0, hasRare = rates.some(x => x.m.r === 3);
     return `<section class="card">
       <div class="v3-agar"><div class="lab-top-num">${st.agar} agar</div><span class="small muted">+${AGAR_RIGHT} for a right answer, +${AGAR_WRONG} for a wrong one, +${STREAK_AGAR} per ${STREAK_EVERY} in a row</span></div>
+      <p class="small muted v3-stats">Plates opened: <b>${st.pulls}</b>${window.LabTraits ? ` \u00b7 Perfect-fit missions: <b>${LabTraits.perfectCount(api)}</b> of ${LabTraits.doneCount(api)}` : ''}</p>
       ${st.freeDay !== dayKey() ? `<div class="v3-free"><span class="small"><b>Free plate today.</b> A random plate, on the house.</span><button class="btn primary" data-action="labFreeDaily">Open it</button></div>` : ''}
       <div class="v3-plates" role="tablist">${PLATES.map(p => `<button class="v3-plate ${p.id === plateId ? 'on' : ''}" data-action="labPlate" data-v="${p.id}" role="tab" aria-selected="${p.id === plateId}">${plateSVG({ medium: p.medium, colonies: colonyField(p.id.length * 17, 7, p.members.slice(0, 4).map(id => DEX_BY_ID[id].pal)) })}<span>${p.name.replace(' agar', '').replace('Special stains & media', 'Special')}</span><span class="small muted">${costOf(p)} agar</span>${tix(p.id) ? `<span class="v3-tix">${tix(p.id)} free</span>` : ''}</button>`).join('')}</div>
     </section>
@@ -150,7 +151,7 @@ window.BeeperLab = (() => {
   function collectionView() {
     const pf = colPrefs(), T = window.LabTraits, kindName = m => { const k = T && T.KINDS.find(z => z[0] === T.kindOf(m.id)); return k ? k[1] : ''; };
     let lastKind = '';
-    return `<section class="card"><h2>Collection <span class="small muted" style="font-weight:400">\u00b7 ${owned().length}/${DEX.length} \u00b7 ${DEX.reduce((t, m) => t + lv(m.id), 0)}/${DEX.length * 5} facts</span></h2>
+    return `<section class="card"><h2>Collection <span class="small muted" style="font-weight:400">\u00b7 ${owned().length}/${DEX.length} \u00b7 ${DEX.reduce((t, m) => t + lv(m.id), 0)}/${DEX.length * 5} facts \u00b7 ${st.pulls} plates opened</span></h2>
       <div class="col-tools"><div class="ms-kinds">${SORTS.filter(([k]) => k !== 'kind' || T).map(([k, l]) => `<button class="ms-kind ${pf.sort === k ? 'on' : ''}" data-action="labColSort" data-v="${k}" aria-pressed="${pf.sort === k}">${l}</button>`).join('')}</div>
         <button class="ms-sci-tog ${pf.sci ? 'on' : ''}" data-action="labColSci" aria-pressed="${pf.sci}">${pf.sci ? 'Scientific names' : 'Nicknames'}</button></div>
       <div class="dex ${pf.sci ? 'sci' : ''}">${sortedDex().map(m => {
