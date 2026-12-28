@@ -31,7 +31,7 @@ window.LabExtras = (() => {
     pox: ['', 'vir', 'dna', 'skin', 'tcell', 'air', 'RRRRR'],
     tower: ['neg', 'bac', 'rods', 'lung', 'tcell', 'water', 'RRRRR'],
     cordy: ['', 'bac', 'acidfast', 'lung', 'tcell', 'air', 'RRRRR'],
-    twirl: ['', 'bac', 'spiral', 'genital skin cns', '', 'sex', 'S?RRR'],
+    twirl: ['', 'bac', 'spiral', 'genital skin cns', '', 'sex', 'SSRRR'],
     ticky: ['', 'bac', 'spiral', 'skin heart bone cns', '', 'animal vector', 'SSRRR'],
     ringo: ['', 'par', 'protozoan', 'blood cns', '', 'vector', 'RRRRR'],
     comma: ['neg', 'bac', 'curved', 'gut', '', 'water food', '??RRR'],
@@ -62,18 +62,37 @@ window.LabExtras = (() => {
     strongy: ['', 'par', 'worm', 'gut lung', 'tcell', 'soil', 'RRRRR'],
   };
   if (typeof BIG_T !== 'undefined') Object.assign(T, BIG_T);
+  if (T.capno) T.capno[5] = 'animal bite'; // a dog's mouth, not ours
   const DRUGS = ['amoxicillin', 'ceftriaxone', 'vancomycin', 'metronidazole', 'fluconazole', 'voriconazole'];
   const VORI = { bud: '?', fuzz: 'S', halo: 'S', histo: '?' }; // every other microbe survives voriconazole
-  const tr = id => { const [g, k, sh, site, host, src, rx] = T[id]; return { g, k, sh, site: site.split(' '), host: host ? host.split(' ') : [], src: src ? src.split(' ') : [], rx: rx + (VORI[id] || 'R') }; };
+  // Where each microbe normally lives (Kevin, Dec 28: keep "lives in" apart from "likes to infect"). Body sites here;
+  // soil, water and animals come from the source column, and "mouth flora" becomes lives in the mouth.
+  const LIVES = {
+    goldie: 'skin nose', mrsa: 'skin nose', epi: 'skin', slug: 'skin', ssap: 'genital', cole: 'gut', lancey: 'nose', chainy: 'nose skin',
+    gbs: 'gut genital', fae: 'gut', vre: 'gut', egall: 'gut', bud: 'gut mouth genital', hemi: 'nose', bean: 'nose', morax: 'nose',
+    kking: 'nose', hpara: 'nose', cdip: 'nose', sdys: 'nose skin', mucy: 'gut', spore: 'gut', corky: 'gut', perf: 'gut', csept: 'gut',
+    acne: 'skin', cjei: 'skin', prot: 'gut', pvulg: 'gut', citro: 'gut', enterob: 'gut', kaero: 'gut', morga: 'gut', provid: 'gut',
+    hafnia: 'gut', salty: 'gut', bfrag: 'gut', eggerth: 'gut', sgall: 'gut', lacto: 'gut genital mouth', fine: 'skin gut', pepto: 'gut',
+    sang: 'gut', cauris: 'skin', cpara: 'skin', malass: 'skin', tinea: 'skin', cglab: 'gut genital', ckru: 'gut', clus: 'gut',
+    ctrop: 'gut', cdub: '', sacch: 'gut', scabies: 'skin', trich: 'genital', chilly: 'soil', tower: '', urea: 'genital', mhom: 'genital',
+  };
+  const ENV = ['water', 'soil', 'animal'];
+  const tr = id => {
+    const [g, k, sh, site, host, src, rx] = T[id], from = src ? src.split(' ') : [];
+    const lives = (LIVES[id] || '').split(' ').filter(Boolean);
+    from.forEach(v => { if (ENV.includes(v) && !lives.includes(v)) lives.push(v); if (v === 'oral' && !lives.includes('mouth')) lives.push('mouth'); });
+    return { g, k, sh, site: site.split(' '), host: host ? host.split(' ') : [], lives, src: from.filter(v => !ENV.includes(v) && v !== 'oral'), rx: rx + (VORI[id] || 'R') };
+  };
   const LABEL = {
     g: { pos: 'Gram-positive', neg: 'Gram-negative' },
     k: { vir: 'A virus', fun: 'A fungus', par: 'A parasite' },
     sh: { cocci: 'Cocci', intra: 'Lives only inside cells', acidfast: 'Acid-fast', branch: 'Branching filaments', worm: 'A worm', protozoan: 'A single-celled parasite', mite: 'A mite', dna: 'A DNA virus', rna: 'An RNA virus', rods: 'Rods', coccobacilli: 'Coccobacilli', curved: 'Curved rods', spiral: 'A spirochete', yeast: 'A yeast', mould: 'A mould', dimorphic: 'Dimorphic: mould outside, yeast inside', nowall: 'No cell wall' },
-    site: { lung: 'Lung infection', skin: 'Skin & soft tissue', urine: 'Urinary tract', gut: 'Gut', blood: 'Bloodstream', cns: 'Brain & meninges', heart: 'Heart valves', bone: 'Bone & joint', genital: 'Genital tract', liver: 'Liver', eye: 'Eye', throat: 'Throat', stomach: 'Stomach', sinus: 'Sinuses', stones: 'Kidney stones', mouth: 'Mouth', spleen: 'Spleen' },
-    host: { asplenia: 'No spleen', tcell: 'Low T cells (HIV, transplant, steroids)', neutro: 'Neutropenia', dka: 'Diabetic ketoacidosis', preg: 'Pregnancy', cf: 'Cystic fibrosis' },
-    src: { water: 'Lives in water', soil: 'From soil or dust', food: 'Food-borne', animal: 'Caught from animals', vector: 'Spread by ticks, fleas or mosquitoes', sex: 'Sexually transmitted', hospital: 'Hospital bug', air: 'Spreads person to person through the air', contam: 'Often a blood culture contaminant', blood: 'Blood-borne', bite: 'Bites', oral: 'Mouth flora', fecal: 'Fecal-oral' },
+    site: { lung: 'Likes to infect the lungs', skin: 'Likes to infect skin & soft tissue', urine: 'Likes to infect the urinary tract', gut: 'Likes to infect the gut', blood: 'Likes to infect the bloodstream', cns: 'Likes to infect the brain & meninges', heart: 'Likes to infect heart valves', bone: 'Likes to infect bone & joint', genital: 'Likes to infect the genital tract', liver: 'Likes to infect the liver', eye: 'Likes to infect the eye', throat: 'Likes to infect the throat', stomach: 'Likes to infect the stomach', sinus: 'Likes to infect the sinuses', stones: 'Likes to make kidney stones', mouth: 'Likes to infect the mouth', spleen: 'Likes to infect the spleen' },
+    lives: { gut: 'Lives in the gut', skin: 'Lives on the skin', nose: 'Lives in the nose & throat', mouth: 'Lives in the mouth', genital: 'Lives in the genital tract', soil: 'Lives in soil', water: 'Lives in water', animal: 'Lives on animals' },
+    host: { asplenia: 'Likes asplenics', tcell: 'Likes low T cells', neutro: 'Likes neutropenia', dka: 'Likes diabetic ketoacidosis', preg: 'Likes pregnancy', cf: 'Likes cystic fibrosis' },
+    src: { food: 'Food-borne', vector: 'Spread by ticks, fleas or mosquitoes', sex: 'Sexually transmitted', hospital: 'Hospital bug', air: 'Spreads through the air', contam: 'Common blood culture contaminant', blood: 'Blood-borne', bite: 'Spread by bites', fecal: 'Fecal-oral' },
   };
-  const critLabel = ([t, v]) => t === 'rx' ? `Survives ${DRUGS[v]} (already on board)` : LABEL[t][v];
+  const critLabel = ([t, v]) => t === 'rx' ? `Resists ${DRUGS[v]}` : LABEL[t][v];
   // How a microbe meets one criterion: 1 fits, 0.5 partly (resistance that depends on the strain), 0 doesn't.
   function meets(id, [t, v]) {
     const x = tr(id);
@@ -92,6 +111,7 @@ window.LabExtras = (() => {
     if (x.sh) o.push(['sh', x.sh]);
     x.site.forEach(s => o.push(['site', s]));
     x.host.forEach(s => o.push(['host', s]));
+    x.lives.forEach(s => o.push(['lives', s]));
     x.src.forEach(s => o.push(['src', s]));
     if (x.k === 'bac') [0, 1, 2, 3].forEach(i => { if (x.rx[i] === 'R') o.push(['rx', i]); });
     if (x.k === 'fun') [4, 5].forEach(i => { if (x.rx[i] === 'R') o.push(['rx', i]); });
@@ -136,7 +156,14 @@ window.LabExtras = (() => {
   const titleOf = crit => { const c = crit.find(k => k[0] === 'site') || crit.find(k => k[0] === 'host'); return c ? TITLE[c[1]] : 'Lab mystery'; };
   const maxAgar = crit => crit.length * 8 + 10;
 
-  const x = api => { const s = api.st; s.x.ms = s.x.ms || { list: [], last: 0, skew: 0, done: 0, n: 0 }; return s.x.ms; };
+  const x = api => {
+    const s = api.st; s.x.ms = s.x.ms || { list: [], last: 0, skew: 0, done: 0, n: 0 };
+    if (!s.x.ms.v2) { // missions saved before "lives in" was its own trait
+      s.x.ms.list.forEach(m => { m.crit = m.crit.map(([t, v]) => t === 'src' && ENV.includes(v) ? ['lives', v] : t === 'src' && v === 'oral' ? ['lives', 'mouth'] : [t, v]); });
+      s.x.ms.v2 = true;
+    }
+    return s.x.ms;
+  };
   const now = api => Date.now() + x(api).skew;
   function spawn(api, born) {
     const s = x(api), open = s.list.filter(m => !m.sent).map(m => m.target);
@@ -182,7 +209,7 @@ window.LabExtras = (() => {
         ${back ? `<button class="btn primary block" data-action="labMsCollect" data-v="${m.id}">Collect ${m.sent.agar} agar</button>` : ''}</div>`;
     }).join('')}</section>` : ''}
     <section class="card"><h2>Mission board</h2>${open.length ? open.map(m => `<div class="ms-card"><div class="ms-head"><b>${titleOf(m.crit)}</b><span class="small muted">ends in ${hm(m.ends - t)}</span></div>
-      <p class="small" style="margin:6px 0 4px">Wanted: a microbe that is\u2026</p><div class="ms-chips">${m.crit.map(c => chip(c)).join('')}</div>
+      <p class="small" style="margin:6px 0 4px">Wanted:</p><div class="ms-chips">${m.crit.map(c => chip(c)).join('')}</div>
       <div class="ms-foot"><span class="small muted">Up to ${maxAgar(m.crit)} agar, more at higher levels</span><button class="btn primary" data-action="labMsPick" data-v="${m.id}">Choose a microbe</button></div></div>`).join('') : '<p class="small muted">No open missions. A new one comes in soon.</p>'}</section>
     <section class="card"><h2>Mission tools (prototype)</h2><div class="btn-row"><button class="btn" data-action="labMsSkip">Skip 2 hours</button><button class="btn" data-action="labMsNew">New mission now</button></div></section>`;
   }
@@ -231,16 +258,17 @@ window.LabExtras = (() => {
     id: 'missions', label: 'Missions',
     view,
     pageExtra: (api, m) => {
-      const t = tr(m.id), bits = [];
-      if (t.g) bits.push(LABEL.g[t.g]); else if (t.k !== 'bac') bits.push(LABEL.k[t.k]);
-      if (t.sh) bits.push(LABEL.sh[t.sh]);
-      bits.push(t.site.map(v => LABEL.site[v]).join(', '));
-      t.host.forEach(v => bits.push(LABEL.host[v]));
-      t.src.forEach(v => bits.push(LABEL.src[v]));
+      const t = tr(m.id), sh = v => LABEL.site[v].replace(/^Likes to (infect|make) (the )?/, ''), lc = v => v.charAt(0).toLowerCase() + v.slice(1);
+      const head = [t.g ? LABEL.g[t.g] : t.k !== 'bac' ? LABEL.k[t.k] : '', t.sh ? LABEL.sh[t.sh] : ''].filter(Boolean).join(' \u00b7 ');
+      const rows = [head];
+      if (t.lives.length) rows.push(`Lives ${t.lives.map(v => LABEL.lives[v].replace(/^Lives /, '')).join(', ')}`);
+      rows.push(`Likes to infect: ${t.site.map(sh).join(', ')}`);
+      if (t.host.length) rows.push(t.host.map(v => LABEL.host[v]).join(', '));
+      if (t.src.length) rows.push(t.src.map(v => LABEL.src[v]).join(', '));
       const surv = (t.k === 'bac' ? [0, 1, 2, 3] : t.k === 'fun' ? [4, 5] : []).filter(i => t.rx[i] === 'R').map(i => DRUGS[i]);
-      if (surv.length) bits.push(`survives ${surv.join(', ')}`);
+      if (surv.length) rows.push(`Resists ${surv.join(', ')}`);
       const out = x(api).list.find(k => k.sent && !k.sent.collected && k.sent.mid === m.id);
-      return `<div class="ms-page small"><b>Mission traits:</b> ${bits.join(' \u00b7 ')}${out ? `<br>Out on a mission now.` : ''}</div>`;
+      return `<div class="ms-page small"><b>Mission traits</b><br>${rows.filter(Boolean).join('<br>')}${out ? `<br>Out on a mission now.` : ''}</div>`;
     },
     actions: {
       labMsPick: el => { pick = { mid: +el.dataset.v, id: '' }; pickModal(BeeperLab.api); },
