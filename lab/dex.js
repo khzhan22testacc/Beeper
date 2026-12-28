@@ -617,6 +617,201 @@ const OLD_SPECIES = {
  }
 };
 
+// ---- 20 more species (round 4) ----
+Object.assign(DRAW, {
+  mrsa: p => ({ body: [[40, 42, 14], [64, 34, 14], [86, 46, 14], [30, 70, 13], [46, 92, 13], [74, 94, 13], [62, 66, 26]].map(([x, y, r]) => K.c(x, y, r)), face: [62, 68, 1], box: [16, 20, 100, 107],
+    front: `<g transform="translate(96 82)"><path d="M0 -12 L 11 -8 L 10 3 Q 8 11 0 15 Q -8 11 -10 3 L -11 -8 Z" fill="#B9C6D6" stroke="#6F8299" stroke-width="1.6" stroke-linejoin="round"/><path d="M-5 1 l 4 4 l 7 -8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`, acc: ['hardhat', 62, 43, 1] }),
+  gbs: p => ({ body: [[16, 78, 12], [36, 64, 13], [59, 56, 14], [84, 58, 16]].map(([x, y, r]) => K.c(x, y, r)), face: [84, 60, 0.75], front: dxFace(59, 57, 0.55, 'sleepy'), box: [4, 40, 100, 90], acc: ['bow', 84, 42, 0.9], ticks: [104, 30] }),
+  vre: p => ({ body: [K.e(42, 64, 22, 18), K.e(80, 60, 22, 18)], face: [80, 61, 0.8], front: dxFace(42, 65, 0.8, 'squint') + `<g transform="translate(60 26)"><path d="M0 -11 L 10 -7 L 9 3 Q 7 10 0 13 Q -7 10 -9 3 L -10 -7 Z" fill="#B9C6D6" stroke="#6F8299" stroke-width="1.5" stroke-linejoin="round"/><path d="M-5 -4 L 0 5 L 5 -4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></g>`, box: [20, 42, 102, 82], acc: ['goggles', 80, 58, 0.85] }),
+  perf: p => ({ body: [K.rod(14, 42, 92, 42).replace(/rx="21"/, 'rx="10"')], face: [60, 63, 1], box: [14, 42, 106, 84],
+    front: [[18, 26, 6], [32, 16, 4], [100, 22, 5], [108, 98, 6], [92, 106, 3.5], [14, 100, 4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".7" stroke="${p.d}" stroke-width="1.3"/>`).join(''), acc: ['beanie', 60, 44, 1.1], ticks: false }),
+  acne: p => ({ body: [K.rod(22, 52, 66, 24), K.c(88, 62, 16)], face: [60, 64, 0.85], box: [22, 46, 104, 78], spots: 4,
+    front: `<circle cx="96" cy="54" r="3" fill="#fff" opacity=".7"/>`, acc: ['glasses', 60, 62, 0.8] }),
+  noca: p => {
+    const st = dxShade(p.b, -0.2);
+    const back = `<path d="M54 62 L 30 40 L 16 44 M30 40 L 26 22 M54 62 L 80 92 L 100 90 M80 92 L 82 110 M54 62 L 26 84 L 14 98" stroke="${p.d}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 62 L 30 40 L 16 44 M30 40 L 26 22 M54 62 L 80 92 L 100 90 M80 92 L 82 110 M54 62 L 26 84 L 14 98" stroke="${p.b}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+      [[42, 51], [22, 42], [28, 30], [67, 77], [90, 91], [81, 102], [40, 73], [20, 91]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="${st}"/>`).join('');
+    return { body: [K.c(60, 56, 22)], face: [60, 58, 0.9], box: [38, 34, 82, 78], back, acc: ['leaf', 62, 36, 1], ticks: [94, 30] };
+  },
+  prot: p => ({ body: [K.rod(24, 46, 72, 32)], face: [60, 62, 0.95], box: [24, 46, 96, 78],
+    back: `<ellipse cx="60" cy="62" rx="56" ry="44" fill="none" stroke="${p.l}" stroke-width="3" opacity=".9"/><ellipse cx="60" cy="62" rx="48" ry="36" fill="none" stroke="${p.l}" stroke-width="2" opacity=".7"/>` +
+      [[28, 46, -120], [46, 42, -95], [72, 42, -80], [92, 48, -50], [28, 78, 120], [48, 82, 95], [72, 82, 80], [92, 76, 50]].map(([x, y, a]) => K.wave(x, y, 16, 3, 3, p.d, 1.6, a)).join(''), acc: ['headband', 60, 46, 0.9] }),
+  acin: p => ({ body: [K.rod(18, 46, 44, 34), K.rod(58, 44, 44, 34)], face: [80, 61, 0.8], front: dxFace(40, 63, 0.8, 'squint'), box: [18, 44, 102, 80], acc: ['hardhat', 80, 45, 0.85] }),
+  salm: p => ({ body: [K.rod(20, 44, 80, 36)], face: [60, 62, 1], box: [20, 44, 100, 80],
+    back: [[22, 50, -150], [20, 72, 160], [98, 50, -30], [100, 72, 20], [44, 44, -100], [76, 44, -80], [44, 80, 100], [76, 80, 80]].map(([x, y, a]) => K.wave(x, y, 18, 3.5, 3, p.d, 1.7, a)).join(''),
+    front: `<circle cx="86" cy="56" r="4" fill="${INK}" opacity=".55"/>`, acc: ['bow', 60, 44, 1] }),
+  campy: p => ({ body: [K.path('M8 74 C 18 44, 44 40, 60 62 C 76 40, 102 44, 112 74 C 100 62, 84 58, 70 72 C 66 76, 54 76, 50 72 C 36 58, 20 62, 8 74 Z')], face: [60, 66, 0.75], box: [8, 44, 112, 76],
+    back: K.wave(8, 74, 16, 3, 3, p.d, 1.6, 140) + K.wave(112, 74, 16, 3, 3, p.d, 1.6, 40), acc: ['beret', 60, 56, 0.8], ticks: [92, 30] }),
+  gono: p => ({ body: [K.path('M50 40 C 24 36, 22 84, 50 80 C 44 68, 44 52, 50 40 Z'), K.path('M56 40 C 82 36, 84 84, 56 80 C 62 68, 62 52, 56 40 Z')], face: [37, 61, 0.55], front: dxFace(69, 61, 0.55, 'wow'), box: [24, 38, 84, 82],
+    back: `<circle cx="54" cy="61" r="50" fill="#EBE3F7" opacity=".75" stroke="${p.d}" stroke-width="1.4" stroke-dasharray="3 5"/><path d="M84 30 C 96 32, 104 42, 100 52 C 94 48, 86 48, 82 42 C 78 36, 80 31, 84 30 Z" fill="#C9B7E8" opacity=".8"/>`, acc: ['star', 54, 34, 0.8] }),
+  pasty: p => ({ body: [K.rod(28, 50, 64, 28)], face: [60, 64, 0.85], box: [28, 50, 92, 78],
+    front: `<ellipse cx="38" cy="64" rx="7" ry="10" fill="${dxShade(p.b, -0.28)}" opacity=".7"/><ellipse cx="82" cy="64" rx="7" ry="10" fill="${dxShade(p.b, -0.28)}" opacity=".7"/>` +
+      `<g fill="#C9A58A" opacity=".85" transform="translate(98 24)"><ellipse rx="6" ry="5"/><circle cx="-6" cy="-7" r="2.4"/><circle cx="-1" cy="-10" r="2.4"/><circle cx="5" cy="-9" r="2.4"/><circle cx="8" cy="-4" r="2.2"/></g>`, acc: ['bow', 60, 50, 0.9], ticks: [16, 30] }),
+  vulni: p => ({ body: [K.path('M28 30 C 70 18, 102 46, 92 78 C 86 96, 64 104, 46 98 C 36 94, 40 84, 48 84 C 66 86, 76 74, 74 60 C 72 46, 54 38, 36 44 C 26 46, 20 34, 28 30 Z')], face: [80, 64, 0.72], box: [22, 22, 98, 102],
+    back: K.wave(28, 30, 22, 4, 4, p.d, 1.8, 200),
+    front: `<g transform="translate(26 92)"><path d="M-12 4 Q -12 -10 0 -10 Q 12 -10 12 4 Z" fill="#E9E2D6" stroke="#A3967F" stroke-width="1.4"/><path d="M-6 3 L -3 -7 M0 3 L 0 -8 M6 3 L 3 -7" stroke="#A3967F" stroke-width="1.1"/><circle cx="0" cy="0" r="2.6" fill="#fff"/></g>`, acc: ['umbrella', 80, 46, 0.8] }),
+  lepto: p => ({ body: [K.c(92, 74, 14)], face: [92, 75, 0.58], box: [78, 60, 106, 88], spots: 2,
+    back: K.wave(12, 74, 70, 6, 12, p.d, 9) + K.wave(12, 74, 70, 6, 12, p.b, 5.5) + `<path d="M12 74 C 4 70, 4 58, 14 56" stroke="${p.d}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M12 74 C 4 70, 4 58, 14 56" stroke="${p.b}" stroke-width="5.5" fill="none" stroke-linecap="round"/>` +
+      [[30, 30], [52, 24], [74, 32]].map(([x, y]) => `<path d="M${x} ${y - 7} Q ${x + 4} ${y} ${x} ${y + 4} Q ${x - 4} ${y} ${x} ${y - 7} Z" fill="#7CC7E0" opacity=".8"/>`).join(''), acc: ['umbrella', 92, 58, 0.7], ticks: false }),
+  pcp: p => ({ body: [K.c(60, 62, 34)], face: [60, 70, 0.9], box: [26, 28, 94, 96], spots: 0,
+    front: [[44, 46], [60, 40], [76, 46]].map(([x, y]) => `<path d="M${x - 6} ${y} A 6 6 0 0 0 ${x + 6} ${y} A 7 4 0 0 1 ${x - 6} ${y} Z" fill="${p.d}" opacity=".55"/>`).join(''), acc: ['scarf', 60, 88, 1.2] }),
+  histo: p => ({ body: [K.e(44, 74, 11, 9), K.e(80, 76, 10, 8), K.e(62, 58, 19, 16)], face: [62, 59, 0.7], box: [32, 42, 92, 86], spots: 2,
+    back: `<circle cx="60" cy="64" r="48" fill="#F3E7DD" opacity=".8" stroke="${p.d}" stroke-width="1.4" stroke-dasharray="3 5"/>`, front: dxFace(44, 75, 0.35, 'sleepy') + dxFace(80, 77, 0.33, 'sleepy'), acc: ['bug', 98, 24, 0.9], ticks: [16, 26] }),
+  mucor: p => ({ body: [K.c(60, 44, 26)], face: [60, 46, 0.95], box: [34, 18, 86, 70],
+    back: `<path d="M60 68 C 56 84, 64 92, 60 110 M60 110 L 46 116 M60 110 L 74 116 M60 110 L 60 118" stroke="${dxShade(p.b, -0.25)}" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+    front: [[46, 30], [74, 32], [42, 54], [78, 56], [60, 24]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${p.d}" opacity=".6"/>`).join(''), acc: ['beret', 60, 22, 1], ticks: [92, 76] }),
+  cmv: p => ({ body: [K.c(60, 62, 44)], face: [60, 64, 0.85], box: [16, 18, 104, 106], spots: 3,
+    front: `<circle cx="60" cy="62" r="25" fill="${p.l}" opacity=".6"/><circle cx="60" cy="62" r="25" fill="none" stroke="${p.d}" stroke-width="1.5" stroke-dasharray="2 3"/>`, acc: ['glasses', 60, 61, 1.1] }),
+  hsv: p => ({ body: [K.c(60, 62, 32)], face: [60, 65, 1], box: [28, 30, 92, 94], spots: 3,
+    back: K.hairs(60, 62, 32, 32, 22, 6, p.d, 1.6),
+    front: `<path d="M60 40 L 79 51 L 79 73 L 60 84 L 41 73 L 41 51 Z" fill="none" stroke="${p.l}" stroke-width="2.4" opacity=".8"/>`, acc: ['scarf', 60, 86, 1.1] }),
+  strongy: p => ({ body: [[16, 86, 8], [28, 78, 9], [40, 72, 10], [52, 74, 10], [64, 80, 10], [76, 80, 11], [90, 70, 15]].map(([x, y, r]) => K.c(x, y, r)), face: [90, 70, 0.65], box: [8, 55, 105, 94], spots: 3, acc: ['beanie', 90, 57, 0.75], ticks: [100, 36] }),
+});
+Object.assign(NEW_SPECIES, {
+  mrsa: { nick: 'Mersa', name: 'Staphylococcus aureus (MRSA)', lines: ['Methicillin? Never heard of it.', 'Shields up.', 'Clusters are cozy.'], facts: [
+    'I\u2019m the S. aureus that picked up the mecA gene and shrugs off methicillin and most beta-lactams.',
+    'mecA makes an altered penicillin-binding protein, PBP2a, that beta-lactams barely bind.',
+    'I cause skin abscesses, pneumonia, bacteremia and endocarditis, in hospitals and in the community.',
+    'Vancomycin or daptomycin treat my serious infections. Daptomycin isn\u2019t used for pneumonia because lung surfactant inactivates it.',
+    'I was first reported in 1961, about two years after methicillin came into use.'] },
+  gbs: { nick: 'Aggie', name: 'Streptococcus agalactiae (group B strep)', lines: ['Group B, best group.', 'Chains, but gentle.', 'Hi, little ones.'], facts: [
+    'I\u2019m group B strep. I live quietly in the gut and genital tract of many healthy adults.',
+    'I\u2019m a gram-positive coccus in chains with a narrow zone of beta-hemolysis.',
+    'I\u2019m a leading cause of sepsis and meningitis in newborns, and of skin, bone and blood infections in older adults with diabetes.',
+    'Penicillin treats me. Pregnant people who screen positive get IV antibiotics during labour.',
+    'The CAMP test that identifies me is named after Christie, Atkins and Munch-Petersen, who described it in 1944.'] },
+  vre: { nick: 'Vex', name: 'Enterococcus faecium (VRE)', lines: ['Vancomycin bounces off.', 'Fae is the soft one.', 'D-Ala-D-Lac, baby.'], facts: [
+    'I\u2019m Fae\u2019s tougher cousin. Most vancomycin-resistant enterococci are E. faecium, like me.',
+    'I\u2019m a gram-positive coccus in pairs and short chains, and I swap one building block of my wall so vancomycin can\u2019t grab on.',
+    'I cause bloodstream, urinary and abdominal infections, mostly in hospital patients who\u2019ve had lots of antibiotics.',
+    'Linezolid or daptomycin treat me. Most of my strains also resist ampicillin.',
+    'My vanA genes have jumped into S. aureus a handful of times, making rare vancomycin-resistant S. aureus.'] },
+  perf: { nick: 'Puff', name: 'Clostridium perfringens', lines: ['Excuse me.', 'Bubbles everywhere.', 'Oxygen? Gross.'], facts: [
+    'I live in soil and in the gut.',
+    'I\u2019m a big, boxy gram-positive rod. I\u2019m an anaerobe, and I make a double zone of hemolysis on blood agar.',
+    'My alpha toxin causes gas gangrene, which spreads through muscle fast and puts gas in the tissue. I also cause a common type of food poisoning.',
+    'Gas gangrene needs urgent surgery plus penicillin and clindamycin, which turns down my toxin.',
+    'Gas gangrene killed huge numbers of wounded soldiers in the First World War.'] },
+  acne: { nick: 'Pim', name: 'Cutibacterium acnes', lines: ['Shoulder buddy.', 'Slow and steady.', 'Pores are home.'], facts: [
+    'I live in hair follicles and oil glands, especially on the face, chest, back and shoulders.',
+    'I\u2019m a slow-growing gram-positive rod that likes low oxygen, so labs may hold my cultures for up to 2 weeks.',
+    'I\u2019m a common cause of shoulder prosthetic joint infections and brain shunt infections.',
+    'Penicillin, ceftriaxone or vancomycin treat me. Metronidazole doesn\u2019t, even though it treats most anaerobes.',
+    'I was called Propionibacterium acnes until 2016, when I got my own genus.'] },
+  noca: { nick: 'Branchy', name: 'Nocardia', lines: ['Branch out!', 'Dusty and proud.', 'A little acid-fast.'], facts: [
+    'I live in soil and dust, and people breathe me in.',
+    'I\u2019m a branching, beaded gram-positive rod, and I\u2019m weakly acid-fast.',
+    'I cause lung nodules and brain abscesses, mostly in people on steroids or after a transplant.',
+    'TMP-SMX is the backbone of my treatment, usually for 6 months or more.',
+    'I\u2019m named after Edmond Nocard, a French vet who found a relative of mine in cattle in 1888.'] },
+  prot: { nick: 'Swarmy', name: 'Proteus mirabilis', lines: ['Swarm time!', 'Stones are my craft.', 'Rings on rings.'], facts: [
+    'I live in the gut, and I\u2019m a common cause of urinary tract infections.',
+    'I\u2019m a gram-negative rod that swarms across agar plates in rings.',
+    'My urease turns urine alkaline and builds struvite stones, including staghorn stones.',
+    'I\u2019m naturally resistant to nitrofurantoin and tetracyclines, so my UTIs need another drug.',
+    'I\u2019m named after Proteus, a Greek sea god who could change his shape.'] },
+  acin: { nick: 'Acey', name: 'Acinetobacter baumannii', lines: ['Dry surfaces? Fine.', 'ICU regular.', 'Resistant to it all.'], facts: [
+    'I can survive for weeks on dry hospital surfaces.',
+    'I\u2019m a plump gram-negative coccobacillus.',
+    'I cause ventilator pneumonia, line infections and wound infections in ICUs.',
+    'Many of my strains resist carbapenems. Options include sulbactam-durlobactam and cefiderocol.',
+    'I infected so many soldiers wounded in Iraq that I was nicknamed \u201cIraqibacter\u201d.'] },
+  salm: { nick: 'Sal', name: 'Salmonella enterica', lines: ['Eggs? Count me in.', 'Turtles are my friends.', 'Black dot, big deal.'], facts: [
+    'I live in the guts of animals, so I travel in eggs, poultry and pet reptiles.',
+    'I\u2019m a motile gram-negative rod that makes hydrogen sulfide, so my colonies turn black on some media.',
+    'I cause diarrhea and fever, and sometimes bloodstream infections that seed aneurysms, bones and joints.',
+    'Most of my gut infections settle without antibiotics, and antibiotics can make carriage last longer.',
+    'I\u2019m named after Daniel Salmon, though his assistant Theobald Smith found me in pigs in 1885.'] },
+  campy: { nick: 'Wing', name: 'Campylobacter jejuni', lines: ['Gull wings!', 'Chicken is my ride.', '42\u00b0C is perfect.'], facts: [
+    'I\u2019m one of the most common causes of bacterial diarrhea, mostly from undercooked poultry.',
+    'I\u2019m a curved gram-negative rod shaped like a gull\u2019s wing, and I like low oxygen and 42\u00b0C.',
+    'About 1 in 1000 of my infections is followed by Guillain-Barr\u00e9 syndrome.',
+    'Most of my infections settle on their own. Azithromycin is used when treatment is needed.',
+    'I\u2019m so common in chickens partly because their body temperature, about 42\u00b0C, suits me.'] },
+  gono: { nick: 'Gonzo', name: 'Neisseria gonorrhoeae', lines: ['Inside a neutrophil. Cozy.', 'Bean twins, again.', 'Partners too!'], facts: [
+    'I spread through sex and infect the urethra, cervix, rectum and throat.',
+    'I\u2019m a gram-negative diplococcus, often seen inside neutrophils.',
+    'I can spread to the blood and cause a rash, tenosynovitis and septic arthritis.',
+    'Ceftriaxone is my main treatment, and partners need treatment too.',
+    'Thayer-Martin agar, made for me, is chocolate agar with antibiotics added to stop other microbes.'] },
+  pasty: { nick: 'Paws', name: 'Pasteurella multocida', lines: ['Kitty kisses.', 'Fast and swollen.', 'Dark at both ends.'], facts: [
+    'I live in the mouths of cats and dogs.',
+    'I\u2019m a small gram-negative coccobacillus that often stains darker at both ends.',
+    'After a cat or dog bite, I can cause redness and swelling within a day, faster than most bite infections.',
+    'Amoxicillin-clavulanate covers me and the other usual bite bacteria.',
+    'Louis Pasteur made an early vaccine against me, for chicken cholera, in 1880.'] },
+  vulni: { nick: 'Oyster', name: 'Vibrio vulnificus', lines: ['Salty and warm.', 'Shuck it.', 'Livers beware.'], facts: [
+    'I live in warm, salty coastal water and in raw oysters.',
+    'I\u2019m a curved gram-negative rod.',
+    'In people with liver disease, I can cause sepsis and blistering skin infections that kill within days.',
+    'Doxycycline plus ceftriaxone treat me, and infected skin often needs fast surgery.',
+    'As coastal waters warm, my cases are turning up farther north.'] },
+  lepto: { nick: 'Hooky', name: 'Leptospira interrogans', lines: ['Question everything.', 'Puddle jumper.', 'Rats are my ride.'], facts: [
+    'Rats and other animals shed me in urine into water and soil, and I get in through cuts or mucous membranes.',
+    'I\u2019m a thin spirochete with hooked ends like a question mark, which is where interrogans comes from.',
+    'I cause fever, red eyes and muscle pain. Severe cases (Weil\u2019s disease) bring jaundice, kidney failure and lung bleeding.',
+    'Doxycycline treats mild cases, and IV penicillin or ceftriaxone treats severe ones.',
+    'Outbreaks often follow floods and adventure races through muddy water.'] },
+  pcp: { nick: 'Jiro', name: 'Pneumocystis jirovecii', lines: ['Lungs only, please.', 'Silver suits me.', 'Low CD4? Hello.'], facts: [
+    'I\u2019m a fungus that lives only in human lungs.',
+    'I don\u2019t grow in culture, so labs find me with special stains or PCR.',
+    'I cause pneumonia with very low oxygen in people with low CD4 counts or on long-term steroids.',
+    'TMP-SMX treats and prevents me, and steroids help when oxygen is very low.',
+    'My species is named after Otto Jirovec, a Czech parasitologist. I was long mistaken for a protozoan.'] },
+  histo: { nick: 'Batty', name: 'Histoplasma capsulatum', lines: ['Cave dweller.', 'Mould outside, yeast inside.', 'Hiding in macrophages.'], facts: [
+    'I live in soil mixed with bird and bat droppings, especially in the Ohio and Mississippi river valleys and along the St. Lawrence.',
+    'I grow as a mould in soil and as a tiny yeast inside your macrophages.',
+    'Most of my infections are silent, but I can cause pneumonia, or spread through the body in people with weak immunity.',
+    'Itraconazole treats milder disease, and amphotericin B is used for severe disease.',
+    'Cave explorers and people cleaning out old chicken coops are classic catches.'] },
+  mucor: { nick: 'Rhizo', name: 'Rhizopus (Mucorales)', lines: ['Bread is my home.', 'Ribbons, not threads.', 'Sugar rush!'], facts: [
+    'I\u2019m a fast-growing mould on bread, fruit and rotting plants.',
+    'My hyphae are wide and ribbon-like, with few cross-walls.',
+    'I invade blood vessels in the sinuses and brain, mostly in diabetic ketoacidosis or neutropenia.',
+    'Amphotericin B plus urgent surgery treat me. Voriconazole doesn\u2019t work on me.',
+    'Black dead tissue on the palate or nose is a classic warning sign of me.'] },
+  cmv: { nick: 'Owl', name: 'Cytomegalovirus', lines: ['Owl\u2019s eye, at your service.', 'Here for life.', 'Transplants are my thing.'], facts: [
+    'I\u2019m a herpesvirus, and more than half of adults carry me silently for life.',
+    'Infected cells swell up with \u201cowl\u2019s eye\u201d inclusions.',
+    'In transplant patients and advanced HIV, I cause colitis, pneumonitis and retinitis.',
+    'Ganciclovir or valganciclovir treat me.',
+    'I\u2019m the most common infection passed to babies before birth, and a leading non-genetic cause of hearing loss in children.'] },
+  hsv: { nick: 'Coldy', name: 'Herpes simplex virus 1', lines: ['Cold sore, warm heart.', 'Napping in a nerve.', 'Back again!'], facts: [
+    'I cause cold sores, and I hide in nerve cells between flares.',
+    'A Tzanck smear of my blisters shows multinucleated giant cells.',
+    'I\u2019m the most common cause of sporadic viral encephalitis, often in the temporal lobes.',
+    'IV acyclovir should start as soon as my encephalitis is suspected.',
+    'Wrestlers can pass me skin to skin, which they call herpes gladiatorum.'] },
+  strongy: { nick: 'Wiggles', name: 'Strongyloides stercoralis', lines: ['Barefoot? Perfect.', 'I never leave.', 'Steroids? Party.'], facts: [
+    'My larvae live in soil and burrow in through bare feet.',
+    'I can finish my whole life cycle inside one person, so I can stay for decades.',
+    'Steroids can trigger hyperinfection, which spreads me through the body with gut bacteria hitching a ride.',
+    'Ivermectin treats me.',
+    'People from places where I\u2019m common are often tested for me before starting steroids or transplant drugs.'] },
+});
+ROSTER3.push(
+  ['gbs', 1, '#C8E6F5', '#F6C8A8', 'gram+ blood neuro'],
+  ['prot', 1, '#F2D2A6', '#B9DDF0', 'gram- urine'],
+  ['salm', 1, '#F7C4A8', '#B8E5D1', 'gram- gut zoo'],
+  ['campy', 1, '#B9E3D2', '#F7C2D6', 'gram- spiral gut zoo'],
+  ['hsv', 1, '#F5BFD0', '#BFE3C2', 'virus skin neuro'],
+  ['acne', 1, '#F3D3C2', '#C9D8F5', 'gram+ skin'],
+  ['mrsa', 2, '#F2C46D', '#C8B6F0', 'gram+ skin blood'],
+  ['vre', 2, '#B6DB86', '#F2B6C8', 'gram+ gut urine blood'],
+  ['gono', 2, '#F6C6D0', '#C7E8C2', 'gram- blood'],
+  ['pasty', 2, '#E9D2B6', '#C2D7F2', 'gram- skin zoo'],
+  ['cmv', 2, '#D8C6F0', '#F5DCA6', 'virus blood'],
+  ['histo', 2, '#F0E2B8', '#C7D9F2', 'fungus resp'],
+  ['perf', 2, '#D8C2A8', '#B6E1E8', 'gram+ skin gut'],
+  ['acin', 3, '#C9D9B8', '#F2C2C2', 'gram- resp skin'],
+  ['noca', 3, '#E8D8B0', '#BFD2F2', 'gram+ resp neuro'],
+  ['vulni', 3, '#A8DCE8', '#F7CFA2', 'gram- spiral skin blood'],
+  ['lepto', 3, '#B7E3C4', '#F2C0DC', 'spiral zoo blood'],
+  ['pcp', 3, '#D6E5F5', '#F5D2B5', 'fungus resp'],
+  ['mucor', 3, '#C6D4A8', '#E8C2F0', 'fungus resp'],
+  ['strongy', 3, '#F2CFC2', '#C5E2D6', 'parasite gut'],
+);
+
 const DEX_LEVELS = [1, 3, 6, 10, 15];
 const DEX_LEVEL_NAMES = ['Meet me', 'Under the microscope', 'On the wards', 'How I\u2019m treated', 'Claim to fame'];
 const DEX = ROSTER3.map(([id, r, pal, shiny, tags]) => {
@@ -632,12 +827,12 @@ const dexSVG = dexArt;
 // Weight of one microbe of each rarity. Rarer always means less likely, on every plate.
 const RARITY_WEIGHT = { 1: 10, 2: 4, 3: 1.5, 4: 0.5 };
 const PLATES = [
-  { id: 'blood', medium: 'blood', name: 'Blood agar', cost: 10, note: 'Grows most bacteria.', members: ['goldie', 'epi', 'lancey', 'chainy', 'fae', 'cole', 'mucy', 'pyo', 'spore', 'chilly', 'boxcar'] },
-  { id: 'choc', medium: 'choc', name: 'Chocolate agar', cost: 10, note: 'For fussy bacteria that need extra nutrients.', members: ['hemi', 'lancey', 'goldie', 'chainy', 'bean'] },
-  { id: 'mac', medium: 'mac', name: 'MacConkey agar', cost: 10, note: 'Only gram-negative rods grow here.', members: ['cole', 'mucy', 'pyo', 'comma', 'bubo'] },
-  { id: 'sab', medium: 'sab', name: 'Sabouraud agar', cost: 10, note: 'Acidic agar for fungi.', members: ['bud', 'fuzz', 'halo'] },
-  { id: 'cell', medium: 'cell', name: 'Cell culture', cost: 12, note: 'Viruses only grow inside living cells.', members: ['spike', 'pox', 'retro', 'bullet'] },
-  { id: 'special', medium: 'smear', name: 'Special stains & media', cost: 15, note: 'For microbes that won\u2019t grow on routine plates: acid-fast stains, smears, BCYE agar and more.', members: ['corky', 'leafy', 'wobbly', 'tower', 'cordy', 'twirl', 'ticky', 'ringo', 'kitty'] },
+  { id: 'blood', medium: 'blood', name: 'Blood agar', cost: 10, note: 'Grows most bacteria.', members: ['goldie', 'epi', 'lancey', 'chainy', 'fae', 'cole', 'mucy', 'gbs', 'pyo', 'spore', 'chilly', 'mrsa', 'vre', 'perf', 'boxcar'] },
+  { id: 'choc', medium: 'choc', name: 'Chocolate agar', cost: 10, note: 'For fussy bacteria that need extra nutrients.', members: ['hemi', 'lancey', 'goldie', 'chainy', 'bean', 'gono', 'pasty'] },
+  { id: 'mac', medium: 'mac', name: 'MacConkey agar', cost: 10, note: 'Only gram-negative rods grow here.', members: ['cole', 'mucy', 'prot', 'salm', 'pyo', 'acin', 'comma', 'bubo'] },
+  { id: 'sab', medium: 'sab', name: 'Sabouraud agar', cost: 10, note: 'Acidic agar for fungi.', members: ['bud', 'fuzz', 'halo', 'histo', 'mucor'] },
+  { id: 'cell', medium: 'cell', name: 'Cell culture', cost: 12, note: 'Viruses only grow inside living cells.', members: ['spike', 'hsv', 'pox', 'cmv', 'retro', 'bullet'] },
+  { id: 'special', medium: 'smear', name: 'Special stains & media', cost: 15, note: 'For microbes that won\u2019t grow on routine plates: acid-fast stains, smears, BCYE agar and more.', members: ['campy', 'acne', 'corky', 'leafy', 'wobbly', 'tower', 'cordy', 'twirl', 'ticky', 'ringo', 'kitty', 'noca', 'vulni', 'lepto', 'pcp', 'strongy'] },
   { id: 'gold', medium: 'gold', name: 'Golden plate', cost: 30, note: 'Any microbe, with much better odds of rare ones.', members: ROSTER3.map(r => r[0]), weights: { 1: 4, 2: 4, 3: 4, 4: 3 } },
 ];
 const PLATE_BY_ID = Object.fromEntries(PLATES.map(p => [p.id, p]));

@@ -1,3 +1,244 @@
 'use strict';
-// Payoff tabs for the Lab. Each branch fills this in differently.
-window.LabExtras = [];
+// Direction D payoff: missions. A new mission appears every 2 hours and stays for 24 hours (up to 6 open).
+// Each mission lists 3 to 5 criteria drawn from one microbe's traits (gram stain, shape, site, weak spot in
+// the host, source, an antibiotic the patient is already on), chosen so that exactly one of the 51 microbes
+// fits them all. Send one of yours: the better it fits, the more agar it brings back.
+
+window.LabExtras = (() => {
+  const H = 3600e3, SPAWN_EVERY = 2 * H, LIFE = 24 * H, MAX_OPEN = 6;
+  // Traits. g: gram stain, k: kind, sh: shape, site, host, src, rx: amoxicillin, ceftriaxone, vancomycin,
+  // metronidazole, fluconazole, each R (it survives the drug), S (the drug treats it) or ? (it depends).
+  const T = {
+    goldie: ['pos', 'bac', 'cocci', 'skin blood heart bone lung', '', 'food', 'R?SRR'],
+    epi: ['pos', 'bac', 'cocci', 'blood heart bone', '', 'hospital contam', 'RRSRR'],
+    cole: ['neg', 'bac', 'rods', 'urine gut blood', '', '', '?SRRR'],
+    lancey: ['pos', 'bac', 'cocci', 'lung cns blood', 'asplenia', 'air', 'SSSRR'],
+    chainy: ['pos', 'bac', 'cocci', 'skin blood throat', '', 'air', 'SSSRR'],
+    fae: ['pos', 'bac', 'cocci', 'urine heart blood gut', '', 'hospital', 'SRSRR'],
+    bud: ['', 'fun', 'yeast', 'blood genital', 'neutro', '', 'RRRRS'],
+    spike: ['', 'vir', '', 'lung', '', 'air', 'RRRRR'],
+    hemi: ['neg', 'bac', 'coccobacilli', 'lung cns', 'asplenia', 'air', '?SRRR'],
+    mucy: ['neg', 'bac', 'rods', 'lung urine liver blood', '', '', 'RSRRR'],
+    pyo: ['neg', 'bac', 'rods', 'lung urine skin blood', 'neutro', 'water hospital', 'RRRRR'],
+    spore: ['pos', 'bac', 'rods', 'gut', '', 'hospital', 'RR??R'],
+    corky: ['neg', 'bac', 'curved', 'gut stomach', '', '', '??R?R'],
+    chilly: ['pos', 'bac', 'rods', 'cns blood', 'tcell', 'food', 'SR?RR'],
+    leafy: ['', 'par', '', 'gut', '', 'water', 'RRRSR'],
+    bean: ['neg', 'bac', 'cocci', 'cns blood', 'asplenia', 'air', '?SRRR'],
+    fuzz: ['', 'fun', 'mould', 'lung sinus', 'neutro', 'soil', 'RRRRR'],
+    halo: ['', 'fun', 'yeast', 'cns lung', 'tcell', 'soil', 'RRRR?'],
+    wobbly: ['', 'bac', 'nowall', 'lung', '', 'air', 'RRRRR'],
+    pox: ['', 'vir', '', 'skin', 'tcell', 'air', 'RRRRR'],
+    tower: ['neg', 'bac', 'rods', 'lung', 'tcell', 'water', 'RRRRR'],
+    cordy: ['', 'bac', 'rods', 'lung', 'tcell', 'air', 'RRRRR'],
+    twirl: ['', 'bac', 'spiral', 'genital skin cns', '', 'sex', 'S?RRR'],
+    ticky: ['', 'bac', 'spiral', 'skin heart bone cns', '', 'animal vector', 'SSRRR'],
+    ringo: ['', 'par', '', 'blood', '', 'vector', 'RRRRR'],
+    comma: ['neg', 'bac', 'curved', 'gut', '', 'water food', '??RRR'],
+    kitty: ['', 'par', '', 'cns eye', 'tcell', 'animal food', 'RRRRR'],
+    retro: ['', 'vir', '', 'blood', '', 'sex', 'RRRRR'],
+    bubo: ['neg', 'bac', 'rods', 'blood lung', '', 'animal vector', 'R?RRR'],
+    bullet: ['', 'vir', '', 'cns', '', 'animal', 'RRRRR'],
+    boxcar: ['pos', 'bac', 'rods', 'skin lung', '', 'soil animal', '?RSRR'],
+    mrsa: ['pos', 'bac', 'cocci', 'skin lung blood heart bone', '', 'hospital', 'RRSRR'],
+    gbs: ['pos', 'bac', 'cocci', 'blood cns skin bone', '', '', 'SSSRR'],
+    vre: ['pos', 'bac', 'cocci', 'urine blood gut', '', 'hospital', 'RRRRR'],
+    perf: ['pos', 'bac', 'rods', 'skin gut', '', 'soil food', 'S??SR'],
+    acne: ['pos', 'bac', 'rods', 'bone', '', 'contam', 'SSSRR'],
+    noca: ['pos', 'bac', 'rods', 'lung cns skin', 'tcell', 'soil', 'R??RR'],
+    prot: ['neg', 'bac', 'rods', 'urine stones', '', '', '?SRRR'],
+    acin: ['neg', 'bac', 'coccobacilli', 'lung blood skin', '', 'hospital', 'RRRRR'],
+    salm: ['neg', 'bac', 'rods', 'gut blood bone', '', 'food animal', '?SRRR'],
+    campy: ['neg', 'bac', 'curved', 'gut', '', 'food animal', 'R?RRR'],
+    gono: ['neg', 'bac', 'cocci', 'genital bone throat', '', 'sex', 'RSRRR'],
+    pasty: ['neg', 'bac', 'coccobacilli', 'skin', '', 'animal', 'SSRRR'],
+    vulni: ['neg', 'bac', 'curved', 'skin blood', '', 'water', '?SRRR'],
+    lepto: ['', 'bac', 'spiral', 'blood liver', '', 'water animal', '?SRRR'],
+    pcp: ['', 'fun', '', 'lung', 'tcell', '', 'RRRRR'],
+    histo: ['', 'fun', 'dimorphic', 'lung', 'tcell', 'soil', 'RRRR?'],
+    mucor: ['', 'fun', 'mould', 'sinus cns', 'neutro dka', 'soil', 'RRRRR'],
+    cmv: ['', 'vir', '', 'gut lung eye', 'tcell', '', 'RRRRR'],
+    hsv: ['', 'vir', '', 'skin cns eye', '', '', 'RRRRR'],
+    strongy: ['', 'par', '', 'gut lung', 'tcell', 'soil', 'RRRRR'],
+  };
+  const DRUGS = ['amoxicillin', 'ceftriaxone', 'vancomycin', 'metronidazole', 'fluconazole', 'voriconazole'];
+  const VORI = { bud: '?', fuzz: 'S', halo: 'S', histo: '?' }; // every other microbe survives voriconazole
+  const tr = id => { const [g, k, sh, site, host, src, rx] = T[id]; return { g, k, sh, site: site.split(' '), host: host ? host.split(' ') : [], src: src ? src.split(' ') : [], rx: rx + (VORI[id] || 'R') }; };
+  const LABEL = {
+    g: { pos: 'Gram-positive', neg: 'Gram-negative' },
+    k: { vir: 'A virus', fun: 'A fungus', par: 'A parasite' },
+    sh: { cocci: 'Cocci', rods: 'Rods', coccobacilli: 'Coccobacilli', curved: 'Curved rods', spiral: 'A spirochete', yeast: 'A yeast', mould: 'A mould', dimorphic: 'Dimorphic: mould outside, yeast inside', nowall: 'No cell wall' },
+    site: { lung: 'Lung infection', skin: 'Skin & soft tissue', urine: 'Urinary tract', gut: 'Gut', blood: 'Bloodstream', cns: 'Brain & meninges', heart: 'Heart valves', bone: 'Bone & joint', genital: 'Genital tract', liver: 'Liver', eye: 'Eye', throat: 'Throat', stomach: 'Stomach', sinus: 'Sinuses', stones: 'Kidney stones' },
+    host: { asplenia: 'No spleen: encapsulated', tcell: 'Low T cells (HIV, transplant, steroids)', neutro: 'Neutropenia', dka: 'Diabetic ketoacidosis' },
+    src: { water: 'Lives in water', soil: 'From soil or dust', food: 'Food-borne', animal: 'Caught from animals', vector: 'Spread by ticks, fleas or mosquitoes', sex: 'Sexually transmitted', hospital: 'Hospital bug', air: 'Spreads person to person through the air', contam: 'Often a blood culture contaminant' },
+  };
+  const critLabel = ([t, v]) => t === 'rx' ? `Survives ${DRUGS[v]} (already on board)` : LABEL[t][v];
+  // How a microbe meets one criterion: 1 fits, 0.5 partly (resistance that depends on the strain), 0 doesn't.
+  function meets(id, [t, v]) {
+    const x = tr(id);
+    if (t === 'g') return x.g === v ? 1 : 0;
+    if (t === 'k') return x.k === v ? 1 : 0;
+    if (t === 'sh') return x.sh === v ? 1 : 0;
+    if (t === 'rx') return x.rx[v] === 'R' ? 1 : x.rx[v] === '?' ? 0.5 : 0;
+    return x[t].includes(v) ? 1 : 0;
+  }
+  const fitOf = (id, crit) => crit.reduce((s, c) => s + meets(id, c), 0) / crit.length;
+  const perfectFor = crit => Object.keys(T).filter(id => crit.every(c => meets(id, c) === 1));
+  // Criteria a target could be described by.
+  function options(id) {
+    const x = tr(id), o = [];
+    if (x.g) o.push(['g', x.g]); else if (x.k !== 'bac') o.push(['k', x.k]);
+    if (x.sh) o.push(['sh', x.sh]);
+    x.site.forEach(s => o.push(['site', s]));
+    x.host.forEach(s => o.push(['host', s]));
+    x.src.forEach(s => o.push(['src', s]));
+    if (x.k === 'bac') [0, 1, 2, 3].forEach(i => { if (x.rx[i] === 'R') o.push(['rx', i]); });
+    if (x.k === 'fun') [4, 5].forEach(i => { if (x.rx[i] === 'R') o.push(['rx', i]); });
+    return o;
+  }
+  const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Build criteria for a target: mix its kinds of traits (stain, shape, site, host, source, drug), keep adding
+  // until it is the only perfect fit, then keep going to 4 or 5 so each mission has plenty to weigh.
+  function makeCrit(id) {
+    for (let tries = 0; tries < 30; tries++) {
+      const groups = {};
+      shuffle(options(id)).forEach(c => { const g = c[0] === 'k' ? 'g' : c[0]; (groups[g] = groups[g] || []).push(c); });
+      const order = [], keys = shuffle(Object.keys(groups));
+      while (keys.some(k => groups[k].length)) keys.forEach(k => { if (groups[k].length) order.push(groups[k].shift()); });
+      const want = 4 + (Math.random() < 0.5 ? 1 : 0), crit = [];
+      for (const c of order) {
+        if (c[0] === 'site' && crit.filter(k => k[0] === 'site').length >= 2) continue;
+        crit.push(c);
+        if (crit.length >= want) break;
+      }
+      if (crit.length >= 3 && perfectFor(crit).length === 1) return crit;
+    }
+    // Fallback: add traits until it is the only perfect fit.
+    for (let tries = 0; tries < 30; tries++) {
+      const crit = [];
+      for (const c of shuffle(options(id))) {
+        if (crit.length >= 5) break;
+        if (c[0] === 'site' && crit.filter(k => k[0] === 'site').length >= 2) continue;
+        crit.push(c);
+        if (crit.length >= 3 && perfectFor(crit).length === 1) return crit;
+      }
+    }
+    return null;
+  }
+  const TITLE = { throat: 'Sore throat clinic', stomach: 'Endoscopy suite', sinus: 'ENT consult', stones: 'Urology consult', dka: 'Endocrine ICU', lung: 'Pneumonia on the ward', skin: 'Wound clinic', urine: 'Urology consult', gut: 'GI ward', blood: 'Sepsis in the ICU', cns: 'Neuro ICU', heart: 'Cardiology consult',
+    bone: 'Ortho consult', genital: 'Sexual health clinic', liver: 'Hepatology consult', eye: 'Eye clinic', asplenia: 'Splenectomy clinic', tcell: 'Transplant ward', neutro: 'Oncology ward' };
+  const titleOf = crit => { const c = crit.find(k => k[0] === 'site') || crit.find(k => k[0] === 'host'); return c ? TITLE[c[1]] : 'Lab mystery'; };
+  const maxAgar = crit => crit.length * 8 + 10;
+
+  const x = api => { const s = api.st; s.x.ms = s.x.ms || { list: [], last: 0, skew: 0, done: 0, n: 0 }; return s.x.ms; };
+  const now = api => Date.now() + x(api).skew;
+  function spawn(api, born) {
+    const s = x(api), open = s.list.filter(m => !m.sent).map(m => m.target);
+    for (const id of shuffle(Object.keys(T))) {
+      if (open.includes(id)) continue;
+      const crit = makeCrit(id);
+      if (crit) { s.list.push({ id: ++s.n, target: id, crit, born, ends: born + LIFE, sent: null }); return; }
+    }
+  }
+  // Bring the board up to date: drop expired missions, add one per 2 hours since the last.
+  function tick(api) {
+    const s = x(api), t = now(api);
+    let changed = false;
+    if (!s.last) { for (let i = 0; i < 3; i++) spawn(api, t); s.last = t; changed = true; }
+    let guard = 0;
+    while (t - s.last >= SPAWN_EVERY && guard++ < 12) {
+      s.last += SPAWN_EVERY;
+      s.list = s.list.filter(m => m.sent || m.ends > t);
+      if (s.list.filter(m => !m.sent).length < MAX_OPEN) spawn(api, s.last);
+      changed = true;
+    }
+    const before = s.list.length;
+    s.list = s.list.filter(m => m.sent || m.ends > t);
+    if (s.list.length !== before) changed = true;
+    return changed;
+  }
+  const away = api => new Set(x(api).list.filter(m => m.sent && !m.sent.collected).map(m => m.sent.mid));
+  const hm = ms => { const all = Math.max(1, Math.ceil(ms / 60e3)), h = Math.floor(all / 60), m = all % 60; return h ? (m ? `${h}h ${m}m` : `${h}h`) : `${m}m`; };
+  const chip = (c, cls = '') => `<span class="ms-chip ${cls}">${critLabel(c)}</span>`;
+  const art = (api, m, mood = 'happy') => api.owned().includes(m) ? dexSVG(m, { level: api.lv(m.id), mood }) : dexSVG(m, { silhouette: true });
+
+  function view(api) {
+    const s = x(api); if (tick(api)) api.save();
+    const t = now(api), open = s.list.filter(m => !m.sent).sort((a, b) => a.ends - b.ends), out = s.list.filter(m => m.sent);
+    const next = s.last + SPAWN_EVERY - t;
+    return `<section class="card"><h2>Missions <span class="small muted" style="font-weight:400">\u00b7 ${s.done} done</span></h2>
+      <p class="small muted" style="margin:0">A new mission comes in every 2 hours and stays for a day. Send the microbe that fits best. Each mission has one perfect fit, and the closer you get, the more agar it brings back.</p>
+      <p class="small muted" style="margin:6px 0 0">Next mission in ${hm(next)}.</p></section>
+    ${out.length ? `<section class="card"><h2>Out on missions</h2>${out.map(m => {
+      const mic = DEX_BY_ID[m.sent.mid], back = m.sent.back <= t;
+      return `<div class="ms-card ${back ? 'ready' : 'active'}"><div class="ms-head"><b>${titleOf(m.crit)}</b><span class="small muted">${back ? 'Back!' : `back in ${hm(m.sent.back - t)}`}</span></div>
+        <div class="ms-out"><span class="ms-mic">${art(api, mic, back ? 'joy' : 'happy')}</span><div class="small"><b>${mic.nick}</b> \u00b7 ${Math.round(m.sent.fit * 100)}% fit${m.sent.perfect ? ' \u00b7 perfect!' : ''}</div></div>
+        ${back ? `<button class="btn primary block" data-action="labMsCollect" data-v="${m.id}">Collect ${m.sent.agar} agar</button>` : ''}</div>`;
+    }).join('')}</section>` : ''}
+    <section class="card"><h2>Mission board</h2>${open.length ? open.map(m => `<div class="ms-card"><div class="ms-head"><b>${titleOf(m.crit)}</b><span class="small muted">ends in ${hm(m.ends - t)}</span></div>
+      <p class="small" style="margin:6px 0 4px">Wanted: a microbe that is\u2026</p><div class="ms-chips">${m.crit.map(c => chip(c)).join('')}</div>
+      <div class="ms-foot"><span class="small muted">Up to ${maxAgar(m.crit)} agar, more at higher levels</span><button class="btn primary" data-action="labMsPick" data-v="${m.id}">Choose a microbe</button></div></div>`).join('') : '<p class="small muted">No open missions. A new one comes in soon.</p>'}</section>
+    <section class="card"><h2>Mission tools (prototype)</h2><div class="btn-row"><button class="btn" data-action="labMsSkip">Skip 2 hours</button><button class="btn" data-action="labMsNew">New mission now</button></div></section>`;
+  }
+
+  // Choosing and sending
+  let pick = null;
+  function pickModal(api) {
+    const s = x(api), m = s.list.find(k => k.id === pick.mid), busy = away(api);
+    const mine = api.owned().filter(o => !busy.has(o.id));
+    labModal(`<div class="mic-detail" style="text-align:left"><div class="mic-nick">${titleOf(m.crit)}</div><div class="ms-chips" style="margin:8px 0">${m.crit.map(c => chip(c)).join('')}</div>
+      <p class="small" style="margin:0 0 6px">Who goes? ${busy.size ? `${busy.size} of yours ${busy.size > 1 ? 'are' : 'is'} out on other missions.` : ''}</p>
+      <div class="ms-grid">${mine.map(o => `<button class="ms-opt ${pick.id === o.id ? 'on' : ''}" data-action="labMsChoose" data-v="${o.id}">${dexSVG(o, { level: api.lv(o.id), mood: pick.id === o.id ? 'joy' : 'happy' })}<span class="small">${o.nick}</span></button>`).join('')}</div></div>
+      <div class="btn-row" style="margin-top:14px"><button class="btn" data-action="labMsSend" ${pick.id ? '' : 'disabled'}>${pick.id ? `Send ${DEX_BY_ID[pick.id].nick}` : 'Pick a microbe'}</button><button class="btn ghost" data-action="labClose">Cancel</button></div>`, pick.shown ? 'pl-modal ms-still' : 'pl-modal');
+    pick.shown = true;
+  }
+
+  return [{
+    id: 'missions', label: 'Missions',
+    view,
+    pageExtra: (api, m) => {
+      const t = tr(m.id), bits = [];
+      if (t.g) bits.push(LABEL.g[t.g]); else if (t.k !== 'bac') bits.push(LABEL.k[t.k]);
+      if (t.sh) bits.push(LABEL.sh[t.sh]);
+      bits.push(t.site.map(v => LABEL.site[v]).join(', '));
+      t.host.forEach(v => bits.push(LABEL.host[v]));
+      t.src.forEach(v => bits.push(LABEL.src[v]));
+      const surv = (t.k === 'bac' ? [0, 1, 2, 3] : t.k === 'fun' ? [4, 5] : []).filter(i => t.rx[i] === 'R').map(i => DRUGS[i]);
+      if (surv.length) bits.push(`survives ${surv.join(', ')}`);
+      const out = x(api).list.find(k => k.sent && !k.sent.collected && k.sent.mid === m.id);
+      return `<div class="ms-page small"><b>Mission traits:</b> ${bits.join(' \u00b7 ')}${out ? `<br>Out on a mission now.` : ''}</div>`;
+    },
+    actions: {
+      labMsPick: el => { pick = { mid: +el.dataset.v, id: '' }; pickModal(BeeperLab.api); },
+      labMsChoose: el => { pick.id = pick.id === el.dataset.v ? '' : el.dataset.v; pickModal(BeeperLab.api); },
+      labMsSend: async () => {
+        const api = BeeperLab.api, s = x(api), m = s.list.find(k => k.id === pick.mid);
+        if (!m || m.sent || !pick.id) return;
+        const fit = fitOf(pick.id, m.crit), perfect = m.crit.every(c => meets(pick.id, c) === 1);
+        const lvBonus = 1 + 0.1 * (api.lv(pick.id) - 1);
+        const agar = Math.max(fit > 0 ? 2 : 1, Math.round((m.crit.length * 8 * Math.pow(fit, 1.5) + (perfect ? 10 : 0)) * lvBonus));
+        const t = now(api), dur = H + m.crit.length * 15 * 60e3;
+        m.sent = { mid: pick.id, at: t, back: t + dur, fit, perfect, agar, collected: false };
+        await api.save();
+        const mic = DEX_BY_ID[pick.id], best = DEX_BY_ID[m.target];
+        const rows = m.crit.map(c => { const v = meets(pick.id, c); return `<div class="ms-row"><span class="ms-mark ${v === 1 ? 'yes' : v ? 'part' : 'no'}">${v === 1 ? '\u2713' : v ? '\u00bd' : '\u2717'}</span>${critLabel(c)}</div>`; }).join('');
+        labModal(`<div class="mic-detail" style="text-align:left"><div class="mic-nick">${perfect ? 'Perfect fit!' : `${Math.round(fit * 100)}% fit`}</div>
+          <div class="ms-out" style="margin:6px 0 8px"><span class="ms-mic">${dexSVG(mic, { level: api.lv(mic.id), mood: perfect ? 'joy' : fit >= 0.6 ? 'happy' : 'wow' })}</span><div class="small">${mic.nick} heads out and brings back <b>${agar} agar</b> in ${hm(dur)}.</div></div>
+          ${rows}
+          ${perfect ? '' : `<div class="ms-best"><span class="ms-mic">${art(api, best)}</span><div class="small">The perfect fit was <b>${best.nick}</b>, ${best.name}.${api.owned().includes(best) ? '' : ' You haven\u2019t found it yet.'}</div></div>`}</div>
+          <div class="btn-row" style="margin-top:14px"><button class="btn" data-action="labMsDone">OK</button></div>`, 'pl-modal ms-still');
+        if (perfect) labBurst(document.querySelector('#labModal .ms-out'), '#F2C14E');
+      },
+      labMsDone: () => { labCloseModal(); BeeperLab.api.render(); },
+      labMsCollect: async el => {
+        const api = BeeperLab.api, s = x(api), m = s.list.find(k => k.id === +el.dataset.v);
+        if (!m || !m.sent || m.sent.collected || m.sent.back > now(api)) return;
+        api.st.agar += m.sent.agar; s.done += 1;
+        s.list = s.list.filter(k => k !== m);
+        await api.save(); api.render(); toast(`+${m.sent.agar} agar from ${DEX_BY_ID[m.sent.mid].nick}`);
+      },
+      labMsSkip: async () => { const api = BeeperLab.api; x(api).skew += SPAWN_EVERY; tick(api); await api.save(); api.render(); },
+      labMsNew: async () => { const api = BeeperLab.api; spawn(api, now(api)); await api.save(); api.render(); },
+    },
+  }];
+})();
