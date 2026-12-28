@@ -184,7 +184,7 @@
 .lab-modal.mp-modal { align-items: stretch; justify-content: center; padding: 14px 12px; overflow: hidden; }
 .mp-modal .lab-modal-in { margin: 0 auto; height: 100%; display: flex; flex-direction: column; justify-content: center; }
 .mp-sheet { position: relative; display: flex; flex-direction: column; max-height: 100%; min-height: 0; }
-.mp-body { overflow-y: auto; min-height: 0; border-radius: 16px; }
+.mp-body { overflow-y: auto; min-height: 0; border-radius: 16px; max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); }
 .mp-body .v2-big { width: 120px; }
 .mp-body .mic-big { margin-bottom: 2px; }
 .mp-body .v2-say { margin: 6px 0; font-size: .9rem; }
