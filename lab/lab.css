@@ -74,3 +74,8 @@
 @keyframes inc-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
 .inc-tag { font-weight: 700; color: var(--good); margin: 8px 0 0; }
 @media (prefers-reduced-motion: reduce) { .inc-col { animation: none; } }
+/* Layout fixes after a real-browser check */
+.pl-bank .btn { flex-direction: column; gap: 2px; }
+.pl-ten { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pl-mini { min-width: 0; }
+.lab-modal { background: rgba(12, 17, 16, .92); }
