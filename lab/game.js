@@ -109,13 +109,37 @@ window.BeeperLab = (() => {
       <p class="small muted" style="margin:10px 0 0">${hasRare ? `A \u2605\u2605\u2605 or better at least every ${RARE_EVERY} plates here (${RARE_EVERY - since} to go).` : 'No \u2605\u2605\u2605 guarantee on this plate.'}${pl.id === 'gold' ? ` A \u2605\u2605\u2605\u2605 within ${GOLD_LEGEND_BY - st.goldSinceLegend} golden plates.` : ''} Percentages are each microbe\u2019s chance per plate.</p>
     </section>`;
   }
+  // Collection sorting (Kevin, Dec 28): by number, name, rarity, level or kind, with a scientific-name toggle.
+  // Microbes you haven't found stay at the end in number order, so sorting gives nothing away.
+  const SORTS = [['dex', 'Number'], ['name', 'Name'], ['rarity', 'Rarity'], ['level', 'Level'], ['kind', 'Kind']];
+  const colPrefs = () => { st.x.col = st.x.col || { sort: 'dex', sci: false }; return st.x.col; };
+  function sortedDex() {
+    const pf = colPrefs(), T = window.LabTraits, nm = m => (pf.sci ? m.name : m.nick);
+    const kinds = T ? T.KINDS.map(k => k[0]) : [], kindRank = m => (T ? kinds.indexOf(T.kindOf(m.id)) : 0);
+    const cmp = {
+      dex: () => 0,
+      name: (a, b) => nm(a).localeCompare(nm(b)),
+      rarity: (a, b) => b.r - a.r || nm(a).localeCompare(nm(b)),
+      level: (a, b) => lv(b.id) - lv(a.id) || (st.copies[b.id] || 0) - (st.copies[a.id] || 0) || nm(a).localeCompare(nm(b)),
+      kind: (a, b) => kindRank(a) - kindRank(b) || nm(a).localeCompare(nm(b)),
+    }[pf.sort] || (() => 0);
+    const found = DEX.filter(m => st.copies[m.id]), notYet = DEX.filter(m => !st.copies[m.id]);
+    return pf.sort === 'dex' ? DEX : [...found.sort(cmp), ...notYet];
+  }
   function collectionView() {
+    const pf = colPrefs(), T = window.LabTraits, kindName = m => { const k = T && T.KINDS.find(z => z[0] === T.kindOf(m.id)); return k ? k[1] : ''; };
+    let lastKind = '';
     return `<section class="card"><h2>Collection <span class="small muted" style="font-weight:400">\u00b7 ${owned().length}/${DEX.length} \u00b7 ${DEX.reduce((t, m) => t + lv(m.id), 0)}/${DEX.length * 5} facts</span></h2>
-      <div class="dex">${DEX.map(m => {
+      <div class="col-tools"><div class="ms-kinds">${SORTS.filter(([k]) => k !== 'kind' || T).map(([k, l]) => `<button class="ms-kind ${pf.sort === k ? 'on' : ''}" data-action="labColSort" data-v="${k}" aria-pressed="${pf.sort === k}">${l}</button>`).join('')}</div>
+        <button class="ms-sci-tog ${pf.sci ? 'on' : ''}" data-action="labColSci" aria-pressed="${pf.sci}">${pf.sci ? 'Scientific names' : 'Nicknames'}</button></div>
+      <div class="dex ${pf.sci ? 'sci' : ''}">${sortedDex().map(m => {
         const c = st.copies[m.id] || 0;
-        return `<button class="dex-cell ${RARITY[m.r].cls} ${c ? '' : 'locked'}" data-action="labShow" data-v="${m.id}">
+        let head = '';
+        if (pf.sort === 'kind' && c) { const kn = kindName(m); if (kn !== lastKind) { head = `<div class="dex-group">${kn}</div>`; lastKind = kn; } }
+        else if (pf.sort !== 'dex' && !c && lastKind !== '?') { head = `<div class="dex-group">Not found yet</div>`; lastKind = '?'; }
+        return head + `<button class="dex-cell ${RARITY[m.r].cls} ${c ? '' : 'locked'}" data-action="labShow" data-v="${m.id}">
           ${st.fresh.includes(m.id) ? '<span class="dex-new">NEW</span>' : ''}${st.buddy === m.id ? '<span class="dex-count">Buddy</span>' : ''}${c ? dexSVG(m, { level: lv(m.id) }) : dexSVG(m, { silhouette: true })}
-          <div class="dex-nick">${c ? m.nick : '???'}</div>${c ? levelPips(m.id) : `<div class="small muted">${RARITY[m.r].stars}</div>`}</button>`;
+          <div class="dex-nick">${c ? (pf.sci ? `<i>${m.name}</i>` : m.nick) : '???'}</div>${c ? levelPips(m.id) : `<div class="small muted">${RARITY[m.r].stars}</div>`}</button>`;
       }).join('')}</div></section>`;
   }
   function view() {
@@ -196,6 +220,8 @@ window.BeeperLab = (() => {
   // ---------- Actions ----------
   const baseActions = {
     labTab: el => { tab = el.dataset.v; render(); },
+    labColSort: async el => { colPrefs().sort = el.dataset.v; await save(); render(); },
+    labColSci: async () => { const pf = colPrefs(); pf.sci = !pf.sci; await save(); render(); },
     labPlate: el => {
       // Keep the plate strip where it was scrolled; a re-render would snap it back to the left.
       const strip = document.querySelector('.v3-plates'), x = strip ? strip.scrollLeft : 0, y = window.scrollY;
