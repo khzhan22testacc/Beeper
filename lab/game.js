@@ -366,6 +366,6 @@ window.BeeperLab = (() => {
       if (tabHist.length) { tab = tabHist.pop(); render(); return true; }
       return false;
     },
-    afterRender(v) { if (v !== 'lab') { labRemoveModal(); labModalNav = false; labIgnorePop = 0; tabHist = []; } if (v === 'quiz') placeBuddy(); extras().forEach(e => e.afterRender && e.afterRender(api, v)); },
+    afterRender(v) { if (v !== 'lab') { labRemoveModal(); labModalNav = false; labIgnorePop = 0; tabHist = []; } if (v === 'quiz') placeBuddy(); extras().forEach(e => e.afterRender && e.afterRender(api, v)); if (typeof labWatchMotion === 'function') requestAnimationFrame(labWatchMotion); },
   };
 })();
