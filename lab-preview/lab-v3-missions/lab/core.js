@@ -303,6 +303,7 @@ function labModal(html, cls = '') {
   el.innerHTML = `<div class="lab-modal-in">${html}</div>`;
   document.body.appendChild(el);
   if (!had && !labModalNav && typeof navPush === 'function' && typeof state !== 'undefined' && state.view === 'lab') { navPush(); labModalNav = true; }
+  requestAnimationFrame(labWatchMotion);
   return el;
 }
 function labRemoveModal() { const el = document.getElementById('labModal'); if (el) el.remove(); }
@@ -344,3 +345,16 @@ function microbeDetail(m, extra = '') {
     ${extra}
   </div>`;
 }
+
+// Performance (Kevin, Dec 29: laggy with many microbes): only microbes on screen move. Each sprite has a
+// sketchy SVG filter, so animating hundreds at once made phones repaint constantly. Cells off screen pause.
+const LAB_MOTION_SEL = '.dex-cell, .v3-mem, .set-mem, .ms-opt, .pl-mini, .ms-mic, .v2-homebuddy, .sw-slide';
+let labIO = null;
+function labWatchMotion() {
+  const els = document.querySelectorAll(LAB_MOTION_SEL);
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in-view')); return; }
+  if (labIO) labIO.disconnect();
+  labIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting)), { rootMargin: '40px' });
+  els.forEach(el => labIO.observe(el));
+}
+

@@ -297,6 +297,11 @@ body .fx { z-index: 50; }
 :is(.dex-cell, .v3-mem, .set-mem):not(.locked) .mic.mv-sneeze, .ms-opt .mic.mv-sneeze, .ms-mic .mic.mv-sneeze, .v2-homebuddy .mic.mv-sneeze, .pl-mini.open .pop-in .mic.mv-sneeze, .sw-slide .mic.mv-sneeze-big .mic.mv-sneeze { animation-name: mv-sneeze; animation-duration: 3.6s; }
 .mic.mv-tumble, .mic.mv-roll { transform-origin: 50% 52% !important; }
 .mic.mv-sway, .mic.mv-flop, .mic.mv-peek { transform-origin: 50% 100% !important; }
+/* Performance: off-screen microbes pause and skip painting; on-screen ones get their own layer so the
+   sketchy SVG filter is drawn once, not every frame. */
+:is(.dex-cell, .v3-mem, .set-mem, .ms-opt, .pl-mini, .ms-mic, .v2-homebuddy, .sw-slide):not(.in-view) .mic { animation-play-state: paused; }
+:is(.dex-cell, .v3-mem, .set-mem, .ms-opt, .pl-mini, .ms-mic, .v2-homebuddy, .sw-slide).in-view .mic { will-change: transform; }
+.dex-cell, .set-mem, .ms-opt { content-visibility: auto; contain-intrinsic-size: auto 112px; }
 @media (prefers-reduced-motion: reduce) {
   .pl-dish.wiggle, .pl-dish.lift, .rv-flash, .rv .mic-big::before, .rv .mic-big .mic, .pl-mini.deal, .pl-mini.flip, .mic { animation: none !important; }
   .pl-dish.lift { opacity: 0; }
